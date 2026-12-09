@@ -1,1 +1,755 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coming Soon — Anuhas Induwara</title>
 
+    <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --text-primary: #0f172a;
+            --card-bg-start: rgba(255, 255, 255, 0.78);
+            --card-bg-end: rgba(241, 245, 249, 0.9);
+            --card-border: rgba(15, 23, 42, 0.08);
+            --card-shadow: 0 24px 48px -15px rgba(15, 23, 42, 0.09), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+            --rim-accent: rgba(79, 70, 229, 0.55);
+            --rim-secondary: rgba(16, 185, 129, 0.35);
+            --specular-glow: rgba(79, 70, 229, 0.07);
+        }
+
+        html.dark {
+            --bg-primary: #050507;
+            --text-primary: #f4f4f6;
+            --card-bg-start: rgba(20, 22, 31, 0.72);
+            --card-bg-end: rgba(9, 10, 15, 0.88);
+            --card-border: rgba(255, 255, 255, 0.09);
+            --card-shadow: 0 28px 56px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+            --rim-accent: rgba(129, 140, 248, 0.68);
+            --rim-secondary: rgba(52, 211, 153, 0.28);
+            --specular-glow: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Ambient Backdrop */
+        .ambient-backdrop {
+            background:
+                radial-gradient(circle at 18% 12%, rgba(79, 70, 229, 0.09), transparent 45%),
+                radial-gradient(circle at 82% 28%, rgba(16, 185, 129, 0.07), transparent 45%),
+                var(--bg-primary);
+        }
+
+        html.dark .ambient-backdrop {
+            background:
+                radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.16), transparent 44%),
+                radial-gradient(circle at 80% 30%, rgba(16, 185, 129, 0.1), transparent 46%),
+                radial-gradient(circle at 50% 88%, rgba(236, 72, 153, 0.08), transparent 52%),
+                #050507;
+        }
+
+        /* Hooke's-Law Spring-Elastic Typography */
+        .spring-glyph {
+            display: inline-block;
+            will-change: transform, text-shadow;
+            transform-origin: center bottom;
+            cursor: default;
+        }
+
+        /* Liquid Glass Floating Top Bar */
+        .liquid-glass-nav {
+            position: relative;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.68) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0.55) 100%
+            );
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow:
+                0 12px 36px -8px rgba(15, 23, 42, 0.12),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+                inset 0 -1px 1px rgba(15, 23, 42, 0.06);
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html.dark .liquid-glass-nav {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.11) 0%,
+                rgba(255, 255, 255, 0.035) 50%,
+                rgba(255, 255, 255, 0.08) 100%
+            );
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow:
+                0 18px 42px -10px rgba(0, 0, 0, 0.65),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .liquid-glass-nav::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                240px circle at var(--nav-x, 50%) var(--nav-y, 50%),
+                rgba(255, 255, 255, 0.42),
+                transparent 70%
+            );
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        html.dark .liquid-glass-nav::before {
+            background: radial-gradient(
+                240px circle at var(--nav-x, 50%) var(--nav-y, 50%),
+                rgba(255, 255, 255, 0.16),
+                transparent 70%
+            );
+        }
+
+        /* Volumetric Rim-Lit Spatial Glass Card */
+        .spatial-card {
+            position: relative;
+            background: linear-gradient(160deg, var(--card-bg-start) 0%, var(--card-bg-end) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.45s ease;
+            will-change: transform;
+        }
+
+        .spatial-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: radial-gradient(
+                340px circle at var(--gx, 50%) var(--gy, 50%),
+                var(--rim-accent),
+                var(--rim-secondary) 45%,
+                transparent 75%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .spatial-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                420px circle at var(--mx, 50%) var(--my, 50%),
+                var(--specular-glow),
+                transparent 60%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .spatial-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Animated Shimmer Progress Bar */
+        @keyframes shimmerSlide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(250%); }
+        }
+
+        .progress-shimmer {
+            animation: shimmerSlide 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        /* Floating Orbiting Badge */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-float {
+            animation: gentleFloat 4.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="ambient-backdrop min-h-screen flex flex-col justify-between antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Full-Viewport 3D Strange Attractor, Constellation & Shockwave Canvas -->
+    <canvas id="spatial-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Toast Notification Stack -->
+    <div id="toast-stack" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- Liquid Glass Top Navigation Bar -->
+    <header class="sticky top-4 z-40 px-4 sm:px-6">
+        <nav id="liquid-navbar" class="liquid-glass-nav max-w-4xl mx-auto h-14 px-5 sm:px-6 rounded-full flex items-center justify-between">
+            <a href="https://anuhas-induwara.github.io/" class="relative z-10 flex items-center gap-2.5">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.8)]"></span>
+                </span>
+                <span class="font-display font-bold text-sm tracking-tight text-slate-900 dark:text-white">
+                    Anuhas Induwara
+                </span>
+            </a>
+
+            <div class="relative z-10 flex items-center gap-2.5">
+                <a href="https://anuhas-induwara.github.io/"
+                   class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-700 dark:text-zinc-300 hover:bg-white/50 dark:hover:bg-white/10 transition-all">
+                    ← Portfolio
+                </a>
+
+                <button id="theme-toggle-btn" aria-label="Toggle Dark or Light Theme"
+                        class="h-9 px-3.5 rounded-full bg-white/50 dark:bg-white/[0.08] border border-white/60 dark:border-white/15 text-xs font-medium text-slate-800 dark:text-zinc-100 hover:scale-[1.03] transition-all active:scale-95 flex items-center gap-2 shadow-sm">
+                    <i id="theme-icon" class="fas fa-sun text-amber-500 dark:text-amber-400 text-xs"></i>
+                    <span id="theme-label" class="text-[11px] font-mono">Light</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Centered Coming Soon Hero Stage -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-12">
+        <div id="hero-card" class="spatial-card w-full max-w-3xl rounded-[36px] p-7 sm:p-12 text-center">
+
+            <!-- Status Pill -->
+            <div class="animate-float inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-[11px] font-mono font-medium mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>NEXT RELEASE IN PROGRESS // V2.0</span>
+            </div>
+
+            <!-- Elastic Spring-Physics "COMING SOON" Headline -->
+            <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.05] select-none mb-5">
+                <span class="block spring-phrase" data-phrase="Something Extraordinary">Something Extraordinary</span>
+                <span class="block bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400 bg-clip-text text-transparent mt-1">
+                    Coming Soon
+                </span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400 max-w-xl mx-auto leading-relaxed mb-8">
+                We are engineering a brand-new interactive experience with real-time spatial graphics and zero-latency performance.
+                <span class="text-slate-900 dark:text-zinc-200 font-medium">Tap anywhere or sweep your cursor</span> to interact with the field.
+            </p>
+
+            <!-- Live Animated Countdown Timer -->
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto mb-8">
+                <div class="rounded-2xl bg-slate-900/[0.04] dark:bg-white/[0.04] border border-slate-900/10 dark:border-white/[0.08] py-3.5 px-2">
+                    <div id="cd-days" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">14</div>
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mt-1">Days</div>
+                </div>
+                <div class="rounded-2xl bg-slate-900/[0.04] dark:bg-white/[0.04] border border-slate-900/10 dark:border-white/[0.08] py-3.5 px-2">
+                    <div id="cd-hours" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">08</div>
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mt-1">Hours</div>
+                </div>
+                <div class="rounded-2xl bg-slate-900/[0.04] dark:bg-white/[0.04] border border-slate-900/10 dark:border-white/[0.08] py-3.5 px-2">
+                    <div id="cd-mins" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">42</div>
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mt-1">Mins</div>
+                </div>
+                <div class="rounded-2xl bg-slate-900/[0.04] dark:bg-white/[0.04] border border-slate-900/10 dark:border-white/[0.08] py-3.5 px-2">
+                    <div id="cd-secs" class="font-display text-2xl sm:text-3xl font-bold text-indigo-600 dark:text-indigo-400">00</div>
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mt-1">Secs</div>
+                </div>
+            </div>
+
+            <!-- Build Progress Meter -->
+            <div class="max-w-md mx-auto mb-8 text-left">
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-zinc-400 mb-2">
+                    <span>CORE ENGINE COMPILATION</span>
+                    <span class="text-indigo-600 dark:text-indigo-400 font-semibold">84%</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden relative">
+                    <div class="h-full w-[84%] rounded-full bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400 relative overflow-hidden">
+                        <div class="progress-shimmer absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/50 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notify Me Form + Interactive Shockwave Pulse -->
+            <form id="notify-form" class="flex flex-col sm:flex-row items-center justify-center gap-2.5 max-w-md mx-auto">
+                <input type="email" id="notify-email" required placeholder="Enter your email for launch access..."
+                       class="w-full sm:flex-1 h-11 px-4 rounded-full bg-white/80 dark:bg-white/[0.06] border border-slate-900/15 dark:border-white/15 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none focus:border-indigo-500 transition-colors" />
+                <button type="submit"
+                        class="w-full sm:w-auto h-11 px-6 rounded-full bg-slate-900 dark:bg-white text-white dark:text-zinc-950 font-semibold text-xs sm:text-sm hover:opacity-95 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2">
+                    <span>Notify Me</span>
+                    <i class="fas fa-paper-plane text-[11px]"></i>
+                </button>
+            </form>
+
+            <div class="mt-6">
+                <button type="button" id="pulse-btn"
+                        class="inline-flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors">
+                    <i class="fas fa-atom text-indigo-500"></i>
+                    <span>Emit Energy Shockwave</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="relative z-10 py-6 px-4 text-center text-xs font-mono text-slate-500 dark:text-zinc-500">
+        &copy; <span id="year-now"></span> Anuhas Induwara — Crafted for the Web
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('year-now');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // Shared Pointer State & Theme Helper
+            const pointer = {
+                x: window.innerWidth * 0.5,
+                y: window.innerHeight * 0.4,
+                vx: 0,
+                vy: 0,
+                active: false
+            };
+
+            const isDarkTheme = () => document.documentElement.classList.contains('dark');
+
+            function showToast(msg) {
+                const stack = document.getElementById('toast-stack');
+                if (!stack) return;
+                const el = document.createElement('div');
+                el.className = 'px-4 py-2.5 rounded-2xl bg-slate-900/90 dark:bg-zinc-900/95 border border-white/10 text-xs font-mono text-white shadow-xl backdrop-blur-xl transition-all duration-300 translate-y-2 opacity-0';
+                el.textContent = msg;
+                stack.appendChild(el);
+                requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+                setTimeout(() => {
+                    el.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => el.remove(), 300);
+                }, 2400);
+            }
+
+            // Dark / Light Theme Switcher
+            const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeLabel = document.getElementById('theme-label');
+
+            function syncThemeUI() {
+                const dark = isDarkTheme();
+                if (themeIcon) themeIcon.className = dark ? 'fas fa-sun text-amber-400 text-xs' : 'fas fa-moon text-indigo-600 text-xs';
+                if (themeLabel) themeLabel.textContent = dark ? 'Light' : 'Dark';
+            }
+            syncThemeUI();
+
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    syncThemeUI();
+                });
+            }
+
+            // Live Countdown Timer (14 days from first load)
+            const targetDate = Date.now() + 14 * 24 * 60 * 60 * 1000 + 8 * 3600 * 1000;
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minsEl = document.getElementById('cd-mins');
+            const secsEl = document.getElementById('cd-secs');
+
+            function updateCountdown() {
+                const diff = Math.max(0, targetDate - Date.now());
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const m = Math.floor((diff / 1000 / 60) % 60);
+                const s = Math.floor((diff / 1000) % 60);
+
+                if (daysEl) daysEl.textContent = String(d).padStart(2, '0');
+                if (hoursEl) hoursEl.textContent = String(h).padStart(2, '0');
+                if (minsEl) minsEl.textContent = String(m).padStart(2, '0');
+                if (secsEl) secsEl.textContent = String(s).padStart(2, '0');
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // Notify Form Handler
+            const notifyForm = document.getElementById('notify-form');
+            const notifyEmail = document.getElementById('notify-email');
+            if (notifyForm && notifyEmail) {
+                notifyForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = notifyEmail.value.trim();
+                    if (!email) return;
+                    showToast(`Launch invite queued for ${email}`);
+                    spawnShockwave(window.innerWidth * 0.5, window.innerHeight * 0.5);
+                    notifyEmail.value = '';
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 1. HOOKE'S-LAW SPRING-ELASTIC TYPOGRAPHY
+            // -----------------------------------------------------------------
+            const springGlyphs = [];
+            document.querySelectorAll('.spring-phrase').forEach(phraseEl => {
+                const rawText = phraseEl.getAttribute('data-phrase') || phraseEl.textContent || '';
+                phraseEl.innerHTML = '';
+                for (const ch of rawText) {
+                    const span = document.createElement('span');
+                    span.className = 'spring-glyph';
+                    span.textContent = ch === ' ' ? '\u00A0' : ch;
+                    phraseEl.appendChild(span);
+                    if (ch !== ' ') {
+                        springGlyphs.push({ el: span, x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0 });
+                    }
+                }
+            });
+
+            function updateSpringTypography() {
+                if (!pointer.active) return;
+                const radius = window.innerWidth < 768 ? 95 : 145;
+                for (let i = 0; i < springGlyphs.length; i++) {
+                    const g = springGlyphs[i];
+                    const rect = g.el.getBoundingClientRect();
+                    const cx = rect.left + rect.width * 0.5 - g.x;
+                    const cy = rect.top + rect.height * 0.5 - g.y;
+                    const dx = cx - pointer.x;
+                    const dy = cy - pointer.y;
+                    const dist = Math.hypot(dx, dy);
+
+                    let targetX = 0, targetY = 0, targetRot = 0;
+                    if (dist < radius && dist > 0.01) {
+                        const force = 1 - dist / radius;
+                        const eased = force * force;
+                        targetX = (dx / dist) * eased * 18 + pointer.vx * eased * 0.25;
+                        targetY = (dy / dist) * eased * 18 + pointer.vy * eased * 0.25;
+                        targetRot = (dx / radius) * eased * 14;
+                    }
+
+                    g.vx = (g.vx + (targetX - g.x) * 0.16) * 0.76;
+                    g.vy = (g.vy + (targetY - g.y) * 0.16) * 0.76;
+                    g.vrot = (g.vrot + (targetRot - g.rot) * 0.16) * 0.76;
+
+                    g.x += g.vx;
+                    g.y += g.vy;
+                    g.rot += g.vrot;
+
+                    if (Math.abs(g.x) > 0.02 || Math.abs(g.y) > 0.02 || Math.abs(g.rot) > 0.02) {
+                        const chroma = Math.min(4, Math.hypot(g.x, g.y) * 0.18);
+                        g.el.style.transform = `translate3d(${g.x.toFixed(2)}px, ${g.y.toFixed(2)}px, 0) rotate(${g.rot.toFixed(2)}deg)`;
+                        g.el.style.textShadow = chroma > 0.35
+                            ? `${chroma.toFixed(1)}px 0 rgba(99,102,241,0.55), ${(-chroma).toFixed(1)}px 0 rgba(16,185,129,0.55)`
+                            : 'none';
+                    } else if (g.el.style.transform) {
+                        g.el.style.transform = '';
+                        g.el.style.textShadow = 'none';
+                    }
+                }
+            }
+
+            // -----------------------------------------------------------------
+            // 2. 3D AIZAWA STRANGE ATTRACTOR, CONSTELLATION & SHOCKWAVES
+            // -----------------------------------------------------------------
+            const spatialCanvas = document.getElementById('spatial-canvas');
+            const sCtx = spatialCanvas ? spatialCanvas.getContext('2d') : null;
+            const shockwaves = [];
+            const particles = [];
+            const attractorPts = [];
+            let attractorEnergy = 0;
+
+            (function buildAizawaAttractor() {
+                let x = 0.1, y = 0, z = 0;
+                const a = 0.95, b = 0.7, c = 0.6, d = 3.5, e = 0.25, f = 0.1;
+                const dt = 0.0085;
+                const totalSteps = window.innerWidth < 768 ? 900 : 1500;
+                for (let i = 0; i < totalSteps; i++) {
+                    const dx = (z - b) * x - d * y;
+                    const dy = d * x + (z - b) * y;
+                    const dz = c + a * z - (z * z * z) / 3 - (x * x + y * y) * (1 + e * z) + f * z * x * x * x;
+                    x += dx * dt;
+                    y += dy * dt;
+                    z += dz * dt;
+                    if (i > 40) attractorPts.push({ x, y, z: z - 0.7 });
+                }
+            })();
+
+            function initConstellation() {
+                particles.length = 0;
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                const count = w < 768 ? 28 : 58;
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        vx: (Math.random() - 0.5) * 0.45,
+                        vy: (Math.random() - 0.5) * 0.45,
+                        r: Math.random() * 1.6 + 0.8
+                    });
+                }
+            }
+
+            function resizeSpatialCanvas() {
+                if (!spatialCanvas || !sCtx) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                spatialCanvas.width = window.innerWidth * dpr;
+                spatialCanvas.height = window.innerHeight * dpr;
+                sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                initConstellation();
+            }
+            resizeSpatialCanvas();
+
+            function spawnShockwave(x, y) {
+                shockwaves.push({
+                    x,
+                    y,
+                    radius: 8,
+                    maxRadius: Math.max(window.innerWidth, window.innerHeight) * 0.7,
+                    alpha: 0.8
+                });
+                attractorEnergy = Math.min(2.4, attractorEnergy + 1.2);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    const dx = p.x - x;
+                    const dy = p.y - y;
+                    const dist = Math.hypot(dx, dy) || 1;
+                    if (dist < 280) {
+                        const impulse = (1 - dist / 280) * 6;
+                        p.vx += (dx / dist) * impulse;
+                        p.vy += (dy / dist) * impulse;
+                    }
+                }
+            }
+
+            const pulseBtn = document.getElementById('pulse-btn');
+            if (pulseBtn) {
+                pulseBtn.addEventListener('click', (e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    spawnShockwave(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+                });
+            }
+
+            function renderSpatialAtmosphere(timeSec) {
+                if (!spatialCanvas || !sCtx) return;
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                const dark = isDarkTheme();
+
+                sCtx.clearRect(0, 0, w, h);
+                attractorEnergy *= 0.965;
+
+                // 3D Aizawa Strange Attractor Manifold
+                const angleY = timeSec * 0.26;
+                const angleX = 0.45 + Math.sin(timeSec * 0.2) * 0.18;
+                const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+                const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
+                const scale = Math.min(w, h) * (w < 768 ? 0.28 : 0.32) * (1 + attractorEnergy * 0.14);
+                const centerX = w * 0.5;
+                const centerY = h * 0.5;
+
+                sCtx.beginPath();
+                for (let i = 0; i < attractorPts.length; i++) {
+                    const pt = attractorPts[i];
+                    const rx = pt.x * cosY - pt.z * sinY;
+                    const rz1 = pt.x * sinY + pt.z * cosY;
+                    const ry = pt.y * cosX - rz1 * sinX;
+                    const rz = pt.y * sinX + rz1 * cosX;
+
+                    const fov = 4.2 / (4.2 + rz);
+                    const px = centerX + rx * scale * fov;
+                    const py = centerY + ry * scale * fov;
+
+                    if (i === 0) sCtx.moveTo(px, py);
+                    else sCtx.lineTo(px, py);
+                }
+                sCtx.strokeStyle = dark
+                    ? `rgba(129, 140, 248, ${(0.22 + attractorEnergy * 0.18).toFixed(3)})`
+                    : `rgba(79, 70, 229, ${(0.16 + attractorEnergy * 0.14).toFixed(3)})`;
+                sCtx.lineWidth = 1.2;
+                sCtx.stroke();
+
+                // Orbiting Emerald Pulse Node
+                const pulseIdx = Math.floor((timeSec * 200) % attractorPts.length);
+                const pulsePt = attractorPts[pulseIdx];
+                if (pulsePt) {
+                    const rx = pulsePt.x * cosY - pulsePt.z * sinY;
+                    const rz1 = pulsePt.x * sinY + pulsePt.z * cosY;
+                    const ry = pulsePt.y * cosX - rz1 * sinX;
+                    const rz = pulsePt.y * sinX + rz1 * cosX;
+                    const fov = 4.2 / (4.2 + rz);
+                    const px = centerX + rx * scale * fov;
+                    const py = centerY + ry * scale * fov;
+
+                    sCtx.beginPath();
+                    sCtx.arc(px, py, 3.5 + attractorEnergy * 2, 0, Math.PI * 2);
+                    sCtx.fillStyle = dark ? 'rgba(52, 211, 153, 0.9)' : 'rgba(16, 185, 129, 0.9)';
+                    sCtx.fill();
+                }
+
+                // Constellation Particles & Lines
+                const connectDist = w < 768 ? 100 : 140;
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vx *= 0.985;
+                    p.vy *= 0.985;
+
+                    if (Math.hypot(p.vx, p.vy) < 0.25) {
+                        p.vx += (Math.random() - 0.5) * 0.04;
+                        p.vy += (Math.random() - 0.5) * 0.04;
+                    }
+
+                    if (p.x < 0) { p.x = 0; p.vx *= -1; }
+                    if (p.x > w) { p.x = w; p.vx *= -1; }
+                    if (p.y < 0) { p.y = 0; p.vy *= -1; }
+                    if (p.y > h) { p.y = h; p.vy *= -1; }
+
+                    sCtx.beginPath();
+                    sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    sCtx.fillStyle = dark ? 'rgba(255,255,255,0.24)' : 'rgba(15,23,42,0.18)';
+                    sCtx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const q = particles[j];
+                        const d = Math.hypot(p.x - q.x, p.y - q.y);
+                        if (d < connectDist) {
+                            const alpha = (1 - d / connectDist) * (dark ? 0.15 : 0.1);
+                            sCtx.beginPath();
+                            sCtx.moveTo(p.x, p.y);
+                            sCtx.lineTo(q.x, q.y);
+                            sCtx.strokeStyle = dark
+                                ? `rgba(129, 140, 248, ${alpha.toFixed(3)})`
+                                : `rgba(79, 70, 229, ${alpha.toFixed(3)})`;
+                            sCtx.lineWidth = 0.85;
+                            sCtx.stroke();
+                        }
+                    }
+                }
+
+                // Expanding Shockwaves
+                for (let i = shockwaves.length - 1; i >= 0; i--) {
+                    const sw = shockwaves[i];
+                    sw.radius += (sw.maxRadius - sw.radius) * 0.065 + 4;
+                    sw.alpha *= 0.945;
+
+                    sCtx.beginPath();
+                    sCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                    sCtx.strokeStyle = dark
+                        ? `rgba(129, 140, 248, ${sw.alpha.toFixed(3)})`
+                        : `rgba(79, 70, 229, ${sw.alpha.toFixed(3)})`;
+                    sCtx.lineWidth = 1.6;
+                    sCtx.stroke();
+
+                    if (sw.alpha < 0.015) shockwaves.splice(i, 1);
+                }
+            }
+
+            // -----------------------------------------------------------------
+            // 3. VOLUMETRIC RIM LIGHTING & 3D TILT ON HERO CARD
+            // -----------------------------------------------------------------
+            const heroCard = document.getElementById('hero-card');
+            const liquidNavbar = document.getElementById('liquid-navbar');
+
+            if (heroCard) {
+                heroCard.addEventListener('pointermove', (e) => {
+                    if (e.pointerType === 'touch') return;
+                    const rect = heroCard.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    heroCard.style.setProperty('--mx', `${x}px`);
+                    heroCard.style.setProperty('--my', `${y}px`);
+                    const rx = ((y / rect.height) - 0.5) * -3.5;
+                    const ry = ((x / rect.width) - 0.5) * 3.5;
+                    heroCard.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+                });
+                heroCard.addEventListener('pointerleave', () => {
+                    heroCard.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 4. UNIFIED 60FPS ANIMATION LOOP
+            // -----------------------------------------------------------------
+            function updatePointerCoords(x, y) {
+                pointer.vx = x - pointer.x;
+                pointer.vy = y - pointer.y;
+                pointer.x = x;
+                pointer.y = y;
+                pointer.active = true;
+            }
+
+            window.addEventListener('pointermove', (e) => {
+                updatePointerCoords(e.clientX, e.clientY);
+            }, { passive: true });
+
+            window.addEventListener('pointerdown', (e) => {
+                updatePointerCoords(e.clientX, e.clientY);
+                if (!e.target.closest('button, a, input')) {
+                    spawnShockwave(e.clientX, e.clientY);
+                }
+            }, { passive: true });
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(resizeSpatialCanvas, 120);
+            }, { passive: true });
+
+            function frameLoop(now) {
+                if (!document.hidden) {
+                    const timeSec = now * 0.001;
+                    updateSpringTypography();
+                    renderSpatialAtmosphere(timeSec);
+
+                    if (liquidNavbar) {
+                        const nRect = liquidNavbar.getBoundingClientRect();
+                        liquidNavbar.style.setProperty('--nav-x', `${(pointer.x - nRect.left).toFixed(1)}px`);
+                        liquidNavbar.style.setProperty('--nav-y', `${(pointer.y - nRect.top).toFixed(1)}px`);
+                    }
+                    if (heroCard) {
+                        const cRect = heroCard.getBoundingClientRect();
+                        heroCard.style.setProperty('--gx', `${(pointer.x - cRect.left).toFixed(1)}px`);
+                        heroCard.style.setProperty('--gy', `${(pointer.y - cRect.top).toFixed(1)}px`);
+                    }
+
+                    pointer.vx *= 0.85;
+                    pointer.vy *= 0.85;
+                }
+                requestAnimationFrame(frameLoop);
+            }
+
+            requestAnimationFrame(frameLoop);
+        });
+    </script>
+</body>
+</html>
