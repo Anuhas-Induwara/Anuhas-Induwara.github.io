@@ -972,7 +972,7 @@
 
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
             <a href="https://github.com/anuhas-induwara" target="_blank" rel="noopener" class="btn">GitHub</a>
-            <a href="https://anuhas-induwara.github.io/resultsportal/nmv.html" target="_blank" rel="noopener" class="btn">NMV Results Portal</a>
+            <a href="https://anuhas-induwara.github.io/projects/nmv.html" target="_blank" rel="noopener" class="btn">NMV Results Portal</a>
           </div>
         </div>
 
@@ -1076,7 +1076,7 @@
           'Responsive Liquid Glass UI embedded cleanly inside Google Sites'
         ],
         tags: ['Google Apps Script', 'Gemini API', 'Liquid Glass UI', 'PDF/PPTX Export'],
-        url: 'https://anuhas-induwara.github.io/resultsportal/nmv.html',
+        url: 'https://anuhas-induwara.github.io/projects/nmv.html',
         gradient: ['#0284c7', '#4f46e5'],
         custom: false
       },
@@ -1127,4 +1127,315 @@
         custom: false
       },
       {
-        id: 'commerce
+        id: 'commerce-ai-android',
+        title: 'Commerce AI Android App',
+        category: 'Mobile & AI',
+        description: 'Mobile Android application engineered to assist commerce students and small business workflows with AI-driven explanations and calculations.',
+        features: [
+          'Built and packaged natively for Android devices using Thunkable',
+          'Interactive mobile UI tailored for quick commerce concept lookups',
+          'Lightweight cloud data synchronization'
+        ],
+        tags: ['Android', 'Thunkable', 'Commerce AI', 'Mobile UI'],
+        url: 'https://github.com/anuhas-induwara',
+        gradient: ['#7c3aed', '#2dd4bf'],
+        custom: false
+      },
+      {
+        id: 'photo-restoration-lab',
+        title: 'AI Photo Restoration & Colorization Workflow',
+        category: 'Web Apps',
+        description: 'Digital restoration pipeline for repairing faded, damaged, or black-and-white historical photographs with natural colorization and object cleanup.',
+        features: [
+          'Restores clarity and removes scratches from aged monochrome photographs',
+          'Natural skin-tone and environmental colorization workflow',
+          'High-resolution export ready for archival preservation'
+        ],
+        tags: ['AI Restoration', 'Colorization', 'Image Processing'],
+        url: 'https://github.com/anuhas-induwara',
+        gradient: ['#0891b2', '#4f46e5'],
+        custom: false
+      }
+    ];
+
+    const STORAGE_KEY = 'anuhas_portfolio_projects_v3';
+    const THEME_KEY = 'anuhas_portfolio_theme_v1';
+
+    let projects = [];
+    let currentFilter = 'All';
+    let searchQuery = '';
+
+    /* ==========================================================================
+       INITIALIZATION
+       ========================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+      initTheme();
+      loadProjects();
+      renderProjects();
+      bindEvents();
+    });
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeIcon(savedTheme);
+    }
+
+    function updateThemeIcon(theme) {
+      const btn = document.getElementById('themeToggleBtn');
+      btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    function loadProjects() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        projects = stored ? JSON.parse(stored) : [...DEFAULT_PROJECTS];
+      } catch (e) {
+        projects = [...DEFAULT_PROJECTS];
+      }
+    }
+
+    function saveProjects() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+      document.getElementById('projectCountStat').textContent = projects.length;
+    }
+
+    /* ==========================================================================
+       PROCEDURAL SVG THUMBNAIL GENERATOR
+       ========================================================================== */
+    function generateThumbnailSVG(project) {
+      const [c1, c2] = project.gradient || ['#38bdf8', '#818cf8'];
+      const initials = project.title
+        .split(' ')
+        .slice(0, 2)
+        .map(w => w[0])
+        .join('')
+        .toUpperCase();
+
+      return `
+        <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="grad-${project.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="${c2}" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="180" fill="url(#grad-${project.id})"/>
+          <circle cx="330" cy="40" r="70" fill="#ffffff" fill-opacity="0.12"/>
+          <circle cx="70" cy="150" r="90" fill="#000000" fill-opacity="0.15"/>
+          <rect x="24" y="110" width="160" height="10" rx="5" fill="#ffffff" fill-opacity="0.35"/>
+          <rect x="24" y="130" width="110" height="8" rx="4" fill="#ffffff" fill-opacity="0.22"/>
+          <text x="365" y="152" text-anchor="end" font-family="JetBrains Mono, monospace" font-weight="700" font-size="38" fill="#ffffff" fill-opacity="0.28">${initials}</text>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       RENDER PROJECTS GRID
+       ========================================================================== */
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      document.getElementById('projectCountStat').textContent = projects.length;
+
+      const filtered = projects.filter(p => {
+        const matchesCat = currentFilter === 'All' || p.category === currentFilter;
+        const q = searchQuery.toLowerCase();
+        const matchesQuery =
+          p.title.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.tags.some(t => t.toLowerCase().includes(q));
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="glass-panel" style="grid-column: 1 / -1; padding: 40px; text-align: center;">
+            <h3>No matching projects found</h3>
+            <p style="color: var(--text-secondary); margin-top: 6px;">Try clearing your search or switching category filters.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          p => `
+          <article class="project-card glass-panel" data-id="${p.id}">
+            <div class="card-thumb">
+              ${generateThumbnailSVG(p)}
+              <span class="category-badge">${escapeHTML(p.category)}</span>
+              ${p.custom ? `<button class="delete-custom-btn" data-delete-id="${p.id}" title="Delete custom project">&times;</button>` : ''}
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${escapeHTML(p.title)}</h3>
+              <p class="card-desc">${escapeHTML(p.description)}</p>
+              <div class="tech-tags">
+                ${p.tags.map(t => `<span class="tech-tag">${escapeHTML(t)}</span>`).join('')}
+              </div>
+              <div class="card-footer">
+                <span>Inspect Architecture</span>
+                <span>→</span>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS
+       ========================================================================== */
+    function bindEvents() {
+      // Theme Toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem(THEME_KEY, next);
+        updateThemeIcon(next);
+      });
+
+      // Category Filter Pills
+      document.getElementById('filterPills').addEventListener('click', e => {
+        if (!e.target.classList.contains('filter-pill')) return;
+        document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        currentFilter = e.target.getAttribute('data-filter');
+        renderProjects();
+      });
+
+      // Search Input
+      document.getElementById('searchInput').addEventListener('input', e => {
+        searchQuery = e.target.value.trim();
+        renderProjects();
+      });
+
+      // Card Click -> Open Detail Modal or Delete Custom
+      document.getElementById('projectsGrid').addEventListener('click', e => {
+        const delBtn = e.target.closest('[data-delete-id]');
+        if (delBtn) {
+          e.stopPropagation();
+          const id = delBtn.getAttribute('data-delete-id');
+          projects = projects.filter(p => p.id !== id);
+          saveProjects();
+          renderProjects();
+          showToast('Custom project removed.');
+          return;
+        }
+
+        const card = e.target.closest('.project-card');
+        if (!card) return;
+        const project = projects.find(p => p.id === card.getAttribute('data-id'));
+        if (project) openDetailModal(project);
+      });
+
+      // Detail Modal Close
+      const detailModal = document.getElementById('detailModal');
+      document.getElementById('closeDetailModal').addEventListener('click', () => detailModal.classList.remove('open'));
+      document.getElementById('closeDetailBtn2').addEventListener('click', () => detailModal.classList.remove('open'));
+      detailModal.addEventListener('click', e => {
+        if (e.target === detailModal) detailModal.classList.remove('open');
+      });
+
+      // Add Project Modal
+      const addModal = document.getElementById('addProjectModal');
+      document.getElementById('openAddModalBtn').addEventListener('click', () => addModal.classList.add('open'));
+      document.getElementById('closeAddModal').addEventListener('click', () => addModal.classList.remove('open'));
+      addModal.addEventListener('click', e => {
+        if (e.target === addModal) addModal.classList.remove('open');
+      });
+
+      // Save New Project
+      document.getElementById('addProjectForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('newTitle').value.trim();
+        const category = document.getElementById('newCategory').value;
+        const description = document.getElementById('newDesc').value.trim();
+        const tags = document.getElementById('newTags').value.split(',').map(t => t.trim()).filter(Boolean);
+        const url = document.getElementById('newUrl').value.trim();
+
+        const newProject = {
+          id: 'custom-' + Date.now(),
+          title,
+          category,
+          description,
+          features: [
+            'Custom portfolio entry added via Live Portfolio Studio',
+            'Responsive liquid glass card layout with instant search indexing'
+          ],
+          tags: tags.length ? tags : ['Web App'],
+          url,
+          gradient: ['#38bdf8', '#2dd4bf'],
+          custom: true
+        };
+
+        projects.unshift(newProject);
+        saveProjects();
+        renderProjects();
+        e.target.reset();
+        addModal.classList.remove('open');
+        showToast('Project added to your portfolio!');
+      });
+
+      // Reset Defaults
+      document.getElementById('resetProjectsBtn').addEventListener('click', () => {
+        projects = [...DEFAULT_PROJECTS];
+        saveProjects();
+        renderProjects();
+        showToast('Portfolio reset to default projects.');
+      });
+
+      // Copy Email
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        const email = document.getElementById('emailText').textContent;
+        navigator.clipboard.writeText(email).then(() => {
+          showToast('Email copied to clipboard!');
+        });
+      });
+
+      // Contact Form
+      document.getElementById('contactForm').addEventListener('submit', e => {
+        e.preventDefault();
+        e.target.reset();
+        showToast('Thanks! Your message has been recorded.');
+      });
+    }
+
+    function openDetailModal(project) {
+      document.getElementById('modalCategory').textContent = project.category;
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalDesc').textContent = project.description;
+
+      const featuresList = document.getElementById('modalFeatures');
+      featuresList.innerHTML = (project.features || [])
+        .map(f => `<li>${escapeHTML(f)}</li>`)
+        .join('');
+
+      const tagsContainer = document.getElementById('modalTags');
+      tagsContainer.innerHTML = project.tags
+        .map(t => `<span class="tech-tag">${escapeHTML(t)}</span>`)
+        .join('');
+
+      const liveBtn = document.getElementById('modalLiveLink');
+      liveBtn.href = project.url || '#';
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+  </script>
+</body>
+</html>
