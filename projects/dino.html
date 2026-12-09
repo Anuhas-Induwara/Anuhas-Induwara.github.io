@@ -1,1 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>3D & 2D Dino Runner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=JetBrains+Mono:wght@600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #090b10;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        #game-wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #three-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            touch-action: none;
+        }
+        .pixel-font {
+            font-family: 'Press Start 2P', monospace;
+        }
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .hud-card {
+            background: rgba(14, 17, 26, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            color: #f8fafc;
+            transition: all 0.25s ease;
+        }
+        .light-ui .hud-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(15, 23, 42, 0.12);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            color: #0f172a;
+        }
+        .gradient-title {
+            background: linear-gradient(90deg, #4f8ef7 0%, #38bdf8 50%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .admin-box {
+            background: rgba(11, 14, 23, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            box-shadow: 0 0 35px rgba(52, 211, 153, 0.2);
+            color: #ecfdf5;
+        }
+        .play-btn {
+            background: #ffffff;
+            color: #090b10;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.35), 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+        .play-btn:hover {
+            background: #f1f5f9;
+            box-shadow: 0 0 32px rgba(52, 211, 153, 0.5), 0 10px 24px rgba(0, 0, 0, 0.45);
+        }
+        .play-btn:active {
+            transform: translateY(3px);
+        }
+        .light-ui .play-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
 
+<div id="game-wrapper">
+    <!-- WebGL 3D / 2D Canvas -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Top HUD -->
+    <div class="absolute top-0 left-0 right-0 p-3 sm:p-5 flex justify-between items-start pointer-events-none z-10">
+        <!-- Mode & Utility Controls -->
+        <div class="flex flex-col gap-2 pointer-events-auto">
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-view-mode" class="hud-card px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-2 hover:scale-105 active:scale-95 transition cursor-pointer">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                    <span id="view-mode-text">MODE: 3D CHASE</span>
+                </button>
+                <button id="btn-day-night" title="Toggle Dark / Light Theme" class="hud-card px-3 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 hover:scale-105 active:scale-95 transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <span id="theme-label">Light</span>
+                </button>
+                <button id="btn-audio" title="Toggle Sound" class="hud-card p-2 rounded-full hover:scale-105 active:scale-95 transition cursor-pointer">
+                    <svg id="audio-on" class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                    <svg id="audio-off" class="w-4 h-4 hidden text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path></svg>
+                </button>
+                <!-- Secret Dot Button for Touch Devices -->
+                <button id="dot-trigger-btn" title="Telemetry" class="hud-card px-2.5 py-2 rounded-full text-xs font-black text-indigo-400 hover:text-emerald-400 cursor-pointer">•</button>
+            </div>
+
+            <!-- Active Admin / Status Badges -->
+            <div class="flex flex-wrap gap-1.5">
+                <span id="badge-god" class="hidden px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold shadow">👑 GOD MODE</span>
+                <span id="badge-bot" class="hidden px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-300 text-[11px] font-bold shadow">🤖 AUTO-PILOT</span>
+            </div>
+        </div>
+
+        <!-- Score Counter -->
+        <div class="hud-card px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl flex items-center gap-4 mono-font">
+            <div class="flex flex-col items-end">
+                <span class="text-[9px] tracking-widest text-slate-400 mb-0.5">BEST</span>
+                <span id="ui-best" class="text-xs sm:text-sm font-bold text-slate-300">00000</span>
+            </div>
+            <div class="h-6 w-[1px] bg-white/10"></div>
+            <div class="flex flex-col items-end">
+                <span class="text-[9px] tracking-widest text-emerald-400 mb-0.5">SCORE</span>
+                <span id="ui-score" class="text-xs sm:text-sm font-extrabold text-sky-400">00000</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom-Right Portfolio Button (Matches Anuhas Induwara Theme) -->
+    <a href="https://anuhas-induwara.github.io" target="_top" class="hud-card fixed bottom-4 right-4 z-30 px-4 py-2.5 rounded-full text-xs font-semibold flex items-center gap-2 hover:scale-105 hover:border-sky-400/50 active:scale-95 transition">
+        <span class="w-2 h-2 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8]"></span>
+        <span>Anuhas Induwara</span>
+        <span class="text-sky-400 font-bold">→</span>
+    </a>
+
+    <!-- Start / Game Over Overlay -->
+    <div id="menu-overlay" class="absolute inset-0 flex items-center justify-center p-4 z-20 bg-[#07090e]/65 backdrop-blur-sm">
+        <div class="hud-card max-w-md w-full p-6 sm:p-8 rounded-3xl text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/70 border border-indigo-500/30 mono-font text-[10px] tracking-widest text-indigo-300 mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>SPATIAL RUNNER // V2.0</span>
+            </div>
+            <h1 id="menu-title" class="text-2xl sm:text-3xl font-black tracking-tight mb-1">DINO RUNNER</h1>
+            <div class="gradient-title text-xl sm:text-2xl font-black tracking-tight mb-3">3D &amp; 2D EDITION</div>
+            <p id="menu-desc" class="text-xs sm:text-sm text-slate-400 mb-5 leading-relaxed">
+                Play in spatial 3D Chase View or switch anytime to unobstructed Classic 2D Side Mode.
+            </p>
+
+            <!-- Mode Selector Pills -->
+            <div class="grid grid-cols-2 gap-2 mb-5 p-1.5 rounded-2xl bg-black/40 border border-white/10">
+                <button id="select-3d" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white/15 text-sky-300 border border-sky-400/40 shadow transition cursor-pointer">
+                    🎮 3D CHASE
+                </button>
+                <button id="select-2d" class="py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition cursor-pointer">
+                    🕹️ 2D CLASSIC
+                </button>
+            </div>
+
+            <!-- Game Over Summary -->
+            <div id="score-summary" class="hidden mb-5 p-4 rounded-2xl bg-black/35 border border-white/10 mono-font">
+                <div class="flex justify-around">
+                    <div>
+                        <div class="text-[9px] tracking-widest text-slate-400 mb-1">FINAL SCORE</div>
+                        <div id="summary-score" class="text-base font-extrabold text-sky-400">00000</div>
+                    </div>
+                    <div>
+                        <div class="text-[9px] tracking-widest text-slate-400 mb-1">BEST SCORE</div>
+                        <div id="summary-best" class="text-base font-extrabold text-emerald-400">00000</div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-play" class="play-btn w-full py-3.5 px-6 rounded-full font-extrabold text-xs sm:text-sm tracking-wide cursor-pointer flex items-center justify-center gap-2">
+                <span>Launch Expedition</span>
+                <span>▶</span>
+            </button>
+
+            <div class="mt-5 pt-4 border-t border-white/10 grid grid-cols-3 gap-2 text-[11px] text-slate-400">
+                <div><strong class="block text-slate-200">JUMP</strong>Space / ↑ / Tap</div>
+                <div><strong class="block text-slate-200">DUCK</strong>↓ / S / Swipe</div>
+                <div><strong class="block text-slate-200">2D / 3D</strong>Press V</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secret Superadmin Login Modal (Press '.' 5 times) -->
+    <div id="admin-login-box" class="hidden absolute inset-0 flex items-center justify-center p-4 z-40 bg-black/65 backdrop-blur-sm">
+        <div class="admin-box max-w-sm w-full p-6 rounded-3xl mono-font">
+            <div class="flex justify-between items-center mb-3">
+                <span class="text-xs font-extrabold tracking-widest text-emerald-400">● SUPERADMIN AUTH</span>
+                <button id="btn-close-login" class="text-slate-400 hover:text-white text-lg font-bold cursor-pointer">&times;</button>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">Enter root credentials to unlock Superadmin controls.</p>
+            <form id="form-admin-login" class="space-y-3">
+                <div>
+                    <label class="block text-[10px] text-emerald-300 uppercase mb-1">Username</label>
+                    <input id="inp-admin-user" type="text" autocomplete="off" placeholder="Admin username" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-emerald-500/40 text-sm text-white focus:outline-none focus:border-emerald-400">
+                </div>
+                <div>
+                    <label class="block text-[10px] text-emerald-300 uppercase mb-1">Password</label>
+                    <input id="inp-admin-pass" type="password" placeholder="••••••••••••" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-emerald-500/40 text-sm text-white focus:outline-none focus:border-emerald-400">
+                </div>
+                <div id="login-err-msg" class="hidden text-xs text-rose-400 font-bold">Invalid username or password.</div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs tracking-wider transition cursor-pointer">
+                    LOGIN TO SUPERADMIN
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Superadmin Control Panel -->
+    <div id="superadmin-panel" class="hidden absolute top-20 right-4 w-72 p-4 rounded-2xl admin-box z-30 mono-font text-xs">
+        <div class="flex justify-between items-center pb-2 mb-3 border-b border-emerald-500/30">
+            <span class="font-extrabold text-emerald-400">⚡ SUPERADMIN MODE</span>
+            <button id="btn-hide-admin" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] cursor-pointer">HIDE</button>
+        </div>
+        <div class="space-y-2.5">
+            <label class="flex items-center justify-between p-2 rounded-xl bg-white/5 cursor-pointer">
+                <span>God Mode (Invincible)</span>
+                <input id="chk-god" type="checkbox" class="accent-emerald-500 w-4 h-4">
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-xl bg-white/5 cursor-pointer">
+                <span>Infinite Air Jump</span>
+                <input id="chk-fly" type="checkbox" class="accent-emerald-500 w-4 h-4">
+            </label>
+            <label class="flex items-center justify-between p-2 rounded-xl bg-white/5 cursor-pointer">
+                <span>Auto-Pilot AI</span>
+                <input id="chk-bot" type="checkbox" class="accent-emerald-500 w-4 h-4">
+            </label>
+            <div class="p-2 rounded-xl bg-white/5">
+                <div class="flex justify-between mb-1">
+                    <span>Run Speed</span>
+                    <span id="lbl-speed" class="text-emerald-400 font-bold">24</span>
+                </div>
+                <input id="rng-speed" type="range" min="12" max="100" value="24" class="w-full accent-emerald-500">
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button id="btn-adm-score" class="py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] cursor-pointer">+1000 PTS</button>
+                <button id="btn-adm-clear" class="py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] cursor-pointer">CLEAR OBS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Touch Buttons -->
+    <div id="touch-bar" class="hidden sm:hidden absolute bottom-16 left-5 right-5 justify-between pointer-events-none z-10">
+        <button id="btn-touch-duck" class="pointer-events-auto w-20 h-20 rounded-full bg-slate-900/70 backdrop-blur border border-white/25 text-white font-extrabold text-xs flex items-center justify-center active:scale-90">
+            DUCK
+        </button>
+        <button id="btn-touch-jump" class="pointer-events-auto w-20 h-20 rounded-full bg-sky-500/40 backdrop-blur border border-sky-300/50 text-white font-extrabold text-xs flex items-center justify-center active:scale-90">
+            JUMP
+        </button>
+    </div>
+</div>
+
+<script>
+// --- GAME CONFIGURATION & STATE ---
+const CFG = {
+    GRAVITY: -72,
+    FAST_FALL: -155,
+    JUMP_VEL: 24.5,
+    BASE_SPEED: 24,
+    MAX_SPEED: 64,
+    SPEED_ACCEL: 0.45,
+    DINO_X: -6,
+    GROUND_Y: 0,
+    SPAWN_X: 62,
+    DESPAWN_X: -26
+};
+
+const game = {
+    phase: 'MENU', // 'MENU', 'PLAYING', 'GAMEOVER'
+    viewMode: '3D', // '3D' or '2D'
+    isNight: true,
+    soundOn: true,
+    score: 0,
+    best: parseInt(localStorage.getItem('dino_3d2d_best') || '0', 10),
+    speed: CFG.BASE_SPEED,
+    lastMilestone: 0,
+    clock: 0,
+    // Superadmin flags
+    adminAuth: false,
+    godMode: false,
+    infiniteJump: false,
+    autoPilot: false
+};
+
+// --- SIMPLE WEB AUDIO SYNTHESIZER (Zero external dependencies) ---
+let audioCtx = null;
+function playTone(freqStart, freqEnd, duration, type = 'triangle') {
+    if (!game.soundOn) return;
+    try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freqStart, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freqEnd, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+}
+
+// --- THREE.JS SCENE GLOBALS ---
+let scene, camera, renderer, dirLight, hemiLight;
+let dinoObj, groundMesh, sunMoon, starsMesh;
+let obstacles = [];
+let sceneryItems = [];
+let particles = [];
+let spawnCooldown = 0;
+
+// --- PROCEDURAL TEXTURE HELPER ---
+function makeGroundTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 256;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#111625';
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, 254, 254);
+    for (let i = 0; i < 900; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(56, 189, 248, 0.22)' : 'rgba(52, 211, 153, 0.18)';
+        ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(24, 6);
+    return tex;
+}
+
+// --- INITIALIZE 3D & 2D ENGINE ---
+function initEngine() {
+    const canvas = document.getElementById('three-canvas');
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x090b10);
+    scene.fog = new THREE.Fog(0x090b10, 38, 120);
+
+    camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 200);
+    applyCameraImmediate();
+
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    // Lighting
+    hemiLight = new THREE.HemisphereLight(0x38bdf8, 0x0f172a, 0.85);
+    scene.add(hemiLight);
+
+    dirLight = new THREE.DirectionalLight(0xe0f2fe, 1.15);
+    dirLight.position.set(14, 26, 16);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    const d = 30;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    scene.add(dirLight);
+
+    buildEnvironment();
+    buildDino();
+    updateScoreDisplay();
+}
+
+function buildEnvironment() {
+    // Spatial Dark Grid Ground
+    const groundMat = new THREE.MeshStandardMaterial({ map: makeGroundTexture(), roughness: 0.75, metalness: 0.2 });
+    groundMesh = new THREE.Mesh(new THREE.BoxGeometry(240, 2, 70), groundMat);
+    groundMesh.position.set(20, -1, 0);
+    groundMesh.receiveShadow = true;
+    scene.add(groundMesh);
+
+    // Center Track Strip
+    const trackMat = new THREE.MeshStandardMaterial({ color: 0x161d31, roughness: 0.65, metalness: 0.25 });
+    const trackStrip = new THREE.Mesh(new THREE.BoxGeometry(240, 0.08, 4.2), trackMat);
+    trackStrip.position.set(20, 0.02, 0);
+    trackStrip.receiveShadow = true;
+    scene.add(trackStrip);
+
+    // Glowing Spatial Orb (Sun / Moon)
+    sunMoon = new THREE.Mesh(
+        new THREE.SphereGeometry(3.8, 24, 24),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, fog: false })
+    );
+    sunMoon.position.set(35, 22, -35);
+    scene.add(sunMoon);
+
+    // Constellation Starfield
+    const starGeo = new THREE.BufferGeometry();
+    const starPts = new Float32Array(300 * 3);
+    for (let i = 0; i < starPts.length; i += 3) {
+        starPts[i] = (Math.random() - 0.3) * 120;
+        starPts[i + 1] = 6 + Math.random() * 34;
+        starPts[i + 2] = -20 - Math.random() * 30;
+    }
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPts, 3));
+    starsMesh = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.36, fog: false }));
+    starsMesh.visible = true;
+    scene.add(starsMesh);
+
+    // 3D Animated Scenery on BOTH Sides (Foreground z > 0 hidden in 2D mode so Dino is never blocked)
+    const rockMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75, metalness: 0.2 });
+    const cactusMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.25, roughness: 0.5 });
+    const tumbleMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, wireframe: true });
+
+    for (const side of [-1, 1]) {
+        for (let i = 0; i < 14; i++) {
+            const group = new THREE.Group();
+            const zPos = side * (4.5 + Math.random() * 16);
+            const xPos = -22 + i * 8 + Math.random() * 3;
+            const kind = i % 3;
+
+            let animMesh = null;
+            if (kind === 0) {
+                const h = 2.5 + Math.random() * 4.5;
+                const mesa = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 2.2, h, 7), rockMat);
+                mesa.position.y = h / 2;
+                mesa.castShadow = true;
+                mesa.receiveShadow = true;
+                group.add(mesa);
+            } else if (kind === 1) {
+                const h = 1.6 + Math.random() * 1.4;
+                animMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, h, 8), cactusMat);
+                animMesh.position.y = h / 2;
+                animMesh.castShadow = true;
+                group.add(animMesh);
+            } else {
+                animMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(0.45, 1), tumbleMat);
+                animMesh.position.y = 0.45;
+                group.add(animMesh);
+            }
+
+            group.position.set(xPos, 0, zPos);
+            scene.add(group);
+            sceneryItems.push({ group, animMesh, kind, side, phase: Math.random() * 6 });
+        }
+    }
+}
+
+function buildDino() {
+    const root = new THREE.Group();
+    root.position.set(CFG.DINO_X, CFG.GROUND_Y, 0);
+
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.5 });
+    const bellyMat = new THREE.MeshStandardMaterial({ color: 0xbbf7d0, roughness: 0.6 });
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+
+    const bodyGroup = new THREE.Group();
+    bodyGroup.position.y = 1.3;
+    root.add(bodyGroup);
+
+    // Torso & Belly
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.15, 0.9), bodyMat);
+    torso.castShadow = true;
+    const belly = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.85, 0.94), bellyMat);
+    belly.position.set(0.15, -0.08, 0);
+    bodyGroup.add(torso, belly);
+
+    // Head & Snout
+    const head = new THREE.Group();
+    head.position.set(0.65, 0.82, 0);
+    const skull = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.72, 0.82), bodyMat);
+    skull.castShadow = true;
+    const snout = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.44, 0.74), bodyMat);
+    snout.position.set(0.62, -0.08, 0);
+    snout.castShadow = true;
+    const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.1), eyeMat);
+    eyeR.position.set(0.28, 0.14, 0.41);
+    const eyeL = eyeR.clone();
+    eyeL.position.z = -0.41;
+    head.add(skull, snout, eyeR, eyeL);
+    bodyGroup.add(head);
+
+    // Tiny Arms
+    const armR = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.16, 0.16), bodyMat);
+    armR.position.set(0.75, 0.05, 0.48);
+    const armL = armR.clone();
+    armL.position.z = -0.48;
+    bodyGroup.add(armR, armL);
+
+    // Tail
+    const tail = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.48, 0.48), bodyMat);
+    tail.position.set(-1.05, -0.05, 0);
+    tail.rotation.z = 0.18;
+    tail.castShadow = true;
+    bodyGroup.add(tail);
+
+    // Legs
+    function makeLeg(z) {
+        const pivot = new THREE.Group();
+        pivot.position.set(-0.1, 0.75, z);
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.75, 0.28), bodyMat);
+        leg.position.y = -0.35;
+        leg.castShadow = true;
+        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.16, 0.3), bodyMat);
+        foot.position.set(0.08, -0.68, 0);
+        pivot.add(leg, foot);
+        return pivot;
+    }
+    const legR = makeLeg(0.28);
+    const legL = makeLeg(-0.28);
+    root.add(legR, legL);
+
+    scene.add(root);
+    dinoObj = {
+        root,
+        bodyGroup,
+        head,
+        tail,
+        legR,
+        legL,
+        vy: 0,
+        grounded: true,
+        ducking: false,
+        stride: 0
+    };
+}
+
+// --- OBSTACLES ---
+function createObstacle() {
+    const group = new THREE.Group();
+    const isBird = game.score > 150 && Math.random() > 0.72;
+    let type = 'cactus';
+    let y = 0;
+    let w = 1.0, h = 2.1;
+    let wingL = null, wingR = null;
+
+    if (isBird) {
+        type = 'bird';
+        const heights = [0.95, 1.85, 2.9];
+        y = heights[Math.floor(Math.random() * heights.length)];
+        w = 1.5;
+        h = 0.85;
+
+        const birdMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 });
+        const wingMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5, side: THREE.DoubleSide });
+        const body = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.45, 0.45), birdMat);
+        body.castShadow = true;
+        const beak = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.65, 4), birdMat);
+        beak.rotation.z = Math.PI / 2;
+        beak.position.x = -0.85;
+
+        wingL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.08, 1.3), wingMat);
+        wingL.position.set(0, 0.15, 0.7);
+        wingR = wingL.clone();
+        wingR.position.z = -0.7;
+
+        group.add(body, beak, wingL, wingR);
+    } else {
+        const count = Math.random() > 0.55 ? 2 : 1;
+        w = count * 0.9;
+        h = 2.15;
+        const cMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.65 });
+        for (let i = 0; i < count; i++) {
+            const ch = 1.6 + Math.random() * 0.7;
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, ch, 8), cMat);
+            trunk.position.set((i - (count - 1) / 2) * 0.85, ch / 2, 0);
+            trunk.castShadow = true;
+            const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.65, 6), cMat);
+            arm.position.set(trunk.position.x + 0.3, ch * 0.6, 0);
+            arm.rotation.z = -Math.PI / 3;
+            group.add(trunk, arm);
+        }
+    }
+
+    group.position.set(CFG.SPAWN_X, y, 0);
+    scene.add(group);
+    obstacles.push({ group, type, w, h, wingL, wingR, flap: 0 });
+}
+
+function addDust(x, y, color = 0xd6b485, count = 6) {
+    const mat = new THREE.MeshBasicMaterial({ color });
+    const geo = new THREE.BoxGeometry(0.16, 0.16, 0.16);
+    for (let i = 0; i < count; i++) {
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(x, y, (Math.random() - 0.5) * 0.6);
+        scene.add(m);
+        particles.push({
+            m,
+            vx: (Math.random() - 0.5) * 7,
+            vy: 2 + Math.random() * 5,
+            life: 0.4
+        });
+    }
+}
+
+// --- VIEW MODE (3D CHASE vs 2D CLASSIC) & DAY/NIGHT ---
+function setViewMode(mode) {
+    game.viewMode = mode;
+    const is3D = mode === '3D';
+    document.getElementById('view-mode-text').textContent = is3D ? 'MODE: 3D CHASE' : 'MODE: 2D CLASSIC';
+
+    // Hide foreground props (side === 1, z > 0) in 2D Classic Mode so nothing ever blocks the Dino view
+    for (const item of sceneryItems) {
+        if (item.side === 1) {
+            item.group.visible = is3D;
+        }
+    }
+
+    // Update Menu Selector Buttons
+    const btn3d = document.getElementById('select-3d');
+    const btn2d = document.getElementById('select-2d');
+    if (is3D) {
+        btn3d.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white/15 text-sky-300 border border-sky-400/40 shadow transition cursor-pointer';
+        btn2d.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition cursor-pointer';
+    } else {
+        btn2d.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold bg-white/15 text-emerald-300 border border-emerald-400/40 shadow transition cursor-pointer';
+        btn3d.className = 'py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-400 hover:text-white transition cursor-pointer';
+    }
+}
+
+function applyCameraImmediate() {
+    if (!camera) return;
+    if (game.viewMode === '3D') {
+        camera.fov = 54;
+        camera.position.set(-14.5, 5.4, 0);
+        camera.lookAt(7, 2.2, 0);
+    } else {
+        camera.fov = 34;
+        camera.position.set(2.5, 3.8, 25);
+        camera.lookAt(2.5, 2.8, 0);
+    }
+    camera.updateProjectionMatrix();
+}
+
+function toggleDayNight(forceNight = null) {
+    game.isNight = forceNight !== null ? forceNight : !game.isNight;
+    const sky = game.isNight ? 0x090b10 : 0xe0f2fe;
+    scene.background.setHex(sky);
+    scene.fog.color.setHex(sky);
+    dirLight.intensity = game.isNight ? 1.15 : 1.25;
+    hemiLight.intensity = game.isNight ? 0.85 : 0.95;
+    sunMoon.material.color.setHex(game.isNight ? 0x38bdf8 : 0xfde047);
+    starsMesh.visible = game.isNight;
+    document.body.classList.toggle('light-ui', !game.isNight);
+    const lbl = document.getElementById('theme-label');
+    if (lbl) lbl.textContent = game.isNight ? 'Light' : 'Dark';
+}
+
+// --- PLAYER CONTROLS ---
+function jump() {
+    if (game.phase !== 'PLAYING') return;
+    if (dinoObj.grounded || game.infiniteJump) {
+        dinoObj.vy = CFG.JUMP_VEL;
+        dinoObj.grounded = false;
+        dinoObj.ducking = false;
+        playTone(280, 560, 0.14);
+        addDust(CFG.DINO_X, dinoObj.root.position.y + 0.15);
+    }
+}
+
+function duck(state) {
+    if (game.phase !== 'PLAYING') return;
+    if (state && !dinoObj.ducking) playTone(180, 110, 0.08);
+    dinoObj.ducking = state;
+}
+
+function startRun() {
+    game.phase = 'PLAYING';
+    game.score = 0;
+    game.lastMilestone = 0;
+    game.speed = parseFloat(document.getElementById('rng-speed').value) || CFG.BASE_SPEED;
+
+    obstacles.forEach(o => scene.remove(o.group));
+    obstacles = [];
+
+    dinoObj.root.position.set(CFG.DINO_X, CFG.GROUND_Y, 0);
+    dinoObj.vy = 0;
+    dinoObj.grounded = true;
+    dinoObj.ducking = false;
+    spawnCooldown = 1.0;
+
+    document.getElementById('menu-overlay').classList.add('hidden');
+    if (window.innerWidth < 640) {
+        document.getElementById('touch-bar').classList.remove('hidden');
+        document.getElementById('touch-bar').classList.add('flex');
+    }
+    updateScoreDisplay();
+}
+
+function endRun() {
+    game.phase = 'GAMEOVER';
+    playTone(160, 55, 0.28, 'sawtooth');
+    addDust(CFG.DINO_X, dinoObj.root.position.y + 1.0, 0xef4444, 16);
+
+    const finalScore = Math.floor(game.score);
+    if (finalScore > game.best) {
+        game.best = finalScore;
+        localStorage.setItem('dino_3d2d_best', String(game.best));
+    }
+
+    document.getElementById('menu-title').textContent = 'GAME OVER';
+    document.getElementById('menu-desc').textContent = 'Switch between 3D Mode and 2D Classic Mode anytime!';
+    document.getElementById('score-summary').classList.remove('hidden');
+    document.getElementById('summary-score').textContent = String(finalScore).padStart(5, '0');
+    document.getElementById('summary-best').textContent = String(game.best).padStart(5, '0');
+    document.getElementById('btn-play').textContent = 'PLAY AGAIN';
+    document.getElementById('menu-overlay').classList.remove('hidden');
+    document.getElementById('touch-bar').classList.add('hidden');
+    updateScoreDisplay();
+}
+
+function updateScoreDisplay() {
+    document.getElementById('ui-score').textContent = String(Math.floor(game.score)).padStart(5, '0');
+    document.getElementById('ui-best').textContent = String(game.best).padStart(5, '0');
+}
+
+// --- MAIN FRAME UPDATE ---
+function stepSimulation(dt) {
+    game.clock += dt;
+
+    // Smoothly interpolate camera between 3D Chase and 2D Classic Side View
+    const targetFov = game.viewMode === '3D' ? 54 : 34;
+    const targetPos = game.viewMode === '3D'
+        ? new THREE.Vector3(-14.5, 5.4 + (dinoObj ? dinoObj.root.position.y * 0.35 : 0), 0)
+        : new THREE.Vector3(2.5, 3.8, 25);
+    const targetLook = game.viewMode === '3D'
+        ? new THREE.Vector3(7, 2.2 + (dinoObj ? dinoObj.root.position.y * 0.25 : 0), 0)
+        : new THREE.Vector3(2.5, 2.8, 0);
+
+    camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, 8 * dt);
+    camera.updateProjectionMatrix();
+    camera.position.lerp(targetPos, 8 * dt);
+    camera.lookAt(targetLook);
+
+    if (game.phase !== 'PLAYING') {
+        if (dinoObj) {
+            dinoObj.bodyGroup.position.y = 1.3 + Math.sin(game.clock * 4) * 0.04;
+            dinoObj.tail.rotation.y = Math.sin(game.clock * 3) * 0.15;
+        }
+        return;
+    }
+
+    // Superadmin Auto-Pilot AI
+    if (game.autoPilot) {
+        let upcoming = null;
+        for (const o of obstacles) {
+            const dx = o.group.position.x - CFG.DINO_X;
+            if (dx > -0.4 && dx < game.speed * 0.42) {
+                upcoming = o;
+                break;
+            }
+        }
+        if (upcoming) {
+            if (upcoming.type === 'bird' && upcoming.group.position.y > 1.7) {
+                duck(true);
+            } else if (dinoObj.grounded) {
+                jump();
+            }
+        } else {
+            duck(false);
+        }
+    }
+
+    // Speed & Score
+    game.speed = Math.min(CFG.MAX_SPEED, game.speed + CFG.SPEED_ACCEL * dt);
+    game.score += game.speed * 0.55 * dt;
+
+    const milestone = Math.floor(game.score / 500);
+    if (milestone > game.lastMilestone) {
+        game.lastMilestone = milestone;
+        playTone(523, 784, 0.16);
+        toggleDayNight();
+    }
+
+    // Scroll Ground & Both-Sides 3D Scenery
+    groundMesh.material.map.offset.x += game.speed * 0.035 * dt;
+    for (const item of sceneryItems) {
+        item.phase += dt * 4;
+        const rollExtra = item.kind === 2 ? 4.5 : 0;
+        item.group.position.x -= (game.speed + rollExtra) * dt;
+        if (item.kind === 1 && item.animMesh) {
+            item.animMesh.rotation.z = Math.sin(item.phase) * 0.07;
+        } else if (item.kind === 2 && item.animMesh) {
+            item.animMesh.rotation.z += 7 * dt;
+            item.animMesh.position.y = 0.45 + Math.abs(Math.sin(item.phase * 1.4)) * 0.5;
+        }
+        if (item.group.position.x < -28) {
+            item.group.position.x = 75 + Math.random() * 14;
+        }
+    }
+
+    // Dino Physics
+    const g = (dinoObj.ducking && !dinoObj.grounded) ? CFG.FAST_FALL : CFG.GRAVITY;
+    dinoObj.vy += g * dt;
+    dinoObj.root.position.y += dinoObj.vy * dt;
+    if (dinoObj.root.position.y <= CFG.GROUND_Y) {
+        dinoObj.root.position.y = CFG.GROUND_Y;
+        dinoObj.vy = 0;
+        dinoObj.grounded = true;
+    }
+
+    // Dino Animation
+    if (dinoObj.ducking) {
+        dinoObj.bodyGroup.scale.y = THREE.MathUtils.lerp(dinoObj.bodyGroup.scale.y, 0.58, 18 * dt);
+        dinoObj.bodyGroup.position.y = THREE.MathUtils.lerp(dinoObj.bodyGroup.position.y, 0.85, 18 * dt);
+    } else {
+        dinoObj.bodyGroup.scale.y = THREE.MathUtils.lerp(dinoObj.bodyGroup.scale.y, 1.0, 18 * dt);
+    }
+
+    if (dinoObj.grounded) {
+        dinoObj.stride += game.speed * 0.7 * dt;
+        const swing = Math.sin(dinoObj.stride);
+        dinoObj.legR.rotation.z = swing * 0.75;
+        dinoObj.legL.rotation.z = -swing * 0.75;
+        if (!dinoObj.ducking) dinoObj.bodyGroup.position.y = 1.3 + Math.abs(Math.cos(dinoObj.stride)) * 0.12;
+        dinoObj.tail.rotation.y = swing * 0.2;
+    } else {
+        dinoObj.legR.rotation.z = 0.35;
+        dinoObj.legL.rotation.z = -0.25;
+    }
+
+    // Spawn Obstacles
+    spawnCooldown -= dt;
+    if (spawnCooldown <= 0) {
+        createObstacle();
+        spawnCooldown = Math.max(0.75, 1.6 - game.speed * 0.013) + Math.random() * 0.65;
+    }
+
+    // Obstacle Movement & Collision
+    const dinoTop = dinoObj.root.position.y + (dinoObj.ducking ? 1.25 : 2.25);
+    const dinoBot = dinoObj.root.position.y + 0.05;
+    const dinoLeft = CFG.DINO_X - 0.5;
+    const dinoRight = CFG.DINO_X + 0.6;
+
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+        const o = obstacles[i];
+        o.group.position.x -= (o.type === 'bird' ? game.speed * 1.12 : game.speed) * dt;
+        if (o.type === 'bird') {
+            o.flap += 14 * dt;
+            o.wingL.rotation.x = Math.sin(o.flap) * 0.55;
+            o.wingR.rotation.x = -Math.sin(o.flap) * 0.55;
+        }
+
+        const ox = o.group.position.x;
+        const oy = o.group.position.y;
+        const hit = dinoRight > (ox - o.w * 0.42) &&
+                    dinoLeft < (ox + o.w * 0.42) &&
+                    dinoTop > oy &&
+                    dinoBot < (oy + o.h);
+
+        if (hit) {
+            if (game.godMode) {
+                addDust(ox, oy + 0.8, 0x10b981, 10);
+                scene.remove(o.group);
+                obstacles.splice(i, 1);
+                continue;
+            } else {
+                endRun();
+                return;
+            }
+        }
+
+        if (ox < CFG.DESPAWN_X) {
+            scene.remove(o.group);
+            obstacles.splice(i, 1);
+        }
+    }
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life -= dt;
+        p.m.position.x += p.vx * dt;
+        p.m.position.y += p.vy * dt;
+        p.m.scale.setScalar(Math.max(0.01, p.life * 2));
+        if (p.life <= 0) {
+            scene.remove(p.m);
+            particles.splice(i, 1);
+        }
+    }
+
+    updateScoreDisplay();
+}
+
+// --- SECRET '.' (5 TIMES) SUPERADMIN TRIGGER ---
+let dotHits = 0;
+let dotTimer = 0;
+
+function registerDotPress() {
+    const now = Date.now();
+    if (now - dotTimer > 2500) dotHits = 0;
+    dotTimer = now;
+    dotHits++;
+
+    if (dotHits >= 5) {
+        dotHits = 0;
+        if (game.adminAuth) {
+            document.getElementById('superadmin-panel').classList.toggle('hidden');
+        } else {
+            document.getElementById('login-err-msg').classList.add('hidden');
+            document.getElementById('admin-login-box').classList.remove('hidden');
+            document.getElementById('inp-admin-user').focus();
+        }
+    }
+}
+
+// --- BIND UI & INPUT EVENTS ---
+function bindEvents() {
+    document.getElementById('btn-play').addEventListener('click', startRun);
+
+    document.getElementById('select-3d').addEventListener('click', () => setViewMode('3D'));
+    document.getElementById('select-2d').addEventListener('click', () => setViewMode('2D'));
+    document.getElementById('btn-view-mode').addEventListener('click', () => {
+        setViewMode(game.viewMode === '3D' ? '2D' : '3D');
+    });
+
+    document.getElementById('btn-day-night').addEventListener('click', () => toggleDayNight());
+    document.getElementById('btn-audio').addEventListener('click', () => {
+        game.soundOn = !game.soundOn;
+        document.getElementById('audio-on').classList.toggle('hidden', !game.soundOn);
+        document.getElementById('audio-off').classList.toggle('hidden', game.soundOn);
+    });
+
+    document.getElementById('dot-trigger-btn').addEventListener('click', registerDotPress);
+
+    // Keyboard
+    window.addEventListener('keydown', (e) => {
+        if (e.key === '.') {
+            registerDotPress();
+            return;
+        }
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+
+        if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+            e.preventDefault();
+            if (game.phase !== 'PLAYING' && document.getElementById('admin-login-box').classList.contains('hidden')) {
+                startRun();
+            } else {
+                jump();
+            }
+        } else if (e.code === 'ArrowDown' || e.code === 'KeyS') {
+            e.preventDefault();
+            duck(true);
+        } else if (e.code === 'KeyV') {
+            setViewMode(game.viewMode === '3D' ? '2D' : '3D');
+        }
+    });
+
+    window.addEventListener('keyup', (e) => {
+        if (e.code === 'ArrowDown' || e.code === 'KeyS') duck(false);
+    });
+
+    // Touch
+    const canvas = document.getElementById('three-canvas');
+    let touchY = 0;
+    canvas.addEventListener('touchstart', (e) => {
+        touchY = e.touches[0].clientY;
+        if (game.phase === 'PLAYING') jump();
+    }, { passive: true });
+    canvas.addEventListener('touchmove', (e) => {
+        if (e.touches[0].clientY - touchY > 32) duck(true);
+    }, { passive: true });
+    canvas.addEventListener('touchend', () => duck(false), { passive: true });
+
+    document.getElementById('btn-touch-jump').addEventListener('touchstart', (e) => { e.preventDefault(); jump(); });
+    document.getElementById('btn-touch-duck').addEventListener('touchstart', (e) => { e.preventDefault(); duck(true); });
+    document.getElementById('btn-touch-duck').addEventListener('touchend', (e) => { e.preventDefault(); duck(false); });
+
+    // Superadmin Auth Form (superadmin / 5superkiller)
+    document.getElementById('btn-close-login').addEventListener('click', () => {
+        document.getElementById('admin-login-box').classList.add('hidden');
+    });
+    document.getElementById('form-admin-login').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('inp-admin-user').value.trim();
+        const p = document.getElementById('inp-admin-pass').value;
+        if (u === 'superadmin' && p === '5superkiller') {
+            game.adminAuth = true;
+            document.getElementById('admin-login-box').classList.add('hidden');
+            document.getElementById('superadmin-panel').classList.remove('hidden');
+            playTone(440, 880, 0.2);
+        } else {
+            document.getElementById('login-err-msg').classList.remove('hidden');
+        }
+    });
+
+    // Superadmin Controls
+    document.getElementById('btn-hide-admin').addEventListener('click', () => {
+        document.getElementById('superadmin-panel').classList.add('hidden');
+    });
+    document.getElementById('chk-god').addEventListener('change', (e) => {
+        game.godMode = e.target.checked;
+        document.getElementById('badge-god').classList.toggle('hidden', !game.godMode);
+    });
+    document.getElementById('chk-fly').addEventListener('change', (e) => {
+        game.infiniteJump = e.target.checked;
+    });
+    document.getElementById('chk-bot').addEventListener('change', (e) => {
+        game.autoPilot = e.target.checked;
+        document.getElementById('badge-bot').classList.toggle('hidden', !game.autoPilot);
+    });
+    document.getElementById('rng-speed').addEventListener('input', (e) => {
+        game.speed = parseFloat(e.target.value);
+        document.getElementById('lbl-speed').textContent = e.target.value;
+    });
+    document.getElementById('btn-adm-score').addEventListener('click', () => {
+        game.score += 1000;
+        updateScoreDisplay();
+    });
+    document.getElementById('btn-adm-clear').addEventListener('click', () => {
+        obstacles.forEach(o => scene.remove(o.group));
+        obstacles = [];
+    });
+
+    window.addEventListener('resize', () => {
+        if (!camera || !renderer) return;
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+}
+
+// --- BOOT & ANIMATION LOOP ---
+let prevTime = 0;
+function loop(now = 0) {
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (now - prevTime) / 1000 || 0.016);
+    prevTime = now;
+    stepSimulation(dt);
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    initEngine();
+    bindEvents();
+    loop();
+});
+</script>
+</body>
+</html>
