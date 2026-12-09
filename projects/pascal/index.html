@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pascal Studio Pro - Online Pascal IDE & Compiler</title>
+    <title>Pascal Studio Pro - Online Pascal IDE &amp; Compiler</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -641,7 +641,6 @@
 
                 <!-- Standard Flowchart Shapes Matching Reference Table -->
                 <div class="grid grid-cols-2 md:grid-cols-1 gap-2">
-                    <!-- 1. Start / Stop Stadium (ආරම්භය හෝ අවසානය) -->
                     <button class="fc-add-block flex items-center gap-2.5 p-2 rounded-lg hover:bg-gray-500/15 text-left cursor-pointer transition" style="border: 1px solid var(--border-color);" data-type="start">
                         <svg width="46" height="26" viewBox="0 0 60 34" class="shrink-0">
                             <rect x="2" y="2" width="56" height="30" rx="15" ry="15" class="fc-svg-shape" style="stroke: #10b981;" />
@@ -652,7 +651,6 @@
                         </div>
                     </button>
 
-                    <!-- 2. Input / Output Parallelogram (ආදානය හෝ ප්‍රතිදානය) -->
                     <button class="fc-add-block flex items-center gap-2.5 p-2 rounded-lg hover:bg-gray-500/15 text-left cursor-pointer transition" style="border: 1px solid var(--border-color);" data-type="input">
                         <svg width="46" height="26" viewBox="0 0 60 34" class="shrink-0">
                             <polygon points="12,2 58,2 48,32 2,32" class="fc-svg-shape" style="stroke: #3b82f6;" />
@@ -673,7 +671,6 @@
                         </div>
                     </button>
 
-                    <!-- 3. Process Rectangle (ක්‍රියාවලිය) -->
                     <button class="fc-add-block flex items-center gap-2.5 p-2 rounded-lg hover:bg-gray-500/15 text-left cursor-pointer transition" style="border: 1px solid var(--border-color);" data-type="process">
                         <svg width="46" height="26" viewBox="0 0 60 34" class="shrink-0">
                             <rect x="3" y="3" width="54" height="28" class="fc-svg-shape" style="stroke: #6366f1;" />
@@ -684,7 +681,6 @@
                         </div>
                     </button>
 
-                    <!-- Declare Variables (Process Box) -->
                     <button class="fc-add-block flex items-center gap-2.5 p-2 rounded-lg hover:bg-gray-500/15 text-left cursor-pointer transition" style="border: 1px solid var(--border-color);" data-type="declare">
                         <svg width="46" height="26" viewBox="0 0 60 34" class="shrink-0">
                             <rect x="3" y="3" width="54" height="28" stroke-dasharray="4 2" class="fc-svg-shape" style="stroke: #14b8a6;" />
@@ -695,7 +691,6 @@
                         </div>
                     </button>
 
-                    <!-- 4. Decision Diamond (තීරණය) -->
                     <button class="fc-add-block flex items-center gap-2.5 p-2 rounded-lg hover:bg-gray-500/15 text-left cursor-pointer transition" style="border: 1px solid var(--border-color);" data-type="decision">
                         <svg width="46" height="30" viewBox="0 0 60 38" class="shrink-0">
                             <polygon points="30,2 56,19 30,36 4,19" class="fc-svg-shape" style="stroke: #f59e0b;" />
@@ -706,7 +701,6 @@
                         </div>
                     </button>
 
-                    <!-- Loop Diamond (තීරණය - පුනරාවර්තන) -->
                     <button class="fc-add-block flex items-center gap-2.5 p-2 rounded-lg hover:bg-gray-500/15 text-left cursor-pointer transition" style="border: 1px solid var(--border-color);" data-type="loop">
                         <svg width="46" height="30" viewBox="0 0 60 38" class="shrink-0">
                             <polygon points="30,2 56,19 30,36 4,19" class="fc-svg-shape" style="stroke: #a855f7;" />
@@ -717,7 +711,6 @@
                         </div>
                     </button>
 
-                    <!-- 5. Connector Circle (සම්බන්ධකය) -->
                     <button class="fc-add-block flex items-center gap-2.5 p-2 rounded-lg hover:bg-gray-500/15 text-left cursor-pointer transition" style="border: 1px solid var(--border-color);" data-type="connector">
                         <svg width="46" height="28" viewBox="0 0 60 34" class="shrink-0">
                             <circle cx="30" cy="17" r="13" class="fc-svg-shape" style="stroke: #94a3b8;" />
@@ -728,7 +721,6 @@
                         </div>
                     </button>
 
-                    <!-- 6. Stop Stadium (අවසානය) -->
                     <button class="fc-add-block flex items-center gap-2.5 p-2 rounded-lg hover:bg-gray-500/15 text-left cursor-pointer transition" style="border: 1px solid var(--border-color);" data-type="stop">
                         <svg width="46" height="26" viewBox="0 0 60 34" class="shrink-0">
                             <rect x="2" y="2" width="56" height="30" rx="15" ry="15" class="fc-svg-shape" style="stroke: #ef4444;" />
@@ -742,7 +734,7 @@
 
                 <!-- Flowchart Templates & Optimization Actions -->
                 <div class="border-t border-gray-600/40 pt-2.5 mt-1 space-y-2">
-                    <label class="block text-[11px] font-semibold toolbar-muted">Example Flowcharts:</label>
+                    <label for="fc-template-select" class="block text-[11px] font-semibold toolbar-muted">Example Flowcharts:</label>
                     <select id="fc-template-select" style="background-color: var(--bg-app); color: var(--text-primary); border: 1px solid var(--border-color);" class="w-full text-xs rounded-lg px-2 py-1.5 outline-none cursor-pointer">
                         <option value="sum">1. Add Two Numbers (සංඛ්‍යා දෙකක එකතුව)</option>
                         <option value="evenodd">2. Even or Odd (ඔත්තේ / ඉරට්ටේ)</option>
@@ -774,7 +766,6 @@
 
             <!-- Center Interactive Flowchart Canvas -->
             <div id="fc-canvas-container" class="flex-1 relative overflow-auto flowchart-canvas-grid">
-                <!-- Connection Instructions Banner -->
                 <div id="fc-connect-banner" style="background-color: var(--bg-toolbar); border: 1px solid var(--border-color);" class="sticky top-2 left-2 right-2 mx-auto w-fit z-30 px-3 py-1 rounded-full text-[11px] shadow-lg flex items-center gap-2 pointer-events-none">
                     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                     <span id="fc-status-hint">Drag symbols to arrange • Click output dot (●) then target symbol to connect</span>
@@ -821,7 +812,6 @@
                         <p id="fc-prop-help" class="text-[10px] text-gray-400 mt-1"></p>
                     </div>
 
-                    <!-- Connection Outgoing Selectors -->
                     <div id="fc-conn-next-wrap" class="space-y-1">
                         <label class="block text-gray-300 font-medium">Next Block:</label>
                         <select id="fc-prop-next" style="background-color: var(--bg-app); color: var(--text-primary); border: 1px solid var(--border-color);" class="w-full px-2 py-1.5 rounded font-mono text-xs outline-none"></select>
@@ -856,7 +846,6 @@
             <!-- Authentic Windows Command Prompt Title Bar -->
             <div id="console-header" class="flex items-center justify-between px-2.5 py-1 bg-[#1f1f1f] border-b border-[#333333] text-gray-200 shrink-0 select-none gap-2">
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                    <!-- CMD Icon & Title -->
                     <div class="flex items-center gap-1.5 pr-1 shrink-0">
                         <span class="inline-flex items-center justify-center px-1.5 py-0.5 bg-black border border-gray-500 text-white font-mono text-[10px] font-bold leading-none">C:\&gt;</span>
                         <span id="cmd-window-title" class="font-mono text-xs text-gray-100 font-semibold hidden sm:inline">C:\PASCAL\BIN\cmd.exe</span>
@@ -864,7 +853,6 @@
 
                     <div class="h-4 w-px bg-gray-600/60 shrink-0"></div>
 
-                    <!-- Console Sub-Tabs: CMD Output vs Problems vs Variables -->
                     <button id="tab-terminal" class="console-tab-btn flex items-center gap-1 font-mono text-xs px-2 py-0.5 rounded bg-white/15 text-white border border-white/25 cursor-pointer shrink-0">
                         <span>Console</span>
                     </button>
@@ -877,7 +865,6 @@
                         <span id="var-count-badge" class="text-[10px] px-1.5 rounded-full bg-gray-700 text-gray-300">0</span>
                     </button>
 
-                    <!-- Execution Status Pill -->
                     <span id="status-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-gray-300 shrink-0">
                         Ready
                     </span>
@@ -898,18 +885,15 @@
 
                     <div class="h-4 w-px bg-gray-600/60 mx-1"></div>
 
-                    <!-- Float / Undock Movable CMD Window -->
                     <button id="btn-float-console" title="Pop Out / Dock CMD Window (Drag title bar to move anywhere)" class="flex items-center gap-1 px-2 py-1 rounded text-xs text-sky-300 hover:bg-sky-500/20 transition cursor-pointer">
                         <i data-lucide="picture-in-picture-2" class="w-3.5 h-3.5"></i>
                         <span id="float-label" class="hidden md:inline">Pop Out</span>
                     </button>
 
-                    <!-- Minimize (_) -->
                     <button id="btn-min-console" title="Minimize CMD" class="w-7 h-6 flex items-center justify-center rounded hover:bg-white/15 text-gray-200 font-mono text-xs cursor-pointer">
                         &#9472;
                     </button>
 
-                    <!-- Maximize / Restore (□) -->
                     <button id="btn-max-console" title="Maximize / Restore CMD" class="w-7 h-6 flex items-center justify-center rounded hover:bg-white/15 text-gray-200 font-mono text-xs cursor-pointer">
                         &#9633;
                     </button>
@@ -920,7 +904,6 @@
             <div id="terminal-body" class="flex-1 overflow-y-auto p-3.5 mono-font text-xs sm:text-[13.5px] leading-relaxed select-text cursor-text bg-[#0c0c0c] text-[#cccccc]">
                 <div id="terminal-output" class="whitespace-pre-wrap break-words"></div>
 
-                <!-- Inline CMD Input Line (Appears right at cursor position on read/readln) -->
                 <span id="stdin-inline-wrap" class="hidden items-center">
                     <span id="stdin-mirror" class="text-[#ffffff] whitespace-pre"></span><span class="cmd-block-cursor"></span>
                     <input type="text" id="stdin-input" class="opacity-0 w-0 h-0 p-0 m-0 border-0 outline-none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
@@ -1128,8 +1111,7 @@ begin
 
     target := arr[4];
     writeln;
-    write('Searching for target value ', target, ' using Binary Search...');
-    writeln;
+    writeln('Searching for target value ', target, ' using Binary Search...');
 
     left := 1;
     right := 8;
@@ -1146,7 +1128,7 @@ begin
             right := mid - 1;
     end;
 
-    if arr[mid] = target then
+    if (mid >= 1) and (mid <= 8) and (arr[mid] = target) then
         writeln('Found ', target, ' at index position [', mid, ']!')
     else
         writeln('Target not found.');
@@ -1294,18 +1276,30 @@ end.`,
 
         strings: `program StringPalindromeAndCaesarCipher;
 var
-    inputStr, revStr, cipherStr: integer; { demo }
-    s, cipher: string;
+    s, cleaned, rev, cipher: string;
     i: integer;
     ch: char;
 begin
     s := 'Madam In Eden Im Adam';
     writeln('Original String: ', s);
-
-    { Check Palindrome (ignoring spaces) }
     writeln('Length of string: ', length(s));
     writeln('Uppercase: ', uppercase(s));
     writeln('Lowercase: ', lowercase(s));
+
+    { Palindrome check ignoring spaces and case }
+    cleaned := '';
+    for i := 1 to length(s) do
+        if s[i] <> ' ' then
+            cleaned := cleaned + lowercase(s[i]);
+
+    rev := '';
+    for i := length(cleaned) downto 1 do
+        rev := rev + cleaned[i];
+
+    if cleaned = rev then
+        writeln('Palindrome check: YES (Palindrome)')
+    else
+        writeln('Palindrome check: NO');
 
     { Caesar Cipher Encryption }
     cipher := 'PASCAL';
@@ -1428,6 +1422,7 @@ end.`
             // Character code literal #65
             if (ch === '#') {
                 const startLine = line, startCol = col;
+                const startPos = pos;
                 advance(1);
                 let digits = '';
                 while (pos < len && /[0-9]/.test(source[pos])) {
@@ -1435,15 +1430,23 @@ end.`
                     advance(1);
                 }
                 if (!digits) throw new PascalError('Expected character code digits after "#"', startLine, startCol);
-                tokens.push({ type: 'STRING', value: String.fromCharCode(parseInt(digits, 10)), line: startLine, col: startCol });
+                tokens.push({
+                    type: 'STRING',
+                    value: String.fromCharCode(parseInt(digits, 10)),
+                    raw: source.slice(startPos, pos),
+                    line: startLine,
+                    col: startCol
+                });
                 continue;
             }
 
             // String / Char literals: '...'
             if (ch === "'") {
                 const startLine = line, startCol = col;
+                const startPos = pos;
                 advance(1);
                 let strVal = '';
+                let closed = false;
                 while (pos < len) {
                     if (source[pos] === "'") {
                         if (source[pos + 1] === "'") {
@@ -1451,6 +1454,7 @@ end.`
                             advance(2);
                         } else {
                             advance(1);
+                            closed = true;
                             break;
                         }
                     } else {
@@ -1459,13 +1463,21 @@ end.`
                         advance(1);
                     }
                 }
-                tokens.push({ type: 'STRING', value: strVal, line: startLine, col: startCol });
+                if (!closed) throw new PascalError('Unterminated string literal', startLine, startCol);
+                tokens.push({
+                    type: 'STRING',
+                    value: strVal,
+                    raw: source.slice(startPos, pos),
+                    line: startLine,
+                    col: startCol
+                });
                 continue;
             }
 
             // Hexadecimal numbers: $FF
             if (ch === '$') {
                 const startLine = line, startCol = col;
+                const startPos = pos;
                 advance(1);
                 let hex = '';
                 while (pos < len && /[0-9a-fA-F]/.test(source[pos])) {
@@ -1473,13 +1485,20 @@ end.`
                     advance(1);
                 }
                 if (!hex) throw new PascalError('Expected hexadecimal digits after "$"', startLine, startCol);
-                tokens.push({ type: 'INTEGER', value: parseInt(hex, 16), line: startLine, col: startCol });
+                tokens.push({
+                    type: 'INTEGER',
+                    value: parseInt(hex, 16),
+                    raw: source.slice(startPos, pos),
+                    line: startLine,
+                    col: startCol
+                });
                 continue;
             }
 
             // Numbers (Integer & Real)
             if (/[0-9]/.test(ch)) {
                 const startLine = line, startCol = col;
+                const startPos = pos;
                 let numStr = '';
                 let isReal = false;
                 while (pos < len && /[0-9]/.test(source[pos])) {
@@ -1503,14 +1522,20 @@ end.`
                         numStr += source[pos];
                         advance(1);
                     }
+                    let expDigits = '';
                     while (pos < len && /[0-9]/.test(source[pos])) {
-                        numStr += source[pos];
+                        expDigits += source[pos];
                         advance(1);
                     }
+                    if (!expDigits) {
+                        throw new PascalError('Expected exponent digits after scientific notation', startLine, startCol);
+                    }
+                    numStr += expDigits;
                 }
                 tokens.push({
                     type: isReal ? 'REAL' : 'INTEGER',
                     value: isReal ? parseFloat(numStr) : parseInt(numStr, 10),
+                    raw: source.slice(startPos, pos),
                     line: startLine,
                     col: startCol
                 });
@@ -1537,14 +1562,14 @@ end.`
             // Two-character operators
             const twoChar = source.slice(pos, pos + 2);
             if ([':=', '<>', '<=', '>=', '..'].includes(twoChar)) {
-                tokens.push({ type: 'OP', value: twoChar, line, col });
+                tokens.push({ type: 'OP', value: twoChar, raw: twoChar, line, col });
                 advance(2);
                 continue;
             }
 
             // Single-character operators & punctuation
             if ('+-*/=<>.,:;()[]^@'.includes(ch)) {
-                tokens.push({ type: 'OP', value: ch, line, col });
+                tokens.push({ type: 'OP', value: ch, raw: ch, line, col });
                 advance(1);
                 continue;
             }
@@ -1552,7 +1577,7 @@ end.`
             throw new PascalError(`Unexpected character '${ch}'`, line, col);
         }
 
-        tokens.push({ type: 'EOF', value: 'EOF', line, col });
+        tokens.push({ type: 'EOF', value: 'EOF', raw: 'EOF', line, col });
         return tokens;
     }
 
@@ -2437,6 +2462,8 @@ end.`
                         }
                         const ch = String(rhs)[0] || ' ';
                         lval.box.value = s.substring(0, lval.index - 1) + ch + s.substring(lval.index);
+                    } else if (lval.isArrayItem) {
+                        lval.arrObj.data[lval.actualIdx] = this.coerceValue(rhs, lval.elemType, stmt.line);
                     } else {
                         lval.box.value = this.coerceValue(rhs, lval.box.varType, stmt.line);
                     }
@@ -2497,8 +2524,8 @@ end.`
                 case 'ForStmt': {
                     const rootBox = this.resolveVarBox(env, stmt.varName, stmt.line);
                     if (rootBox.isConst) throw new PascalError(`Cannot assign to loop variable '${stmt.rawVar}'`, stmt.line, null, 'Semantic Error');
-                    let startVal = Math.trunc(await this.evalExpr(stmt.startVal, env));
-                    let endVal = Math.trunc(await this.evalExpr(stmt.endVal, env));
+                    const startVal = Math.trunc(await this.evalExpr(stmt.startVal, env));
+                    const endVal = Math.trunc(await this.evalExpr(stmt.endVal, env));
 
                     rootBox.value = startVal;
                     const step = stmt.isDownTo ? -1 : 1;
@@ -2556,7 +2583,7 @@ end.`
                     for (const t of stmt.targets) {
                         const rootBox = this.resolveVarBox(currentEnv, t.name, t.line, t.col);
                         const lval = await this.resolveLValue(rootBox, t.accessChain, currentEnv, t.line);
-                        const rec = lval.box.value;
+                        const rec = lval.isArrayItem ? lval.arrObj.data[lval.actualIdx] : lval.box.value;
                         if (!rec || !rec.isPascalRecord) {
                             throw new PascalError(`'with' target '${t.rawName}' is not a record`, t.line, t.col, 'Semantic Error');
                         }
@@ -2574,6 +2601,8 @@ end.`
 
         async resolveLValue(rootBox, accessChain, env, line) {
             let currBox = rootBox;
+            let currType = rootBox.varType || null;
+
             for (let i = 0; i < accessChain.length; i++) {
                 const acc = accessChain[i];
                 const val = currBox.value;
@@ -2583,9 +2612,11 @@ end.`
                         throw new PascalError(`Record has no field '${acc.name}'`, line, null, 'Semantic Error');
                     }
                     currBox = val.fields[acc.name];
+                    currType = currBox.varType || null;
                 } else if (acc.type === 'Index') {
                     if (val && val.isPascalArray) {
                         let arrObj = val;
+                        let elemType = currType && currType.elemType ? currType.elemType : null;
                         for (let d = 0; d < acc.indices.length; d++) {
                             const idxExpr = acc.indices[d];
                             const idxVal = Math.trunc(await this.evalExpr(idxExpr, env));
@@ -2595,9 +2626,17 @@ end.`
                             }
                             if (d === acc.indices.length - 1) {
                                 if (i === accessChain.length - 1) {
-                                    return { box: { value: arrObj.data[actualIdx], varType: { base: 'integer' } }, isStringChar: false };
+                                    return {
+                                        box: currBox,
+                                        arrObj,
+                                        actualIdx,
+                                        elemType,
+                                        isArrayItem: true,
+                                        isStringChar: false
+                                    };
                                 } else {
-                                    currBox = { value: arrObj.data[actualIdx], varType: {} };
+                                    currBox = { value: arrObj.data[actualIdx], varType: elemType };
+                                    currType = elemType;
                                 }
                             } else {
                                 arrObj = arrObj.data[actualIdx];
@@ -2625,6 +2664,12 @@ end.`
         }
 
         async execCall(name, rawName, args, env, line) {
+            // Control flow statements written as calls
+            if (name === 'break') throw new ControlSignal('BREAK');
+            if (name === 'continue') throw new ControlSignal('CONTINUE');
+            if (name === 'exit') throw new ControlSignal('EXIT');
+            if (name === 'halt') throw new ControlSignal('HALT');
+
             // Built-in procedures
             if (name === 'write' || name === 'writeln') {
                 let outStr = '';
@@ -2635,7 +2680,7 @@ end.`
                         const w = Math.trunc(await this.evalExpr(argObj.width, env));
                         if (argObj.decimals && typeof val === 'number') {
                             const d = Math.trunc(await this.evalExpr(argObj.decimals, env));
-                            formatted = val.toFixed(d);
+                            formatted = val.toFixed(Math.max(0, d));
                         }
                         if (formatted.length < w) {
                             formatted = ' '.repeat(w - formatted.length) + formatted;
@@ -2654,17 +2699,26 @@ end.`
                         throw new PascalError(`Argument to ${name} must be a variable`, line, null, 'Semantic Error');
                     }
                     const rootBox = this.resolveVarBox(env, argObj.expr.name, line);
+                    if (rootBox.isConst) {
+                        throw new PascalError(`Cannot read into constant '${argObj.expr.rawName}'`, line, null, 'Semantic Error');
+                    }
                     const lval = await this.resolveLValue(rootBox, argObj.expr.accessChain, env, line);
                     const rawInput = await this.onReadLine();
                     let parsedVal = rawInput;
-                    const bType = lval.box.varType ? lval.box.varType.base : 'string';
+                    const bType = lval.isArrayItem
+                        ? (lval.elemType ? lval.elemType.base : 'integer')
+                        : (lval.box.varType ? lval.box.varType.base : 'string');
 
                     if (bType === 'integer') parsedVal = parseInt(rawInput, 10) || 0;
                     else if (bType === 'real') parsedVal = parseFloat(rawInput) || 0.0;
                     else if (bType === 'boolean') parsedVal = rawInput.toLowerCase() === 'true';
                     else if (bType === 'char') parsedVal = rawInput[0] || ' ';
 
-                    lval.box.value = parsedVal;
+                    if (lval.isArrayItem) {
+                        lval.arrObj.data[lval.actualIdx] = parsedVal;
+                    } else {
+                        lval.box.value = parsedVal;
+                    }
                 }
                 return;
             }
@@ -2673,30 +2727,48 @@ end.`
             if (name === 'textcolor') {
                 const cIdx = Math.trunc(await this.evalExpr(args[0].expr, env));
                 const colors = Object.keys(CRT_COLORS);
-                const colName = colors[cIdx % colors.length] || 'white';
+                const colName = colors[Math.abs(cIdx) % colors.length] || 'white';
                 this.currentTextColor = CRT_COLORS[colName] || '#ffffff';
                 return;
             }
             if (name === 'textbackground') {
                 const cIdx = Math.trunc(await this.evalExpr(args[0].expr, env));
                 const colors = Object.keys(CRT_COLORS);
-                const colName = colors[cIdx % colors.length] || 'black';
+                const colName = colors[Math.abs(cIdx) % colors.length] || 'black';
                 this.currentTextBg = CRT_COLORS[colName] || '#000000';
                 return;
             }
             if (name === 'delay') {
                 const ms = Math.trunc(await this.evalExpr(args[0].expr, env));
-                await new Promise(r => setTimeout(r, ms));
+                await new Promise(r => setTimeout(r, Math.max(0, ms)));
                 return;
             }
             if (name === 'inc') {
-                const box = this.resolveVarBox(env, args[0].expr.name, line);
-                box.value += args.length > 1 ? Math.trunc(await this.evalExpr(args[1].expr, env)) : 1;
+                const argExpr = args[0].expr;
+                if (argExpr.type !== 'VarExpr') throw new PascalError(`Argument to inc must be a variable`, line, null, 'Semantic Error');
+                const rootBox = this.resolveVarBox(env, argExpr.name, line);
+                if (rootBox.isConst) throw new PascalError(`Cannot increment constant '${argExpr.rawName}'`, line, null, 'Semantic Error');
+                const lval = await this.resolveLValue(rootBox, argExpr.accessChain, env, line);
+                const step = args.length > 1 ? Math.trunc(await this.evalExpr(args[1].expr, env)) : 1;
+                if (lval.isArrayItem) {
+                    lval.arrObj.data[lval.actualIdx] = Math.trunc(lval.arrObj.data[lval.actualIdx]) + step;
+                } else {
+                    lval.box.value = Math.trunc(lval.box.value) + step;
+                }
                 return;
             }
             if (name === 'dec') {
-                const box = this.resolveVarBox(env, args[0].expr.name, line);
-                box.value -= args.length > 1 ? Math.trunc(await this.evalExpr(args[1].expr, env)) : 1;
+                const argExpr = args[0].expr;
+                if (argExpr.type !== 'VarExpr') throw new PascalError(`Argument to dec must be a variable`, line, null, 'Semantic Error');
+                const rootBox = this.resolveVarBox(env, argExpr.name, line);
+                if (rootBox.isConst) throw new PascalError(`Cannot decrement constant '${argExpr.rawName}'`, line, null, 'Semantic Error');
+                const lval = await this.resolveLValue(rootBox, argExpr.accessChain, env, line);
+                const step = args.length > 1 ? Math.trunc(await this.evalExpr(args[1].expr, env)) : 1;
+                if (lval.isArrayItem) {
+                    lval.arrObj.data[lval.actualIdx] = Math.trunc(lval.arrObj.data[lval.actualIdx]) - step;
+                } else {
+                    lval.box.value = Math.trunc(lval.box.value) - step;
+                }
                 return;
             }
             if (name === 'randomize') return;
@@ -2708,11 +2780,11 @@ end.`
                 return;
             }
             if (name === 'val') {
-                const str = String(await this.evalExpr(args[0].expr, env));
-                const codeBox = this.resolveVarBox(env, args[2].expr.name, line);
+                const str = String(await this.evalExpr(args[0].expr, env)).trim();
                 const resBox = this.resolveVarBox(env, args[1].expr.name, line);
+                const codeBox = this.resolveVarBox(env, args[2].expr.name, line);
                 const num = Number(str);
-                if (isNaN(num)) {
+                if (str === '' || isNaN(num)) {
                     codeBox.value = 1;
                 } else {
                     codeBox.value = 0;
@@ -2724,7 +2796,7 @@ end.`
             // User-defined Procedure or Function
             const sub = this.resolveSub(env, name);
             if (!sub) {
-                const knownBuiltins = ['write', 'writeln', 'read', 'readln', 'clrscr', 'textcolor', 'textbackground', 'delay', 'inc', 'dec', 'length', 'copy', 'pos', 'delete', 'insert', 'sqrt', 'abs', 'round', 'trunc', 'random', 'randomize', 'ord', 'chr', 'upcase', 'lowercase', 'str', 'val'];
+                const knownBuiltins = ['write', 'writeln', 'read', 'readln', 'clrscr', 'textcolor', 'textbackground', 'delay', 'inc', 'dec', 'length', 'copy', 'pos', 'delete', 'insert', 'sqrt', 'abs', 'round', 'trunc', 'random', 'randomize', 'ord', 'chr', 'upcase', 'lowercase', 'str', 'val', 'break', 'continue', 'exit', 'halt'];
                 const sug = findClosestIdentifier(name, knownBuiltins);
                 const hint = sug ? ` Did you mean '${sug}'?` : '';
                 throw new PascalError(`Unknown procedure or function '${rawName}'.${hint}`, line, null, 'Semantic Error');
@@ -2733,7 +2805,10 @@ end.`
             const subEnv = this.createEnv(env);
             for (let i = 0; i < sub.params.length; i++) {
                 const p = sub.params[i];
-                const argExpr = args[i].expr;
+                const argExpr = args[i] ? args[i].expr : null;
+                if (!argExpr) {
+                    throw new PascalError(`Missing argument #${i + 1} for '${rawName}'`, line, null, 'Semantic Error');
+                }
 
                 if (p.byRef) {
                     if (argExpr.type !== 'VarExpr') {
@@ -2741,7 +2816,15 @@ end.`
                     }
                     const rootBox = this.resolveVarBox(env, argExpr.name, line);
                     const lval = await this.resolveLValue(rootBox, argExpr.accessChain, env, line);
-                    subEnv.vars[p.name] = lval.box;
+                    if (lval.isArrayItem) {
+                        subEnv.vars[p.name] = {
+                            get value() { return lval.arrObj.data[lval.actualIdx]; },
+                            set value(v) { lval.arrObj.data[lval.actualIdx] = v; },
+                            varType: lval.elemType || p.varType
+                        };
+                    } else {
+                        subEnv.vars[p.name] = lval.box;
+                    }
                 } else {
                     const val = await this.evalExpr(argExpr, env);
                     subEnv.vars[p.name] = { value: val, varType: p.varType };
@@ -2757,7 +2840,7 @@ end.`
             } catch (sig) {
                 if (sig instanceof ControlSignal) {
                     if (sig.kind === 'EXIT') {
-                        // Return normally
+                        // Normal function/procedure exit
                     } else {
                         throw sig;
                     }
@@ -2797,7 +2880,6 @@ end.`
                 }
 
                 case 'VarExpr': {
-                    // Parameterless built-in functions used as identifiers (e.g. random, pi)
                     if (expr.name === 'random' && expr.accessChain.length === 0) return Math.random();
                     const rootBox = this.resolveVarBox(env, expr.name, expr.line, expr.col);
                     const lval = await this.resolveLValue(rootBox, expr.accessChain, env, expr.line);
@@ -2807,6 +2889,9 @@ end.`
                             throw new PascalError(`String index ${lval.index} out of bounds (1..${s.length})`, expr.line, expr.col, 'Runtime Error');
                         }
                         return s[lval.index - 1];
+                    }
+                    if (lval.isArrayItem) {
+                        return lval.arrObj.data[lval.actualIdx];
                     }
                     return lval.box.value;
                 }
@@ -2904,7 +2989,7 @@ end.`
                         await this.execBlock(sub.block, subEnv);
                     } catch (sig) {
                         if (sig instanceof ControlSignal && sig.kind === 'EXIT') {
-                            // normal return
+                            // Normal return
                         } else {
                             throw sig;
                         }
@@ -2930,7 +3015,6 @@ end.`
                         throw new PascalError(`Right operand of 'in' must be a set`, expr.line, expr.col, 'Type Error');
                     }
 
-                    // Set Union (+), Difference (-), Intersection (*)
                     if (left && left.isPascalSet && right && right.isPascalSet) {
                         const res = new Set(left.items);
                         if (expr.op === '+') right.items.forEach(x => res.add(x));
@@ -2953,6 +3037,9 @@ end.`
                             return Math.trunc(Math.trunc(left) / Math.trunc(right));
                         case 'mod':
                             if (Math.trunc(right) === 0) throw new PascalError('Modulo by zero (mod 0)', expr.line, expr.col, 'Runtime Error');
+                            return Math.trunc(left) % Math.trunc(right);
+                        case '%':
+                            if (Math.trunc(right) === 0) throw new PascalError('Modulo by zero', expr.line, expr.col, 'Runtime Error');
                             return Math.trunc(left) % Math.trunc(right);
                         case '=': return left === right;
                         case '<>': return left !== right;
@@ -2983,7 +3070,6 @@ end.`
     let editorFontSize = 15;
     let showWhitespaceDots = false;
 
-    // Element references initialized safely on load
     let editorTabsList, codeTextarea, highlightedCode, lineGutter, activeFilename, cursorPosLabel;
     let codeBackdrop, terminalBody, terminalOutput, stdinInlineWrap, stdinMirror, stdinInput;
     let statusBadge, execTimeLabel, cmdWindowTitle, editorErrorBanner, editorErrorText;
@@ -3031,7 +3117,7 @@ end.`
             btn.className = `flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono cursor-pointer transition select-none ${isActive ? 'bg-emerald-600 text-white font-semibold shadow-sm' : 'bg-gray-500/10 hover:bg-gray-500/20 text-gray-300'}`;
             btn.innerHTML = `
                 <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
-                <span class="tab-title">${t.name}</span>
+                <span class="tab-title">${escapeHtml(t.name)}</span>
                 ${tabs.length > 1 ? `<span class="close-tab hover:text-rose-400 ml-1.5 p-0.5 rounded" data-id="${t.id}">&times;</span>` : ''}
             `;
             btn.addEventListener('click', (e) => {
@@ -3054,7 +3140,7 @@ end.`
         const next = getActiveTab();
         if (next) {
             codeTextarea.value = next.code;
-            activeFilename.innerHTML = `<i data-lucide="file-code" class="w-3.5 h-3.5 text-emerald-400"></i><span>${next.name}</span>`;
+            activeFilename.innerHTML = `<i data-lucide="file-code" class="w-3.5 h-3.5 text-emerald-400"></i><span>${escapeHtml(next.name)}</span>`;
             lucide.createIcons();
         }
         clearErrorDiagnostics();
@@ -3098,7 +3184,7 @@ end.`
     ]);
 
     function escapeHtml(str) {
-        let escaped = str
+        let escaped = String(str)
             .replace(/&/g, '&amp;')
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;');
@@ -3111,6 +3197,8 @@ end.`
     function highlightPascalCode(source, activeLineNum, errLineNum) {
         const lines = source.split('\n');
         let html = '';
+        let inBraceComment = false;
+        let inParenComment = false;
 
         for (let lIdx = 0; lIdx < lines.length; lIdx++) {
             const line = lines[lIdx];
@@ -3119,46 +3207,142 @@ end.`
             if (errLineNum && lineNo === errLineNum) lineClass = 'line-highlight-error';
             else if (lineNo === activeLineNum) lineClass = 'line-highlight-active';
 
-            let tokens = [];
-            try {
-                tokens = tokenizePascal(line);
-            } catch (e) {
-                tokens = [];
-            }
             let lineHtml = '';
-            let lastPos = 0;
+            let i = 0;
 
-            for (const tok of tokens) {
-                if (tok.type === 'EOF') break;
-                const tokStartCol = tok.col - 1;
-                if (tokStartCol > lastPos) {
-                    lineHtml += escapeHtml(line.substring(lastPos, tokStartCol));
+            while (i < line.length) {
+                if (inBraceComment) {
+                    const closeIdx = line.indexOf('}', i);
+                    if (closeIdx === -1) {
+                        lineHtml += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+                        i = line.length;
+                    } else {
+                        lineHtml += `<span class="tok-comment">${escapeHtml(line.slice(i, closeIdx + 1))}</span>`;
+                        inBraceComment = false;
+                        i = closeIdx + 1;
+                    }
+                    continue;
                 }
 
-                let spanClass = 'tok-ident';
-                const valLower = String(tok.value).toLowerCase();
-
-                if (tok.type === 'KEYWORD') {
-                    if (HL_TYPES.has(valLower)) spanClass = 'tok-type';
-                    else if (HL_BUILTINS.has(valLower)) spanClass = 'tok-builtin';
-                    else spanClass = 'tok-keyword';
-                } else if (tok.type === 'IDENT') {
-                    if (HL_BUILTINS.has(valLower)) spanClass = 'tok-builtin';
-                } else if (tok.type === 'STRING') {
-                    spanClass = 'tok-string';
-                } else if (tok.type === 'INTEGER' || tok.type === 'REAL') {
-                    spanClass = 'tok-number';
-                } else if (tok.type === 'OP') {
-                    spanClass = 'tok-operator';
+                if (inParenComment) {
+                    const closeIdx = line.indexOf('*)', i);
+                    if (closeIdx === -1) {
+                        lineHtml += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+                        i = line.length;
+                    } else {
+                        lineHtml += `<span class="tok-comment">${escapeHtml(line.slice(i, closeIdx + 2))}</span>`;
+                        inParenComment = false;
+                        i = closeIdx + 2;
+                    }
+                    continue;
                 }
 
-                const rawTokStr = line.substring(tokStartCol, tokStartCol + (tok.raw ? tok.raw.length : String(tok.value).length));
-                lineHtml += `<span class="${spanClass}">${escapeHtml(rawTokStr)}</span>`;
-                lastPos = tokStartCol + rawTokStr.length;
-            }
+                if (line[i] === '{') {
+                    const closeIdx = line.indexOf('}', i + 1);
+                    if (closeIdx === -1) {
+                        lineHtml += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+                        inBraceComment = true;
+                        i = line.length;
+                    } else {
+                        lineHtml += `<span class="tok-comment">${escapeHtml(line.slice(i, closeIdx + 1))}</span>`;
+                        i = closeIdx + 1;
+                    }
+                    continue;
+                }
 
-            if (lastPos < line.length) {
-                lineHtml += escapeHtml(line.substring(lastPos));
+                if (line[i] === '(' && line[i + 1] === '*') {
+                    const closeIdx = line.indexOf('*)', i + 2);
+                    if (closeIdx === -1) {
+                        lineHtml += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+                        inParenComment = true;
+                        i = line.length;
+                    } else {
+                        lineHtml += `<span class="tok-comment">${escapeHtml(line.slice(i, closeIdx + 2))}</span>`;
+                        i = closeIdx + 2;
+                    }
+                    continue;
+                }
+
+                if (line[i] === '/' && line[i + 1] === '/') {
+                    lineHtml += `<span class="tok-comment">${escapeHtml(line.slice(i))}</span>`;
+                    i = line.length;
+                    continue;
+                }
+
+                if (line[i] === "'") {
+                    let j = i + 1;
+                    while (j < line.length) {
+                        if (line[j] === "'") {
+                            if (line[j + 1] === "'") j += 2;
+                            else { j += 1; break; }
+                        } else {
+                            j += 1;
+                        }
+                    }
+                    lineHtml += `<span class="tok-string">${escapeHtml(line.slice(i, j))}</span>`;
+                    i = j;
+                    continue;
+                }
+
+                if (line[i] === '#') {
+                    let j = i + 1;
+                    while (j < line.length && /[0-9]/.test(line[j])) j++;
+                    lineHtml += `<span class="tok-string">${escapeHtml(line.slice(i, j))}</span>`;
+                    i = j;
+                    continue;
+                }
+
+                if (/[0-9]/.test(line[i]) || (line[i] === '$' && /[0-9a-fA-F]/.test(line[i + 1] || ''))) {
+                    let j = i;
+                    if (line[j] === '$') {
+                        j++;
+                        while (j < line.length && /[0-9a-fA-F]/.test(line[j])) j++;
+                    } else {
+                        while (j < line.length && /[0-9]/.test(line[j])) j++;
+                        if (line[j] === '.' && line[j + 1] !== '.') {
+                            j++;
+                            while (j < line.length && /[0-9]/.test(line[j])) j++;
+                        }
+                        if ((line[j] === 'e' || line[j] === 'E') && /[0-9+-]/.test(line[j + 1] || '')) {
+                            j++;
+                            if (line[j] === '+' || line[j] === '-') j++;
+                            while (j < line.length && /[0-9]/.test(line[j])) j++;
+                        }
+                    }
+                    lineHtml += `<span class="tok-number">${escapeHtml(line.slice(i, j))}</span>`;
+                    i = j;
+                    continue;
+                }
+
+                if (/[a-zA-Z_]/.test(line[i])) {
+                    let j = i + 1;
+                    while (j < line.length && /[a-zA-Z0-9_]/.test(line[j])) j++;
+                    const word = line.slice(i, j);
+                    const lower = word.toLowerCase();
+                    let cls = 'tok-ident';
+                    if (HL_TYPES.has(lower)) cls = 'tok-type';
+                    else if (HL_BUILTINS.has(lower)) cls = 'tok-builtin';
+                    else if (HL_KEYWORDS.has(lower)) cls = 'tok-keyword';
+                    lineHtml += `<span class="${cls}">${escapeHtml(word)}</span>`;
+                    i = j;
+                    continue;
+                }
+
+                const twoChar = line.slice(i, i + 2);
+                if ([':=', '<>', '<=', '>=', '..'].includes(twoChar)) {
+                    lineHtml += `<span class="tok-operator">${escapeHtml(twoChar)}</span>`;
+                    i += 2;
+                    continue;
+                }
+
+                if ('+-*/=<>.,:;()[]^@'.includes(line[i])) {
+                    lineHtml += `<span class="tok-operator">${escapeHtml(line[i])}</span>`;
+                    i += 1;
+                    continue;
+                }
+
+                lineHtml += escapeHtml(line[i]);
+                i += 1;
             }
 
             if (lineClass) {
@@ -3183,7 +3367,7 @@ end.`
                     const activeTitleEl = editorTabsList.querySelectorAll('.tab-title')[tabs.indexOf(tab)];
                     if (activeTitleEl) activeTitleEl.textContent = derived;
                     if (activeFilename) {
-                        activeFilename.innerHTML = `<i data-lucide="file-code" class="w-3.5 h-3.5 text-emerald-400"></i><span>${derived}</span>`;
+                        activeFilename.innerHTML = `<i data-lucide="file-code" class="w-3.5 h-3.5 text-emerald-400"></i><span>${escapeHtml(derived)}</span>`;
                         lucide.createIcons();
                     }
                 }
@@ -3345,7 +3529,7 @@ end.`
                         <div class="text-rose-400 font-bold">${escapeHtml(err.phase || 'Error')} ${line ? `at Line ${line}${col ? `, Col ${col}` : ''}` : ''}</div>
                         <div class="text-gray-200 mt-0.5">${escapeHtml(err.rawMessage || msg)}</div>
                     </div>
-                    ${line ? `<button onclick="jumpToLine(${line})" class="px-2 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] shrink-0 cursor-pointer">Go to Line ${line}</button>` : ''}
+                    ${line ? `<button type="button" onclick="jumpToLine(${line})" class="px-2 py-1 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] shrink-0 cursor-pointer">Go to Line ${line}</button>` : ''}
                 </div>
             `;
         }
@@ -3517,7 +3701,6 @@ end.`
         let isMaximized = false;
         let savedHeight = 270;
 
-        // Vertical splitter drag (mouse & touch)
         const startSplitterDrag = (e) => {
             if (isFloating) return;
             isDraggingSplitter = true;
@@ -3553,7 +3736,6 @@ end.`
             resizerBar.classList.remove('dragging');
         });
 
-        // Floating / Undocked CMD window dragging via header
         let dragOffsetX = 0;
         let dragOffsetY = 0;
         let isDraggingWindow = false;
@@ -3582,7 +3764,6 @@ end.`
             isDraggingWindow = false;
         });
 
-        // Pop Out / Dock button
         document.getElementById('btn-float-console').addEventListener('click', () => {
             isFloating = !isFloating;
             const floatLabel = document.getElementById('float-label');
@@ -3604,7 +3785,6 @@ end.`
             }
         });
 
-        // Minimize button
         document.getElementById('btn-min-console').addEventListener('click', () => {
             if (isFloating) {
                 isMinimized = !isMinimized;
@@ -3622,7 +3802,6 @@ end.`
             }
         });
 
-        // Maximize / Restore button
         document.getElementById('btn-max-console').addEventListener('click', () => {
             if (isFloating) {
                 isMaximized = !isMaximized;
@@ -3687,8 +3866,10 @@ end.`
         btnClearConsole = document.getElementById('btn-clear-console');
         btnCopyConsole = document.getElementById('btn-copy-console');
 
-        // Editor sync & smart indentation
-        codeTextarea.addEventListener('input', updateEditorView);
+        codeTextarea.addEventListener('input', () => {
+            clearErrorDiagnostics();
+            updateEditorView();
+        });
         codeTextarea.addEventListener('keyup', updateEditorView);
         codeTextarea.addEventListener('click', updateEditorView);
         codeTextarea.addEventListener('scroll', () => {
@@ -3722,7 +3903,6 @@ end.`
             }
         });
 
-        // Global shortcuts (F9 / Ctrl+Enter to Run, Ctrl+F to Find, Ctrl+S to Download)
         window.addEventListener('keydown', (e) => {
             if (e.key === 'F9' || ((e.ctrlKey || e.metaKey) && e.key === 'Enter')) {
                 e.preventDefault();
@@ -3738,7 +3918,6 @@ end.`
             }
         });
 
-        // Interactive CMD input wiring
         terminalBody.addEventListener('click', () => {
             if (pendingReadResolve) stdinInput.focus();
         });
@@ -3758,7 +3937,6 @@ end.`
             }
         });
 
-        // Top toolbar & sub-toolbar buttons
         document.getElementById('btn-new-file').addEventListener('click', () => {
             const id = Date.now().toString();
             const num = tabs.length + 1;
@@ -3796,12 +3974,10 @@ end.`
             showToast('CMD console output copied to clipboard');
         });
 
-        // Console sub-tabs
         document.getElementById('tab-terminal').addEventListener('click', () => switchConsoleTab('terminal'));
         document.getElementById('tab-problems').addEventListener('click', () => switchConsoleTab('problems'));
         document.getElementById('tab-variables').addEventListener('click', () => switchConsoleTab('variables'));
 
-        // Error banner controls
         document.getElementById('btn-jump-error').addEventListener('click', () => {
             if (errorLineNumber) window.jumpToLine(errorLineNumber);
         });
@@ -3810,12 +3986,10 @@ end.`
             updateEditorView();
         });
 
-        // Theme selector
         document.getElementById('theme-select').addEventListener('change', (e) => {
             applyTheme(e.target.value);
         });
 
-        // Download .pas file
         document.getElementById('btn-download').addEventListener('click', () => {
             const tab = getActiveTab();
             const filename = tab ? tab.name : 'program.pas';
@@ -3829,7 +4003,6 @@ end.`
             showToast(`Downloaded ${filename}`);
         });
 
-        // Visible whitespace dots toggle
         document.getElementById('btn-whitespace').addEventListener('click', (e) => {
             showWhitespaceDots = !showWhitespaceDots;
             e.currentTarget.classList.toggle('bg-emerald-600', showWhitespaceDots);
@@ -3837,7 +4010,6 @@ end.`
             updateEditorView();
         });
 
-        // Font size A- / A+
         const updateFontSize = (delta) => {
             editorFontSize = Math.max(12, Math.min(24, editorFontSize + delta));
             const lineHeight = Math.round(editorFontSize * 1.6);
@@ -3848,7 +4020,6 @@ end.`
         document.getElementById('btn-font-dec').addEventListener('click', () => updateFontSize(-1));
         document.getElementById('btn-font-inc').addEventListener('click', () => updateFontSize(1));
 
-        // Snippets dropdown
         const SNIPPETS_MAP = {
             for: "for i := 1 to 10 do\nbegin\n    writeln(i);\nend;",
             if: "if condition then\nbegin\n    \nend\nelse\nbegin\n    \nend;",
@@ -3878,7 +4049,6 @@ end.`
             });
         });
 
-        // Find & Replace bar
         document.getElementById('btn-find').addEventListener('click', () => {
             findBar.classList.toggle('hidden');
             findBar.classList.toggle('flex');
@@ -3911,7 +4081,6 @@ end.`
             showToast(`Replaced all occurrences of "${query}"`);
         });
 
-        // Initialize workspace state
         setupMovableConsole();
         loadSavedTabs();
         renderEditorTabs();
@@ -3925,7 +4094,6 @@ end.`
         appendConsole('Microsoft(R) Pascal Runtime Console [Version 7.1.2026]\n', '#8b949e');
         appendConsole('C:\\PASCAL\\SRC> Press F9 or click Run to compile and execute...\n', '#cccccc');
 
-        // Initialize Visual Flowchart Builder & Top Tab Switcher
         setupFlowChartBuilder();
     });
 
@@ -3945,7 +4113,6 @@ end.`
         const inspectorEmpty = document.getElementById('fc-inspector-empty');
         const inspectorForm = document.getElementById('fc-inspector-form');
         const propType = document.getElementById('fc-prop-type');
-        const propLabelWrap = document.getElementById('fc-prop-label-wrap');
         const propLabelTitle = document.getElementById('fc-prop-label-title');
         const propText = document.getElementById('fc-prop-text');
         const propHelp = document.getElementById('fc-prop-help');
@@ -3957,7 +4124,7 @@ end.`
 
         let fcNodes = [];
         let selectedNodeId = null;
-        let connectingFrom = null; // { nodeId, branch: 'next' | 'trueBranch' | 'falseBranch' }
+        let connectingFrom = null;
 
         function setWorkspaceMode(mode) {
             if (mode === 'flowchart') {
@@ -4035,11 +4202,12 @@ end.`
                         <rect x="2" y="2" width="${w - 4}" height="${h - 4}" rx="${(h - 4) / 2}" ry="${(h - 4) / 2}" class="fc-svg-shape" style="stroke: #ef4444;" />
                     </svg>`;
                 case 'input':
-                case 'output':
+                case 'output': {
                     const strokeCol = node.type === 'input' ? '#3b82f6' : '#06b6d4';
                     return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="block overflow-visible">
                         <polygon points="22,2 ${w - 2},2 ${w - 22},${h - 2} 2,${h - 2}" class="fc-svg-shape" style="stroke: ${strokeCol};" />
                     </svg>`;
+                }
                 case 'process':
                     return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="block overflow-visible">
                         <rect x="2" y="2" width="${w - 4}" height="${h - 4}" class="fc-svg-shape" style="stroke: #6366f1;" />
@@ -4049,11 +4217,12 @@ end.`
                         <rect x="2" y="2" width="${w - 4}" height="${h - 4}" stroke-dasharray="6 3" class="fc-svg-shape" style="stroke: #14b8a6;" />
                     </svg>`;
                 case 'decision':
-                case 'loop':
+                case 'loop': {
                     const dStroke = node.type === 'decision' ? '#f59e0b' : '#a855f7';
                     return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="block overflow-visible">
                         <polygon points="${w / 2},2 ${w - 2},${h / 2} ${w / 2},${h - 2} 2,${h / 2}" class="fc-svg-shape" style="stroke: ${dStroke};" />
                     </svg>`;
+                }
                 case 'connector':
                     return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="block overflow-visible">
                         <circle cx="${w / 2}" cy="${h / 2}" r="${w / 2 - 2}" class="fc-svg-shape" style="stroke: #94a3b8;" />
@@ -4093,7 +4262,6 @@ end.`
 
                 let portsHtml = '';
                 if (node.type === 'decision' || node.type === 'loop') {
-                    // Authentic Decision Diamond ports: Bottom = YES/TRUE, Right = NO/FALSE (matching textbook diagram)
                     portsHtml = `
                         <div class="fc-port bg-emerald-500 absolute -bottom-1.5 left-1/2 -translate-x-1/2" data-port="trueBranch" title="YES / TRUE (Bottom Arrow)"></div>
                         <span class="absolute -bottom-5 left-1/2 translate-x-2 text-[10px] font-mono font-bold text-emerald-400 pointer-events-none">Yes</span>
@@ -4118,7 +4286,6 @@ end.`
                     ${portsHtml}
                 `;
 
-                // Handle clicking port or selecting/dragging node
                 el.addEventListener('mousedown', (e) => {
                     const portEl = e.target.closest('.fc-port');
                     if (portEl) {
@@ -4153,7 +4320,6 @@ end.`
                     const origY = node.y;
 
                     const onMove = (me) => {
-                        // Snap to 10px grid for crisp alignment
                         node.x = Math.max(10, Math.round((origX + (me.clientX - startX)) / 10) * 10);
                         node.y = Math.max(10, Math.round((origY + (me.clientY - startY)) / 10) * 10);
                         el.style.left = `${node.x}px`;
@@ -4195,18 +4361,14 @@ end.`
                 let d = '';
 
                 if (toPt.y <= fromPt.y + 10) {
-                    // Loop back-edge routing cleanly along the left margin
                     const loopX = Math.min(fromPt.x, toPt.x) - 135;
                     d = `M ${fromPt.x} ${fromPt.y} L ${fromPt.x} ${fromPt.y + 18} L ${loopX} ${fromPt.y + 18} L ${loopX} ${toPt.y - 18} L ${toPt.x} ${toPt.y - 18} L ${toPt.x} ${toPt.y}`;
                 } else if (isRightBranch) {
-                    // Right-hand arrow exiting Decision diamond (matching reference diagram)
                     const elbowX = Math.max(fromPt.x + 28, toPt.x);
                     d = `M ${fromPt.x} ${fromPt.y} L ${elbowX} ${fromPt.y} L ${elbowX} ${toPt.y - 16} L ${toPt.x} ${toPt.y - 16} L ${toPt.x} ${toPt.y}`;
                 } else if (Math.abs(fromPt.x - toPt.x) < 4) {
-                    // Straight vertical flow line
                     d = `M ${fromPt.x} ${fromPt.y} L ${toPt.x} ${toPt.y}`;
                 } else {
-                    // Clean 90-degree orthogonal step connector
                     const midY = fromPt.y + (toPt.y - fromPt.y) / 2;
                     d = `M ${fromPt.x} ${fromPt.y} L ${fromPt.x} ${midY} L ${toPt.x} ${midY} L ${toPt.x} ${toPt.y}`;
                 }
@@ -4318,7 +4480,6 @@ end.`
             renderFlowchart();
         });
 
-        // Add block buttons from left palette
         document.querySelectorAll('.fc-add-block').forEach(btn => {
             btn.addEventListener('click', () => {
                 const type = btn.dataset.type;
@@ -4354,7 +4515,6 @@ end.`
             });
         });
 
-        // Auto-Align button to optimize node coordinates cleanly
         document.getElementById('btn-fc-auto-layout').addEventListener('click', () => {
             const startNode = fcNodes.find(n => n.type === 'start') || fcNodes[0];
             if (!startNode) return;
@@ -4386,7 +4546,6 @@ end.`
             showToast('Flowchart layout auto-aligned!');
         });
 
-        // Load Flowchart Templates
         document.getElementById('fc-template-select').addEventListener('change', (e) => {
             const tpl = FC_TEMPLATES[e.target.value];
             if (tpl) {
@@ -4408,7 +4567,6 @@ end.`
             renderFlowchart();
         });
 
-        // Compile Flowchart Graph into Clean, Structured Pascal Code
         function compileFlowchartToPascal() {
             const startNode = fcNodes.find(n => n.type === 'start') || fcNodes[0];
             if (!startNode) return "program EmptyFlow;\nbegin\nend.";
