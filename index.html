@@ -2,13 +2,13 @@
 <html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anuhas Induwara — Creative Engineering &amp; Spatial Systems</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Anuhas Induwara — Spatial Systems &amp; Creative Engineering</title>
 
     <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -32,37 +32,55 @@
 
     <style>
         :root {
-            --bg-primary: #fafafa;
-            --text-primary: #09090b;
-            --text-muted: #52525b;
-            --card-bg: rgba(255, 255, 255, 0.78);
-            --card-border: rgba(99, 102, 241, 0.14);
-            --card-shadow: 0 20px 40px -20px rgba(79, 70, 229, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+            --bg-primary: #fafaf9;
+            --text-primary: #18181b;
+            --surface-bg: rgba(255, 255, 255, 0.78);
+            --surface-border: rgba(24, 24, 27, 0.08);
+            --surface-hover-border: rgba(99, 102, 241, 0.35);
+            --surface-shadow: 0 10px 32px -12px rgba(24, 24, 27, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
         }
 
         html.dark {
-            --bg-primary: #060609;
-            --text-primary: #fafafa;
-            --text-muted: #a1a1aa;
-            --card-bg: rgba(15, 16, 22, 0.68);
-            --card-border: rgba(129, 140, 248, 0.14);
-            --card-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+            --bg-primary: #09090b;
+            --text-primary: #f4f4f5;
+            --surface-bg: rgba(22, 22, 26, 0.65);
+            --surface-border: rgba(255, 255, 255, 0.07);
+            --surface-hover-border: rgba(129, 140, 248, 0.32);
+            --surface-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
         }
 
-        /* Hide Scrollbar Across All Browsers While Keeping Smooth Scroll */
+        /* Hide Scrollbar Completely While Preserving Smooth Scroll */
         html, body {
-            scrollbar-width: none; /* Firefox */
-            -ms-overflow-style: none; /* IE / Edge */
+            scrollbar-width: none;
+            -ms-overflow-style: none;
         }
-        html::-webkit-scrollbar, body::-webkit-scrollbar {
-            display: none; /* Chrome, Safari, Opera */
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
         }
 
         body {
             background-color: var(--bg-primary);
             color: var(--text-primary);
             overflow-x: hidden;
-            transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Soft Aurora Accent Text */
+        .aurora-accent-text {
+            background: linear-gradient(120deg, #6366f1 0%, #10b981 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        html.dark .aurora-accent-text {
+            background: linear-gradient(120deg, #a5b4fc 0%, #6ee7b7 50%, #f9a8d4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         /* Magnetic Spring-Elastic Typography */
@@ -73,50 +91,227 @@
             cursor: default;
         }
 
-        /* Tasteful Glass Surface with Subtle Tinted Border (No Harsh Pointer Light Glare) */
+        /* Clean, High-Craft Editorial Surface */
         .editorial-card {
             position: relative;
-            background: var(--card-bg);
-            backdrop-filter: blur(24px) saturate(150%);
-            -webkit-backdrop-filter: blur(24px) saturate(150%);
-            border: 1px solid var(--card-border);
-            box-shadow: var(--card-shadow);
+            background: var(--surface-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--surface-border);
+            box-shadow: var(--surface-shadow);
             transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.45s ease;
             will-change: transform;
         }
 
-        .editorial-card:hover {
-            border-color: rgba(129, 140, 248, 0.32);
+        .editorial-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            background: radial-gradient(
+                420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+                rgba(99, 102, 241, 0.08),
+                transparent 70%
+            );
         }
 
-        /* Floating Pill Navbar */
+        html.dark .editorial-card::after {
+            background: radial-gradient(
+                420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+                rgba(165, 180, 252, 0.09),
+                transparent 70%
+            );
+        }
+
+        .editorial-card:hover::after {
+            opacity: 1;
+        }
+
+        .editorial-card:hover {
+            border-color: var(--surface-hover-border);
+        }
+
+        /* Subtle Architectural Micro-Grid */
+        .architectural-grid-overlay {
+            background-size: 64px 64px;
+            background-image:
+                linear-gradient(to right, rgba(24, 24, 27, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(24, 24, 27, 0.03) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+        }
+
+        html.dark .architectural-grid-overlay {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+        }
+
+        /* Official Top-Bar Action Pill */
+        .nav-action-pill {
+            background: rgba(24, 24, 27, 0.04);
+            border: 1px solid rgba(24, 24, 27, 0.08);
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+        }
+        .nav-action-pill:hover {
+            background: rgba(24, 24, 27, 0.08);
+        }
+        html.dark .nav-action-pill {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        html.dark .nav-action-pill:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Clean, Official Glass Navigation Bar */
+        .liquid-header-wrap {
+            position: sticky;
+            top: 14px;
+            z-index: 40;
+            will-change: transform;
+        }
+
         .liquid-glass-nav {
             position: relative;
-            background: rgba(255, 255, 255, 0.72);
-            backdrop-filter: blur(28px) saturate(180%);
-            -webkit-backdrop-filter: blur(28px) saturate(180%);
-            border: 1px solid rgba(9, 9, 11, 0.08);
-            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+            max-width: 1680px;
+            margin: 0 auto;
+            min-height: 62px;
+            padding: 10px 28px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.84) 0%,
+                rgba(255, 255, 255, 0.65) 100%
+            );
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(24, 24, 27, 0.08);
+            box-shadow:
+                0 12px 32px -10px rgba(24, 24, 27, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
         }
 
         html.dark .liquid-glass-nav {
-            background: rgba(14, 14, 18, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            background: linear-gradient(
+                135deg,
+                rgba(18, 18, 22, 0.84) 0%,
+                rgba(10, 10, 13, 0.78) 100%
+            );
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                0 16px 38px -10px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
 
-        .nav-chip {
-            background: rgba(9, 9, 11, 0.04);
-            border: 1px solid rgba(9, 9, 11, 0.07);
+        /* Official Verified Badge Spin, Glint & Sequential Sky-Blue Name Shine */
+        @keyframes verifiedSealSpin {
+            0%, 4% {
+                transform: rotate(0deg);
+            }
+            24% {
+                transform: rotate(360deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
-        html.dark .nav-chip {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+        @keyframes verifiedGlintSweep {
+            0%, 16% {
+                transform: translate3d(-180%, -180%, 0) rotate(35deg);
+                opacity: 0;
+            }
+            22% {
+                opacity: 0.95;
+            }
+            34% {
+                transform: translate3d(180%, 180%, 0) rotate(35deg);
+                opacity: 0;
+            }
+            100% {
+                transform: translate3d(180%, 180%, 0) rotate(35deg);
+                opacity: 0;
+            }
         }
 
-        /* Physics Draggable Pill */
+        @keyframes nameTextShine {
+            0%, 28% {
+                background-position: 145% 0;
+                filter: drop-shadow(0 0 0px rgba(56, 189, 248, 0));
+            }
+            48% {
+                filter: drop-shadow(0 0 11px rgba(56, 189, 248, 0.52));
+            }
+            72% {
+                background-position: -55% 0;
+                filter: drop-shadow(0 0 0px rgba(56, 189, 248, 0));
+            }
+            100% {
+                background-position: -55% 0;
+                filter: drop-shadow(0 0 0px rgba(56, 189, 248, 0));
+            }
+        }
+
+        .verified-seal-rotor {
+            transform-box: view-box;
+            transform-origin: 12px 12px;
+            will-change: transform;
+            animation: verifiedSealSpin 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        .verified-glint-bar {
+            will-change: transform, opacity;
+            animation: verifiedGlintSweep 5.6s ease-in-out infinite;
+        }
+
+        .navbar-name-shine {
+            display: inline-block;
+            color: transparent;
+            background-image: linear-gradient(
+                105deg,
+                #18181b 0%,
+                #18181b 38%,
+                #0284c7 47%,
+                #38bdf8 51%,
+                #0284c7 55%,
+                #18181b 64%,
+                #18181b 100%
+            );
+            background-size: 250% 100%;
+            background-position: 145% 0;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: nameTextShine 5.6s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+        }
+
+        html.dark .navbar-name-shine {
+            background-image: linear-gradient(
+                105deg,
+                #ffffff 0%,
+                #ffffff 38%,
+                #38bdf8 47%,
+                #7dd3fc 51%,
+                #38bdf8 55%,
+                #ffffff 64%,
+                #ffffff 100%
+            );
+            background-size: 250% 100%;
+            background-position: 145% 0;
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        /* Simple Responsive Spring-Ball Nodes */
         .fluid-pill {
             position: absolute;
             touch-action: none;
@@ -130,26 +325,13 @@
             z-index: 40;
         }
 
-        /* Architecture Graph Node */
-        .arch-node {
-            position: absolute;
-            touch-action: none;
-            user-select: none;
-            cursor: grab;
-            will-change: transform;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .arch-node:active {
-            cursor: grabbing;
-            z-index: 30;
-        }
-
-        /* Smooth Scroll-Reveal Entrance */
+        /* Scroll-Reveal Entrance */
         .reveal-up {
             opacity: 0;
-            transform: translate3d(0, 36px, 0) scale(0.985);
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translate3d(0, 28px, 0) scale(0.985);
+            transition:
+                opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .reveal-up.is-visible {
@@ -157,540 +339,609 @@
             transform: translate3d(0, 0, 0) scale(1);
         }
 
-        /* Staggered Scroll Entrance for Grid Cards */
-        .scroll-stagger-item {
-            opacity: 0;
-            transform: translate3d(0, 42px, 0) scale(0.96);
-            transition:
-                opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.35s ease,
-                box-shadow 0.35s ease;
-            transition-delay: var(--stagger-delay, 0ms);
-        }
-
-        .scroll-stagger-item.is-visible {
-            opacity: 1;
-            transform: translate3d(0, 0, 0) scale(1);
-        }
-
-        /* Continuous Scroll-Scrubbed Section Track */
-        .scroll-scrub-heading {
-            will-change: transform, opacity;
-        }
-        .scroll-scrub-card {
-            will-change: transform;
-        }
-
-        /* Minimalist Sliders */
-        input[type="range"].clean-slider {
+        /* Range Input Styling */
+        input[type="range"].studio-slider {
             -webkit-appearance: none;
             appearance: none;
-            height: 3px;
+            height: 4px;
             border-radius: 999px;
-            background: rgba(161, 161, 170, 0.25);
+            background: rgba(120, 120, 135, 0.25);
             outline: none;
         }
-        input[type="range"].clean-slider::-webkit-slider-thumb {
+        input[type="range"].studio-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 13px;
-            height: 13px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
-            background: currentColor;
+            background: #6366f1;
             cursor: pointer;
             transition: transform 0.15s ease;
         }
-        input[type="range"].clean-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.2);
+        html.dark input[type="range"].studio-slider::-webkit-slider-thumb {
+            background: #a5b4fc;
         }
-
-        /* Subtle Aurora Accent Gradient Text */
-        .aurora-accent-text {
-            background: linear-gradient(120deg, #6366f1 0%, #10b981 50%, #ec4899 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        html.dark .aurora-accent-text {
-            background: linear-gradient(120deg, #818cf8 0%, #34d399 50%, #f472b6 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+        input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.25);
         }
     </style>
 </head>
-<body class="antialiased selection:bg-indigo-600 selection:text-white dark:selection:bg-indigo-400 dark:selection:text-zinc-950">
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
 
-    <!-- Subtle Ambient GLSL Aurora Field (Softly Feathered, Zero Hard Edges) -->
-    <canvas id="glsl-ambient-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-45 dark:opacity-55 transition-opacity duration-700" style="-webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 95%); mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 95%);"></canvas>
+    <!-- Subtle Architectural Coordinate Grid -->
+    <div class="fixed inset-0 architectural-grid-overlay pointer-events-none z-0"></div>
 
-    <!-- Delicate Shockwave & Scroll-Reactive Arc Overlay -->
-    <canvas id="spatial-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+    <!-- Soft Radially-Feathered WebGL2 GLSL Ambient Field Canvas -->
+    <canvas id="glsl-ambient-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-95 transition-opacity duration-500"></canvas>
 
-    <!-- Floating Toast Notification Container -->
-    <div id="toast-stack" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <!-- Full-Viewport 3D RK4 Strange-Attractor & Glowing Ball Canvas -->
+    <canvas id="spatial-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <!-- Minimal Floating Navigation Bar -->
-    <header class="sticky top-5 z-40 px-4 sm:px-6">
-        <nav id="liquid-navbar" class="liquid-glass-nav max-w-5xl mx-auto h-13 py-2 px-4 sm:px-5 rounded-full flex items-center justify-between gap-2">
-            <a href="#" class="flex items-center gap-2.5 shrink-0">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-gradient-to-tr from-indigo-500 to-emerald-400"></span>
+    <!-- Minimal Floating Toast Stack -->
+    <div id="toast-stack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Pro Command Palette Modal (⌘K / Ctrl+K) -->
+    <div id="cmd-palette-backdrop" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-md flex items-start justify-center pt-20 sm:pt-28 px-4">
+        <div class="w-full max-w-xl rounded-3xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-900/10 dark:border-white/10 shadow-2xl overflow-hidden">
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-zinc-900/[0.07] dark:border-white/[0.07]">
+                <i class="fas fa-terminal text-xs text-indigo-500"></i>
+                <input id="cmd-palette-input" type="text" placeholder="Type a command, project, or manifold..."
+                       class="w-full bg-transparent text-sm text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none font-sans" />
+                <button type="button" id="cmd-palette-close" class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900/5 dark:bg-white/10 text-zinc-500 dark:text-zinc-400">ESC</button>
+            </div>
+            <div id="cmd-palette-list" class="max-h-72 overflow-y-auto p-2 space-y-1 text-xs"></div>
+        </div>
+    </div>
+
+    <!-- Clean Official Top Navigation Bar -->
+    <header id="liquid-header" class="liquid-header-wrap px-4 sm:px-8 lg:px-14">
+        <nav id="liquid-navbar" class="liquid-glass-nav">
+            <!-- Left Official Brand Monogram, Slow-Shimmering Name & Stationary Verified Badge -->
+            <a href="#" class="relative z-10 flex items-center gap-3 shrink-0">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-900 dark:bg-white text-[11px] font-display font-bold tracking-tighter text-white dark:text-zinc-950 shadow-sm">
+                    AI
                 </span>
-                <span class="font-display font-semibold text-sm tracking-tight text-zinc-900 dark:text-white">
+                <span class="navbar-name-shine font-display font-bold text-sm sm:text-base tracking-tight">
                     Anuhas Induwara
+                </span>
+                <!-- Crisp High-Definition Scalloped Verified Badge (Dead-Center 360° Spinning Seal + Stationary Checkmark) -->
+                <span class="relative inline-flex items-center justify-center w-[22px] h-[22px] shrink-0" aria-label="Verified">
+                    <svg viewBox="0 0 24 24" shape-rendering="geometricPrecision" class="w-[22px] h-[22px] block overflow-visible drop-shadow-[0_0_7px_rgba(56,189,248,0.5)]">
+                        <defs>
+                            <linearGradient id="verifiedBadgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#0ea5e9"/>
+                            </linearGradient>
+                            <clipPath id="verifiedSealClip">
+                                <path d="M12 1.25 L14.12 2.94 L16.82 2.41 L17.91 4.92 L20.55 5.71 L20.34 8.45 L22.28 10.37 L20.83 12.71 L21.65 15.32 L19.29 16.71 L18.85 19.42 L16.11 19.57 L14.45 21.75 L12 20.62 L9.55 21.75 L7.89 19.57 L5.15 19.42 L4.71 16.71 L2.35 15.32 L3.17 12.71 L1.72 10.37 L3.66 8.45 L3.45 5.71 L6.09 4.92 L7.18 2.41 L9.88 2.94 Z"/>
+                            </clipPath>
+                        </defs>
+                        <!-- Symmetrical 12-Scallop Seal Centered Strictly at (12, 12) -->
+                        <g class="verified-seal-rotor">
+                            <path fill="url(#verifiedBadgeGrad)" d="M12 1.25 L14.12 2.94 L16.82 2.41 L17.91 4.92 L20.55 5.71 L20.34 8.45 L22.28 10.37 L20.83 12.71 L21.65 15.32 L19.29 16.71 L18.85 19.42 L16.11 19.57 L14.45 21.75 L12 20.62 L9.55 21.75 L7.89 19.57 L5.15 19.42 L4.71 16.71 L2.35 15.32 L3.17 12.71 L1.72 10.37 L3.66 8.45 L3.45 5.71 L6.09 4.92 L7.18 2.41 L9.88 2.94 Z"/>
+                            <g clip-path="url(#verifiedSealClip)">
+                                <rect x="6" y="-4" width="5.5" height="32" fill="rgba(255,255,255,0.88)" class="verified-glint-bar"/>
+                            </g>
+                        </g>
+                        <!-- Crisp Stationary Inner White Checkmark Centered at (12, 12) -->
+                        <path d="M8.1 12.1L10.75 14.75L16.0 9.4" fill="none" stroke="#ffffff" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
                 </span>
             </a>
 
-            <div class="hidden md:flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                <a href="#work" class="px-3.5 py-1.5 rounded-full hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/5 dark:hover:bg-white/5 transition-colors">Work</a>
-                <a href="#shader-lab" class="px-3.5 py-1.5 rounded-full hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/5 dark:hover:bg-white/5 transition-colors">Shader</a>
-                <a href="#kinetic-lab" class="px-3.5 py-1.5 rounded-full hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/5 dark:hover:bg-white/5 transition-colors">Physics</a>
-                <a href="#architecture-graph" class="px-3.5 py-1.5 rounded-full hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/5 dark:hover:bg-white/5 transition-colors">Systems</a>
+            <!-- Center Navigation Links -->
+            <div class="relative z-10 hidden md:flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-300">
+                <a href="#work" class="px-4 py-1.5 rounded-full hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.08] hover:text-zinc-950 dark:hover:text-white transition-colors">Work</a>
+                <a href="#shader-lab" class="px-4 py-1.5 rounded-full hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.08] hover:text-zinc-950 dark:hover:text-white transition-colors">Shader</a>
+                <a href="#kinetic-lab" class="px-4 py-1.5 rounded-full hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.08] hover:text-zinc-950 dark:hover:text-white transition-colors">Physics</a>
+                <a href="#architecture-lab" class="px-4 py-1.5 rounded-full hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.08] hover:text-zinc-950 dark:hover:text-white transition-colors">Pipeline</a>
             </div>
 
-            <div class="flex items-center gap-1.5">
-                <!-- Live Status Pill -->
-                <div class="hidden sm:flex items-center gap-1.5 px-3 h-8 rounded-full nav-chip text-[11px] font-mono text-zinc-600 dark:text-zinc-300">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                    <span>Colombo, LK</span>
-                </div>
+            <!-- Right Official Action Controls -->
+            <div class="relative z-10 flex items-center gap-2">
+                <!-- Quick Command Palette Trigger -->
+                <button id="cmd-palette-trigger" title="Quick Actions (Ctrl+K)"
+                        class="nav-action-pill hidden sm:inline-flex items-center gap-2 h-9 px-3 rounded-full text-zinc-600 dark:text-zinc-300 active:scale-95 text-[11px] font-mono">
+                    <i class="fas fa-magnifying-glass text-[10px]"></i>
+                    <span>⌘K</span>
+                </button>
 
                 <!-- Web Audio Harmonic Synth Toggle -->
                 <button id="audio-toggle-btn" title="Toggle Ambient Sound"
-                        class="nav-chip w-8 h-8 rounded-full text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors flex items-center justify-center">
+                        class="nav-action-pill w-9 h-9 rounded-full text-zinc-700 dark:text-zinc-100 active:scale-95 flex items-center justify-center">
                     <i id="audio-icon" class="fas fa-volume-xmark text-xs"></i>
                 </button>
 
                 <!-- Dark / Light Theme Switch -->
                 <button id="theme-toggle-btn" aria-label="Toggle Theme"
-                        class="nav-chip w-8 h-8 rounded-full text-zinc-700 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white transition-colors flex items-center justify-center">
-                    <i id="theme-icon" class="fas fa-sun text-xs"></i>
+                        class="nav-action-pill w-9 h-9 sm:w-auto sm:h-9 sm:px-3.5 rounded-full text-zinc-800 dark:text-zinc-100 active:scale-95 flex items-center justify-center gap-2 text-xs font-medium">
+                    <i id="theme-icon" class="fas fa-sun text-xs text-amber-500 dark:text-amber-300"></i>
+                    <span class="hidden sm:inline font-mono text-[11px]">Theme</span>
                 </button>
 
+                <!-- Official GitHub Profile Link -->
+                <a href="https://github.com/anuhas-induwara" target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline-flex items-center gap-2 h-9 px-4 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-medium text-xs shadow-sm hover:opacity-90 transition-all active:scale-95">
+                    <i class="fab fa-github text-xs"></i>
+                    <span>GitHub</span>
+                </a>
+
                 <button id="mobile-nav-btn" aria-label="Open Menu"
-                        class="nav-chip md:hidden w-8 h-8 rounded-full flex items-center justify-center text-zinc-700 dark:text-zinc-200">
+                        class="nav-action-pill md:hidden w-9 h-9 rounded-full flex items-center justify-center text-zinc-700 dark:text-zinc-100 active:scale-95">
                     <i class="fas fa-bars text-xs"></i>
                 </button>
             </div>
         </nav>
 
         <!-- Clean Mobile Drawer -->
-        <div id="mobile-nav-drawer" class="hidden md:hidden liquid-glass-nav max-w-5xl mx-auto mt-2 p-2 rounded-2xl space-y-1 text-xs font-medium text-zinc-700 dark:text-zinc-200">
-            <a href="#work" class="mobile-nav-item block px-3.5 py-2 rounded-xl hover:bg-zinc-900/5 dark:hover:bg-white/5">Selected Work</a>
-            <a href="#shader-lab" class="mobile-nav-item block px-3.5 py-2 rounded-xl hover:bg-zinc-900/5 dark:hover:bg-white/5">GLSL Shader Studio</a>
-            <a href="#kinetic-lab" class="mobile-nav-item block px-3.5 py-2 rounded-xl hover:bg-zinc-900/5 dark:hover:bg-white/5">Spring Physics Lab</a>
-            <a href="#architecture-graph" class="mobile-nav-item block px-3.5 py-2 rounded-xl hover:bg-zinc-900/5 dark:hover:bg-white/5">System Topology</a>
+        <div id="mobile-nav-drawer" class="hidden md:hidden editorial-card w-full max-w-[1680px] mx-auto mt-2.5 p-2 rounded-3xl space-y-1 text-xs font-medium text-zinc-700 dark:text-zinc-200">
+            <a href="#work" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">Selected Work</a>
+            <a href="#shader-lab" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">GLSL Ambient Field</a>
+            <a href="#kinetic-lab" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">Spring Physics</a>
+            <a href="#architecture-lab" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">Runtime Pipeline</a>
+            <a href="https://github.com/anuhas-induwara" target="_blank" rel="noopener noreferrer" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">GitHub Profile ↗</a>
         </div>
     </header>
 
     <main class="relative z-10">
 
-        <!-- HERO SECTION: Editorial Typography + Live Interactive Spatial Horizon Stage -->
-        <section id="hero-section" class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 will-change-transform">
-            <div class="max-w-3xl space-y-6">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full editorial-card text-[11px] font-mono text-indigo-600 dark:text-indigo-400">
-                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+        <!-- HERO SECTION: Editorial Typography + Live 3D Attractor Canvas -->
+        <section id="hero-section" class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 pt-16 pb-24 sm:pt-32 sm:pb-40 will-change-transform">
+            <div class="max-w-5xl space-y-7 sm:space-y-8">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full editorial-card text-[11px] sm:text-xs font-mono text-indigo-600 dark:text-indigo-400">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                     <span>CREATIVE DEVELOPER &amp; SOFTWARE ARCHITECT</span>
                 </div>
 
-                <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-zinc-900 dark:text-white leading-[1.06] select-none">
-                    <span class="block text-zinc-400 dark:text-zinc-500 font-medium text-xl sm:text-3xl mb-2 spring-phrase" data-phrase="Crafting Interactive Web &amp; 3D Systems">Crafting Interactive Web &amp; 3D Systems</span>
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-[84px] font-bold tracking-tight text-zinc-900 dark:text-white leading-[1.04] select-none">
+                    <span class="block text-zinc-400 dark:text-zinc-500 font-medium text-xl sm:text-3xl lg:text-4xl xl:text-[42px] mb-3.5 spring-phrase" data-phrase="Crafting Interactive Web &amp; 3D Systems">Crafting Interactive Web &amp; 3D Systems</span>
                     <span class="block spring-phrase" data-phrase="Anuhas Induwara">Anuhas Induwara</span>
                 </h1>
 
-                <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed font-normal">
+                <p class="text-base sm:text-lg lg:text-xl xl:text-2xl text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed font-normal">
                     Designing high-speed student portals, browser-native compilers, and <span class="aurora-accent-text font-medium">2.5D/3D web experiences</span>—engineered with clean spatial UI and spring-coupled physics.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-3 pt-1">
+                <div class="flex flex-wrap items-center gap-3.5 pt-2">
                     <a href="#work"
-                       class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white font-medium text-sm shadow-lg shadow-indigo-500/20 transition-all active:scale-95">
+                       class="group inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-medium text-xs sm:text-sm lg:text-base shadow-[0_8px_24px_-6px_rgba(99,102,241,0.45)] transition-all hover:scale-[1.02] active:scale-95">
                         <span>Explore Work</span>
-                        <i class="fas fa-arrow-down text-xs"></i>
+                        <i class="fas fa-arrow-down text-xs transition-transform group-hover:translate-y-0.5"></i>
                     </a>
                     <button type="button" id="hero-shockwave-btn"
-                       class="magnetic-btn inline-flex items-center gap-2 px-5 py-3 rounded-full editorial-card text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-300 font-medium text-sm transition-all active:scale-95">
+                       class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full editorial-card text-zinc-800 dark:text-zinc-200 font-medium text-xs sm:text-sm lg:text-base transition-all hover:scale-[1.02] active:scale-95">
                         <span>Emit Pulse</span>
+                    </button>
+                    <button type="button" id="hero-manifold-switch-btn"
+                       class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full editorial-card text-sky-600 dark:text-sky-400 font-mono text-xs sm:text-sm transition-all hover:scale-[1.02] active:scale-95">
+                        <i class="fas fa-atom text-xs"></i>
+                        <span id="hero-manifold-label">Elliptic Trefoil</span>
                     </button>
                 </div>
 
                 <!-- Signature Craft Metrics Strip -->
-                <div class="pt-5 grid grid-cols-3 gap-4 max-w-md border-t border-zinc-900/[0.07] dark:border-white/[0.07]">
+                <div class="pt-6 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl border-t border-zinc-900/[0.07] dark:border-white/[0.07]">
                     <div>
-                        <div class="font-display font-bold text-lg sm:text-xl text-zinc-900 dark:text-white">04+</div>
-                        <div class="text-[11px] font-mono text-zinc-500">Live Platforms</div>
+                        <div class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-zinc-900 dark:text-white">04+</div>
+                        <div class="text-[11px] sm:text-xs font-mono text-zinc-500">Live Platforms</div>
                     </div>
                     <div>
-                        <div class="font-display font-bold text-lg sm:text-xl text-zinc-900 dark:text-white">60 FPS</div>
-                        <div class="text-[11px] font-mono text-zinc-500">GPU &amp; Physics</div>
+                        <div class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-zinc-900 dark:text-white">60 FPS</div>
+                        <div class="text-[11px] sm:text-xs font-mono text-zinc-500">GPU &amp; Physics</div>
                     </div>
                     <div>
-                        <div class="font-display font-bold text-lg sm:text-xl text-zinc-900 dark:text-white">&lt;15ms</div>
-                        <div class="text-[11px] font-mono text-zinc-500">Query Latency</div>
+                        <div class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-zinc-900 dark:text-white">&lt;15ms</div>
+                        <div class="text-[11px] sm:text-xs font-mono text-zinc-500">Query Latency</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 01 // SELECTED PROJECTS: CLEAN EDITORIAL BENTO GRID -->
-        <section id="work" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 reveal-up">
+        <!-- 01 // SELECTED WORK: CLEAN REORDERABLE BENTO -->
+        <section id="work" class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 reveal-up">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3 scroll-scrub-heading">
                 <div>
-                    <p class="text-[11px] font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-1.5">01 / Selected Work</p>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white tracking-tight spring-phrase" data-phrase="Projects &amp; Builds">Projects &amp; Builds</h2>
+                    <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">01 / Selected Work</p>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white tracking-tight spring-phrase" data-phrase="Projects &amp; Builds">Projects &amp; Builds</h2>
                 </div>
-                <p class="text-xs text-zinc-500 dark:text-zinc-400">
-                    Drag cards to rearrange the grid.
+                <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                    Drag cards to reorder • Click to launch
                 </p>
             </div>
 
-            <div id="bento-projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div id="bento-projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
 
                 <!-- 1. NMV School Results Portal -->
                 <article draggable="true" data-project-url="https://anuhas-induwara.github.io/projects/nmv" data-project-title="NMV School Results Portal"
-                         style="--stagger-delay: 0ms;"
-                         class="bento-card scroll-stagger-item project-launch-card editorial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-pointer lg:col-span-2">
+                         class="bento-card project-launch-card editorial-card scroll-scrub-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between group cursor-pointer lg:col-span-2">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-5">
-                            <span class="inline-flex items-center gap-2 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                LIVE PORTAL
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-[10px] font-mono uppercase tracking-wider font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                                Web Portal
                             </span>
-                            <i class="fas fa-grip-vertical text-zinc-300 dark:text-zinc-700 group-hover:text-zinc-500 transition-colors text-xs"></i>
+                            <span class="text-zinc-400 dark:text-zinc-600 text-[11px] font-mono opacity-60 group-hover:opacity-100 transition-opacity">
+                                <i class="fas fa-grip-lines"></i>
+                            </span>
                         </div>
 
-                        <h3 class="font-display text-2xl font-bold text-zinc-900 dark:text-white group-hover:opacity-80 transition-opacity">
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
                             NMV School Results Portal
                         </h3>
                         <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2.5 leading-relaxed max-w-xl">
-                            Sub-millisecond student examination results lookup portal built for NMV School—featuring instant index number querying, clean grade breakdown cards, and a mobile-first interface.
+                            High-speed student examination results lookup portal built for NMV School—featuring instant index number search, clear grade breakdowns, and a mobile-first interface.
                         </p>
 
-                        <div class="flex flex-wrap gap-2 mt-5 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                            <span class="px-2.5 py-1 rounded-md bg-zinc-900/[0.04] dark:bg-white/[0.04]">Instant Lookup</span>
-                            <span class="px-2.5 py-1 rounded-md bg-zinc-900/[0.04] dark:bg-white/[0.04]">Responsive UI</span>
-                            <span class="px-2.5 py-1 rounded-md bg-zinc-900/[0.04] dark:bg-white/[0.04]">Client-Side Search</span>
+                        <div class="flex flex-wrap gap-1.5 mt-5 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                            <span class="px-2.5 py-1 rounded-full bg-indigo-500/[0.07] dark:bg-indigo-400/[0.08] text-indigo-700 dark:text-indigo-300">Instant Lookup</span>
+                            <span class="px-2.5 py-1 rounded-full bg-zinc-900/[0.04] dark:bg-white/[0.04]">Client-Side Index</span>
+                            <span class="px-2.5 py-1 rounded-full bg-zinc-900/[0.04] dark:bg-white/[0.04]">Mobile First</span>
                         </div>
                     </div>
 
-                    <div class="mt-7 pt-4 border-t border-zinc-900/[0.06] dark:border-white/[0.06] flex items-center justify-between">
-                        <span class="text-xs font-mono text-zinc-400">projects/nmv</span>
+                    <div class="mt-7 pt-4 border-t border-zinc-900/[0.06] dark:border-white/[0.06] flex items-center justify-between gap-3">
+                        <span class="text-[11px] font-mono text-zinc-400 dark:text-zinc-500">projects/nmv</span>
                         <a href="https://anuhas-induwara.github.io/projects/nmv" data-project-title="NMV School Results Portal"
-                           class="same-page-project-link inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                           class="same-page-project-link inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white transition-all active:scale-95">
                             <span>Open Portal</span>
-                            <i class="fas fa-arrow-up-right text-[10px]"></i>
+                            <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
                     </div>
                 </article>
 
                 <!-- 2. 2.5D / 3D New Dino Game -->
                 <article draggable="true" data-project-url="https://anuhas-induwara.github.io/projects/dino" data-project-title="2.5D / 3D New Dino Game"
-                         style="--stagger-delay: 80ms;"
-                         class="bento-card scroll-stagger-item project-launch-card editorial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-pointer">
+                         class="bento-card project-launch-card editorial-card scroll-scrub-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-pointer">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-5">
-                            <span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">2.5D / 3D GAME</span>
-                            <i class="fas fa-grip-vertical text-zinc-300 dark:text-zinc-700 group-hover:text-zinc-500 text-xs"></i>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono uppercase tracking-wider font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                2.5D / 3D Game
+                            </span>
+                            <i class="fas fa-grip-lines text-zinc-400 dark:text-zinc-600 text-[11px] opacity-60 group-hover:opacity-100"></i>
                         </div>
-                        <h3 class="font-display text-xl font-bold text-zinc-900 dark:text-white group-hover:opacity-80 transition-opacity">
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
                             2.5D / 3D New Dino Game
                         </h3>
                         <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2.5 leading-relaxed">
-                            Perspective endless runner featuring multi-layer depth parallax, dynamic directional shadows, double-jump physics, and responsive touch controls.
+                            Perspective endless runner featuring multi-layer 2.5D parallax, dynamic horizon shadows, and double-jump physics.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-zinc-900/[0.06] dark:border-white/[0.06] flex items-center justify-between text-xs">
-                        <span class="font-mono text-zinc-400">projects/dino</span>
+                        <span class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">projects/dino</span>
                         <a href="https://anuhas-induwara.github.io/projects/dino" data-project-title="2.5D / 3D New Dino Game"
-                           class="same-page-project-link inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
-                            <span>Play Game</span>
-                            <i class="fas fa-arrow-up-right text-[10px]"></i>
+                           class="same-page-project-link inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium hover:underline">
+                            <span>Play</span>
+                            <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
                     </div>
                 </article>
 
                 <!-- 3. Pascal Pro Studio -->
                 <article draggable="true" data-project-url="https://anuhas-induwara.github.io/projects/pascal" data-project-title="Pascal Pro Studio"
-                         style="--stagger-delay: 140ms;"
-                         class="bento-card scroll-stagger-item project-launch-card editorial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-pointer">
+                         class="bento-card project-launch-card editorial-card scroll-scrub-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-pointer">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-5">
-                            <span class="text-[11px] font-mono text-amber-600 dark:text-amber-400">IDE &amp; COMPILER</span>
-                            <i class="fas fa-grip-vertical text-zinc-300 dark:text-zinc-700 group-hover:text-zinc-500 text-xs"></i>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 text-[10px] font-mono uppercase tracking-wider font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                Browser IDE
+                            </span>
+                            <i class="fas fa-grip-lines text-zinc-400 dark:text-zinc-600 text-[11px] opacity-60 group-hover:opacity-100"></i>
                         </div>
-                        <h3 class="font-display text-xl font-bold text-zinc-900 dark:text-white group-hover:opacity-80 transition-opacity">
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors">
                             Pascal Pro Studio
                         </h3>
                         <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2.5 leading-relaxed">
-                            Browser-native IDE &amp; interpreter for Pascal programming—designed for ICT students with syntax highlighting, console execution, and real-time diagnostics.
+                            Browser-native Pascal programming studio built for ICT students with syntax highlighting, console execution, and live diagnostics.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-zinc-900/[0.06] dark:border-white/[0.06] flex items-center justify-between text-xs">
-                        <span class="font-mono text-zinc-400">projects/pascal</span>
+                        <span class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">projects/pascal</span>
                         <a href="https://anuhas-induwara.github.io/projects/pascal" data-project-title="Pascal Pro Studio"
-                           class="same-page-project-link inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400 hover:underline">
-                            <span>Open Studio</span>
-                            <i class="fas fa-arrow-up-right text-[10px]"></i>
+                           class="same-page-project-link inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-medium hover:underline">
+                            <span>Launch</span>
+                            <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
                     </div>
                 </article>
 
                 <!-- 4. CLZ Recording Portal -->
                 <article draggable="true" data-project-url="https://anuhas-induwara.github.io/projects/clzrecording" data-project-title="CLZ Recording Hub"
-                         style="--stagger-delay: 200ms;"
-                         class="bento-card scroll-stagger-item project-launch-card editorial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-pointer">
+                         class="bento-card project-launch-card editorial-card scroll-scrub-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-pointer">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-5">
-                            <span class="text-[11px] font-mono text-pink-600 dark:text-pink-400">MEDIA ARCHIVE</span>
-                            <i class="fas fa-grip-vertical text-zinc-300 dark:text-zinc-700 group-hover:text-zinc-500 text-xs"></i>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pink-500/10 text-pink-700 dark:text-pink-400 text-[10px] font-mono uppercase tracking-wider font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-pink-500"></span>
+                                Media Archive
+                            </span>
+                            <i class="fas fa-grip-lines text-zinc-400 dark:text-zinc-600 text-[11px] opacity-60 group-hover:opacity-100"></i>
                         </div>
-                        <h3 class="font-display text-xl font-bold text-zinc-900 dark:text-white group-hover:opacity-80 transition-opacity">
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-900 dark:text-white group-hover:text-pink-600 dark:group-hover:text-pink-300 transition-colors">
                             CLZ Recording Hub
                         </h3>
                         <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2.5 leading-relaxed">
-                            Streamlined class lecture and recording archive engineered for fast syllabus navigation, instant playback access, and mobile study sessions.
+                            Streamlined lecture recording archive engineered for fast lesson navigation and distraction-free study sessions.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-zinc-900/[0.06] dark:border-white/[0.06] flex items-center justify-between text-xs">
-                        <span class="font-mono text-zinc-400">projects/clzrecording</span>
+                        <span class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">projects/clzrecording</span>
                         <a href="https://anuhas-induwara.github.io/projects/clzrecording" data-project-title="CLZ Recording Hub"
-                           class="same-page-project-link inline-flex items-center gap-1 font-semibold text-pink-600 dark:text-pink-400 hover:underline">
-                            <span>Open Archive</span>
-                            <i class="fas fa-arrow-up-right text-[10px]"></i>
+                           class="same-page-project-link inline-flex items-center gap-1.5 text-pink-600 dark:text-pink-400 font-medium hover:underline">
+                            <span>Open</span>
+                            <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
                     </div>
                 </article>
 
-                <!-- 5. RK4 Chaotic Attractor Engine -->
-                <article draggable="true" style="--stagger-delay: 260ms;" class="bento-card scroll-stagger-item editorial-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-grab active:cursor-grabbing">
+                <!-- 5. 3D RK4 Strange-Attractor Manifold -->
+                <article draggable="true" class="bento-card editorial-card scroll-scrub-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-grab active:cursor-grabbing">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-5">
-                            <span class="text-[11px] font-mono text-sky-600 dark:text-sky-400">RK4 SOLVER</span>
-                            <i class="fas fa-grip-vertical text-zinc-300 dark:text-zinc-700 group-hover:text-zinc-500 text-xs"></i>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-400 text-[10px] font-mono uppercase tracking-wider font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                                Dynamical Solver
+                            </span>
+                            <i class="fas fa-grip-lines text-zinc-400 dark:text-zinc-600 text-[11px] opacity-60 group-hover:opacity-100"></i>
                         </div>
-                        <h3 class="font-display text-xl font-bold text-zinc-900 dark:text-white">
-                            Strange-Attractor Manifold
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">
+                            RK4 Dynamical Manifold
                         </h3>
                         <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2.5 leading-relaxed">
-                            4th-order Runge-Kutta differential-equation trajectory solver (Aizawa, Lorenz &amp; Thomas) projected continuously behind this interface.
+                            Closed-loop 4th-order Runge-Kutta differential solver projecting 3D orbital and chaotic trajectories behind the viewport.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-zinc-900/[0.06] dark:border-white/[0.06] flex items-center justify-between text-xs">
-                        <span id="active-attractor-badge" class="font-mono text-zinc-400">Aizawa</span>
-                        <button type="button" id="cycle-attractor-btn" class="font-semibold text-sky-600 dark:text-sky-400 hover:underline">Switch Curve →</button>
+                        <span id="attractor-badge-label" class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">Elliptic Trefoil</span>
+                        <button type="button" id="cycle-attractor-btn" class="text-sky-600 dark:text-sky-400 font-medium hover:underline">
+                            Switch Manifold →
+                        </button>
                     </div>
                 </article>
 
             </div>
         </section>
 
-        <!-- 02 // GLSL SDF SHADER STUDIO: CLEAN STUDIO CONTROLS -->
-        <section id="shader-lab" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 reveal-up">
+        <!-- 02 // SHADER STUDIO: LIVE GLSL OPTICAL FIELD CONTROLS -->
+        <section id="shader-lab" class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 reveal-up">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3 scroll-scrub-heading">
                 <div>
-                    <p class="text-[11px] font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-1.5">02 / GPU Fragment Pipeline</p>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="GLSL Ambient Field">GLSL Ambient Field</h2>
-                </div>
-                <p class="text-xs text-zinc-500 dark:text-zinc-400 max-w-xs">
-                    Subtle procedural color waves rendered on your GPU.
-                </p>
-            </div>
-
-            <div class="editorial-card scroll-scrub-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" data-shader-preset="0" class="shader-preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 transition-all">
-                            Silk Waves
-                        </button>
-                        <button type="button" data-shader-preset="1" class="shader-preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-900/10 dark:hover:bg-white/10 transition-all">
-                            Harmonic Mesh
-                        </button>
-                        <button type="button" data-shader-preset="2" class="shader-preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-900/10 dark:hover:bg-white/10 transition-all">
-                            Caustic Flow
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="p-3.5 rounded-2xl bg-zinc-900/[0.03] dark:bg-white/[0.03] border border-zinc-900/[0.06] dark:border-white/[0.06] space-y-2.5">
-                            <div class="flex justify-between text-[11px] font-mono">
-                                <span class="text-zinc-500">Warp</span>
-                                <span id="val-warp" class="text-zinc-900 dark:text-white">1.20</span>
-                            </div>
-                            <input id="slider-warp" type="range" min="0.2" max="2.6" step="0.05" value="1.2" class="clean-slider w-full text-zinc-900 dark:text-white" />
-                        </div>
-
-                        <div class="p-3.5 rounded-2xl bg-zinc-900/[0.03] dark:bg-white/[0.03] border border-zinc-900/[0.06] dark:border-white/[0.06] space-y-2.5">
-                            <div class="flex justify-between text-[11px] font-mono">
-                                <span class="text-zinc-500">Dispersion</span>
-                                <span id="val-chroma" class="text-zinc-900 dark:text-white">0.65</span>
-                            </div>
-                            <input id="slider-chroma" type="range" min="0.0" max="1.8" step="0.05" value="0.65" class="clean-slider w-full text-zinc-900 dark:text-white" />
-                        </div>
-
-                        <div class="p-3.5 rounded-2xl bg-zinc-900/[0.03] dark:bg-white/[0.03] border border-zinc-900/[0.06] dark:border-white/[0.06] space-y-2.5">
-                            <div class="flex justify-between text-[11px] font-mono">
-                                <span class="text-zinc-500">Velocity</span>
-                                <span id="val-speed" class="text-zinc-900 dark:text-white">0.85</span>
-                            </div>
-                            <input id="slider-speed" type="range" min="0.1" max="2.2" step="0.05" value="0.85" class="clean-slider w-full text-zinc-900 dark:text-white" />
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between pt-1 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                        <span class="inline-flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span id="glsl-backend-status">WEBGL2 AMBIENT LAYER ACTIVE</span>
-                        </span>
-                        <span>SOFT-MASKED GPU PASS</span>
-                    </div>
-                </div>
-
-                <!-- Clean Monochromatic GLSL Snippet -->
-                <div class="lg:col-span-5 rounded-2xl bg-zinc-950 text-zinc-300 p-4 sm:p-5 font-mono text-[11px] leading-relaxed border border-white/10 overflow-x-auto">
-                    <div class="flex items-center justify-between text-[10px] text-zinc-500 pb-2.5 mb-2.5 border-b border-white/10">
-                        <span>silk_field.glsl</span>
-                        <span id="hud-fps" class="text-zinc-400">60 FPS</span>
-                    </div>
-<pre><span class="text-zinc-500">float</span> field(<span class="text-zinc-500">vec2</span> p, <span class="text-zinc-500">float</span> t) {
-  p += <span class="text-white">0.35</span> * sin(p.yx * u_warp + t);
-  <span class="text-zinc-400">return</span> sin(p.x * <span class="text-white">2.0</span> + cos(p.y * <span class="text-white">2.0</span> - t));
-}
-<span class="text-zinc-500">uniform float</span> u_warp   = <span id="code-warp" class="text-white">1.20</span>;
-<span class="text-zinc-500">uniform float</span> u_chroma = <span id="code-chroma" class="text-white">0.65</span>;
-<span class="text-zinc-500">uniform int</span>   u_mode   = <span id="code-mode" class="text-white">0</span>;</pre>
-                </div>
-            </div>
-        </section>
-
-        <!-- 03 // KINETIC SPRING SANDBOX -->
-        <section id="kinetic-lab" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 reveal-up">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 scroll-scrub-heading">
-                <div>
-                    <p class="text-[11px] font-mono uppercase tracking-widest text-pink-600 dark:text-pink-400 mb-1.5">03 / Tactile Physics</p>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="Spring-Coupled Playground">Spring-Coupled Playground</h2>
+                    <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">02 / Optical Shader</p>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="GLSL Ambient Field">GLSL Ambient Field</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button id="orbit-mode-btn" class="px-3.5 py-1.5 rounded-full editorial-card text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-all active:scale-95">
-                        Gravity: Off
-                    </button>
-                    <button id="impulse-burst-btn" class="px-3.5 py-1.5 rounded-full editorial-card text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-all active:scale-95">
-                        Impulse
-                    </button>
-                    <button id="recenter-nodes-btn" class="px-3.5 py-1.5 rounded-full editorial-card text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-all active:scale-95">
-                        Reset
-                    </button>
+                    <button type="button" data-shader-mode="0" class="shader-preset-btn px-3.5 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-medium transition-all">Aurora Veil</button>
+                    <button type="button" data-shader-mode="1" class="shader-preset-btn px-3.5 py-1.5 rounded-full editorial-card text-zinc-600 dark:text-zinc-300 text-xs font-medium transition-all">Prismatic Horizon</button>
+                    <button type="button" data-shader-mode="2" class="shader-preset-btn px-3.5 py-1.5 rounded-full editorial-card text-zinc-600 dark:text-zinc-300 text-xs font-medium transition-all">Optical Bokeh</button>
                 </div>
             </div>
 
-            <div id="spring-arena" class="relative w-full h-[340px] sm:h-[380px] rounded-3xl editorial-card scroll-scrub-card overflow-hidden select-none">
-                <svg id="spring-links-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Interactive Uniform Controls -->
+                <div class="lg:col-span-7 rounded-3xl editorial-card scroll-scrub-card p-7 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-mono mb-2">
+                                <span class="text-zinc-500 dark:text-zinc-400">Domain Curvature (u_warp)</span>
+                                <span id="val-warp" class="text-indigo-600 dark:text-indigo-400 font-semibold">1.15</span>
+                            </div>
+                            <input id="slider-warp" type="range" min="0.40" max="2.20" step="0.05" value="1.15" class="studio-slider w-full" />
+                        </div>
 
-                <div class="absolute bottom-4 left-5 text-[11px] font-mono text-zinc-400 dark:text-zinc-500 pointer-events-none">
-                    Grab &amp; fling any node
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-mono mb-2">
+                                <span class="text-zinc-500 dark:text-zinc-400">Spectral Dispersion (u_chroma)</span>
+                                <span id="val-chroma" class="text-emerald-600 dark:text-emerald-400 font-semibold">0.65</span>
+                            </div>
+                            <input id="slider-chroma" type="range" min="0.00" max="1.50" step="0.05" value="0.65" class="studio-slider w-full" />
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-mono mb-2">
+                                <span class="text-zinc-500 dark:text-zinc-400">Temporal Flow (u_speed)</span>
+                                <span id="val-speed" class="text-pink-600 dark:text-pink-400 font-semibold">0.75</span>
+                            </div>
+                            <input id="slider-speed" type="range" min="0.10" max="2.00" step="0.05" value="0.75" class="studio-slider w-full" />
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed pt-2 border-t border-zinc-900/[0.06] dark:border-white/[0.06]">
+                        Rendered in real time across the background WebGL2 viewport using Gaussian optical falloff and pointer gravity lensing.
+                    </p>
                 </div>
 
-                <div class="fluid-pill px-4 py-3 rounded-2xl bg-white dark:bg-zinc-900 border border-indigo-500/30 shadow-md">
-                    <div class="text-[10px] font-mono text-indigo-500">01</div>
-                    <div class="font-display font-semibold text-xs sm:text-sm text-zinc-900 dark:text-white">NMV Results</div>
-                </div>
-
-                <div class="fluid-pill px-4 py-3 rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-500/30 shadow-md">
-                    <div class="text-[10px] font-mono text-emerald-500">02</div>
-                    <div class="font-display font-semibold text-xs sm:text-sm text-zinc-900 dark:text-white">2.5D / 3D Dino</div>
-                </div>
-
-                <div class="fluid-pill px-4 py-3 rounded-2xl bg-white dark:bg-zinc-900 border border-amber-500/30 shadow-md">
-                    <div class="text-[10px] font-mono text-amber-500">03</div>
-                    <div class="font-display font-semibold text-xs sm:text-sm text-zinc-900 dark:text-white">Pascal Studio</div>
-                </div>
-
-                <div class="fluid-pill px-4 py-3 rounded-2xl bg-white dark:bg-zinc-900 border border-pink-500/30 shadow-md">
-                    <div class="text-[10px] font-mono text-pink-500">04</div>
-                    <div class="font-display font-semibold text-xs sm:text-sm text-zinc-900 dark:text-white">CLZ Recordings</div>
+                <!-- Live Uniform Telemetry -->
+                <div class="lg:col-span-5 rounded-3xl editorial-card scroll-scrub-card p-7 sm:p-8 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500">Fragment Uniforms</span>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            GLSL ES 3.00
+                        </span>
+                    </div>
+                    <pre id="glsl-code-readout" class="font-mono text-xs sm:text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300 bg-zinc-900/[0.03] dark:bg-black/30 rounded-2xl p-4 sm:p-5 overflow-x-auto border border-zinc-900/[0.05] dark:border-white/[0.05]">uniform float u_time;
+uniform vec2  u_resolution;
+uniform vec2  u_pointer;
+uniform float u_warp   = 1.15;
+uniform float u_chroma = 0.65;
+uniform float u_speed  = 0.75;
+uniform int   u_mode   = 0;</pre>
                 </div>
             </div>
         </section>
 
-        <!-- 04 // INTERACTIVE SYSTEM TOPOLOGY -->
-        <section id="architecture-graph" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 reveal-up">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 scroll-scrub-heading">
+        <!-- 03 // TACTILE PHYSICS: SPRING-COUPLED NODES -->
+        <section id="kinetic-lab" class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 reveal-up">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3 scroll-scrub-heading">
                 <div>
-                    <p class="text-[11px] font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-1.5">04 / Architecture</p>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="Runtime Pipeline">Runtime Pipeline</h2>
+                    <p class="text-xs font-mono uppercase tracking-widest text-pink-600 dark:text-pink-400 mb-2">03 / Tactile Physics</p>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="Spring-Coupled Nodes">Spring-Coupled Nodes</h2>
                 </div>
-                <p class="text-xs text-zinc-500 dark:text-zinc-400">
+                <div class="flex items-center gap-2">
+                    <button type="button" id="orbit-mode-btn" class="px-4 py-1.5 rounded-full editorial-card text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-all active:scale-95">Gravity: Off</button>
+                    <button type="button" id="impulse-burst-btn" class="px-4 py-1.5 rounded-full editorial-card text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-all active:scale-95">Impulse</button>
+                    <button type="button" id="recenter-nodes-btn" class="px-4 py-1.5 rounded-full editorial-card text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-all active:scale-95">Reset</button>
+                </div>
+            </div>
+
+            <div id="spring-arena" class="relative w-full h-[360px] sm:h-[420px] rounded-3xl editorial-card scroll-scrub-card overflow-hidden select-none">
+                <svg id="spring-links-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+
+                <div class="absolute bottom-3.5 left-4 sm:left-5 text-[11px] font-mono text-zinc-400 dark:text-zinc-500 pointer-events-none">
+                    Drag &amp; fling any node
+                </div>
+
+                <!-- Balanced Spring-Coupled Nodes -->
+                <div class="fluid-pill px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-indigo-500/40 shadow-[0_10px_26px_-6px_rgba(99,102,241,0.32)] flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0"></span>
+                    <div>
+                        <div class="text-[9px] font-mono uppercase tracking-wider text-indigo-500 dark:text-indigo-400">01 / PORTAL</div>
+                        <div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white">NMV Results</div>
+                    </div>
+                </div>
+
+                <div class="fluid-pill px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-emerald-500/40 shadow-[0_10px_26px_-6px_rgba(16,185,129,0.32)] flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                    <div>
+                        <div class="text-[9px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">02 / ENGINE</div>
+                        <div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white">2.5D Dino</div>
+                    </div>
+                </div>
+
+                <div class="fluid-pill px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-amber-500/40 shadow-[0_10px_26px_-6px_rgba(245,158,11,0.32)] flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                    <div>
+                        <div class="text-[9px] font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">03 / COMPILER</div>
+                        <div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white">Pascal IDE</div>
+                    </div>
+                </div>
+
+                <div class="fluid-pill px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-pink-500/40 shadow-[0_10px_26px_-6px_rgba(236,72,153,0.32)] flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-pink-500 shrink-0"></span>
+                    <div>
+                        <div class="text-[9px] font-mono uppercase tracking-wider text-pink-600 dark:text-pink-400">04 / ARCHIVE</div>
+                        <div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white">CLZ Hub</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 // ARCHITECTURE: INTERACTIVE RUNTIME PIPELINE & MODULE INSPECTOR -->
+        <section id="architecture-lab" class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 reveal-up">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3 scroll-scrub-heading">
+                <div>
+                    <p class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-2">04 / Architecture</p>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="Runtime Pipeline">Runtime Pipeline</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
                     Click or drag nodes to inspect each subsystem.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 scroll-scrub-card">
-                <div id="arch-canvas-box" class="lg:col-span-8 relative h-[330px] sm:h-[360px] rounded-3xl editorial-card overflow-hidden">
-                    <svg id="arch-bezier-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Interactive Pipeline Node Graph -->
+                <div id="pipeline-arena" class="lg:col-span-8 relative h-[360px] sm:h-[420px] rounded-3xl editorial-card scroll-scrub-card overflow-hidden select-none">
+                    <svg id="pipeline-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
 
-                    <div data-node-id="input" class="arch-node w-40 p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-900/10 dark:border-white/10 shadow-md">
-                        <div class="text-[10px] font-mono text-zinc-400">01 / INPUT</div>
-                        <div class="font-display font-semibold text-xs text-zinc-900 dark:text-white mt-1">Pointer &amp; Scroll Bus</div>
-                    </div>
+                    <button type="button" data-pipe-idx="0"
+                            class="pipe-node absolute px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-900/10 dark:border-white/10 shadow-md text-left transition-shadow cursor-grab active:cursor-grabbing">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">01 / INPUT</div>
+                        <div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white mt-0.5">Pointer &amp; Scroll Bus</div>
+                    </button>
 
-                    <div data-node-id="rk4" class="arch-node w-44 p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-900/10 dark:border-white/10 shadow-md">
-                        <div class="text-[10px] font-mono text-zinc-400">02 / MATH</div>
-                        <div class="font-display font-semibold text-xs text-zinc-900 dark:text-white mt-1">RK4 ODE Integrator</div>
-                    </div>
+                    <button type="button" data-pipe-idx="1"
+                            class="pipe-node absolute px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-900/10 dark:border-white/10 shadow-md text-left transition-shadow cursor-grab active:cursor-grabbing">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">02 / MATH</div>
+                        <div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white mt-0.5">RK4 ODE Integrator</div>
+                    </button>
 
-                    <div data-node-id="glsl" class="arch-node w-44 p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-900/10 dark:border-white/10 shadow-md">
-                        <div class="text-[10px] font-mono text-zinc-400">03 / GPU</div>
-                        <div class="font-display font-semibold text-xs text-zinc-900 dark:text-white mt-1">WebGL2 SDF Pipeline</div>
-                    </div>
+                    <button type="button" data-pipe-idx="2"
+                            class="pipe-node absolute px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border-2 border-indigo-500 shadow-[0_8px_24px_-6px_rgba(99,102,241,0.35)] text-left transition-shadow cursor-grab active:cursor-grabbing">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">03 / GPU</div>
+                        <div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white mt-0.5">WebGL2 SDF Pipeline</div>
+                    </button>
 
-                    <div data-node-id="audio" class="arch-node w-44 p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-900/10 dark:border-white/10 shadow-md">
-                        <div class="text-[10px] font-mono text-zinc-400">04 / DSP</div>
-                        <div class="font-display font-semibold text-xs text-zinc-900 dark:text-white mt-1">Web Audio Synth</div>
-                    </div>
+                    <button type="button" data-pipe-idx="3"
+                            class="pipe-node absolute px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-900/10 dark:border-white/10 shadow-md text-left transition-shadow cursor-grab active:cursor-grabbing">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">04 / DSP</div>
+                        <div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white mt-0.5">Web Audio Synth</div>
+                    </button>
                 </div>
 
-                <!-- Minimalist Node Inspector -->
-                <div class="lg:col-span-4 editorial-card rounded-3xl p-6 flex flex-col justify-between">
+                <!-- Live Module Inspector Card -->
+                <aside class="lg:col-span-4 rounded-3xl editorial-card scroll-scrub-card p-7 sm:p-8 flex flex-col justify-between">
                     <div>
-                        <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Module Inspector</span>
-                        <h3 id="inspector-title" class="font-display text-lg font-bold text-zinc-900 dark:text-white mt-2">
+                        <p class="text-[11px] font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mb-3">
+                            Module Inspector
+                        </p>
+                        <h3 id="inspector-title" class="font-display text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">
                             WebGL2 SDF Pipeline
                         </h3>
-                        <p id="inspector-desc" class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2.5 leading-relaxed">
-                            Evaluates smooth-minimum Signed Distance Functions across 48 raymarching steps per fragment, computing analytical surface normals and subtle Fresnel dispersion.
+                        <p id="inspector-desc" class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
+                            Evaluates smooth-minimum Signed Distance Functions and optical Gaussian wave fields across each fragment, computing analytical lensing and chromatic dispersion.
                         </p>
                     </div>
 
-                    <div class="mt-6 pt-4 border-t border-zinc-900/[0.06] dark:border-white/[0.06] space-y-2 font-mono text-[11px]">
-                        <div class="flex justify-between">
-                            <span class="text-zinc-400">Complexity</span>
-                            <span id="inspector-complexity" class="text-zinc-900 dark:text-zinc-200">O(1) / Fragment</span>
+                    <div class="mt-8 pt-5 border-t border-zinc-900/[0.08] dark:border-white/[0.08] space-y-2.5 text-xs font-mono">
+                        <div class="flex items-center justify-between">
+                            <span class="text-zinc-400 dark:text-zinc-500">Complexity</span>
+                            <span id="inspector-complexity" class="text-zinc-900 dark:text-zinc-100 font-semibold">O(1) / Fragment</span>
                         </div>
-                        <div class="flex justify-between">
-                            <span class="text-zinc-400">Execution</span>
-                            <span id="inspector-thread" class="text-zinc-900 dark:text-zinc-200">SIMD GPU Shader</span>
+                        <div class="flex items-center justify-between">
+                            <span class="text-zinc-400 dark:text-zinc-500">Execution</span>
+                            <span id="inspector-exec" class="text-zinc-900 dark:text-zinc-100 font-semibold">SIMD GPU Shader</span>
                         </div>
                     </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 05 // STUDIO COLLABORATION & STATUS FOOTER CARD -->
+        <section class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 pt-6 pb-16 reveal-up">
+            <div class="rounded-3xl editorial-card scroll-scrub-card p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="space-y-3 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span>Colombo, Sri Lanka • Open for Engineering &amp; Creative Systems</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-zinc-900 dark:text-white tracking-tight">
+                        Let’s engineer something <span class="aurora-accent-text">remarkably fast</span>.
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Available for full-stack web architecture, interactive 2.5D/3D browser experiences, and high-performance educational platforms.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <a href="https://github.com/anuhas-induwara" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-medium text-xs sm:text-sm shadow-md hover:opacity-90 transition-all active:scale-95">
+                        <i class="fab fa-github text-sm"></i>
+                        <span>Explore GitHub</span>
+                    </a>
+                    <button type="button" id="copy-handle-btn"
+                            class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full editorial-card text-zinc-800 dark:text-zinc-200 font-mono text-xs sm:text-sm transition-all active:scale-95">
+                        <i class="far fa-copy text-xs text-indigo-500"></i>
+                        <span>@anuhas-induwara</span>
+                    </button>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Clean Minimal Footer -->
-    <footer class="relative z-10 border-t border-zinc-900/[0.06] dark:border-white/[0.06] mt-10">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-            <div class="flex items-center gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span>&copy; <span id="year-now"></span> Anuhas Induwara — Crafted in Sri Lanka</span>
+    <footer class="relative z-10 border-t border-zinc-900/[0.06] dark:border-white/[0.06] mt-16">
+        <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500">
+            <div class="font-mono">
+                &copy; <span id="year-now"></span> Anuhas Induwara
             </div>
             <div class="flex items-center gap-6">
                 <a href="#work" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Work</a>
                 <a href="#shader-lab" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Shader</a>
                 <a href="#kinetic-lab" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Physics</a>
+                <a href="#architecture-lab" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Pipeline</a>
                 <a href="https://github.com/anuhas-induwara" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors">GitHub</a>
-                <a href="#" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Top ↑</a>
             </div>
         </div>
     </footer>
@@ -700,28 +951,26 @@
             const yearEl = document.getElementById('year-now');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-            // Shared Pointer State, Theme Helper & Toast Notification
             const pointer = {
                 x: window.innerWidth * 0.5,
                 y: window.innerHeight * 0.35,
+                nx: 0.5,
+                ny: 0.35,
                 vx: 0,
                 vy: 0,
                 active: false
             };
 
             const isDarkTheme = () => document.documentElement.classList.contains('dark');
-            let smoothScrollY = window.scrollY || 0;
 
             function showToast(msg) {
                 const stack = document.getElementById('toast-stack');
                 if (!stack) return;
                 const el = document.createElement('div');
-                el.className = 'px-4 py-2.5 rounded-2xl bg-zinc-900/95 border border-white/10 text-xs font-mono text-white shadow-xl backdrop-blur-xl transition-all duration-300 translate-y-2 opacity-0';
+                el.className = 'px-4 py-2 rounded-full bg-zinc-900/95 dark:bg-zinc-800/95 border border-white/10 text-xs font-mono text-white shadow-lg backdrop-blur-xl transition-all duration-300 translate-y-2 opacity-0';
                 el.textContent = msg;
                 stack.appendChild(el);
-                requestAnimationFrame(() => {
-                    el.classList.remove('translate-y-2', 'opacity-0');
-                });
+                requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
                 setTimeout(() => {
                     el.classList.add('opacity-0', 'translate-y-2');
                     setTimeout(() => el.remove(), 300);
@@ -729,41 +978,43 @@
             }
 
             // -----------------------------------------------------------------
-            // 1. WEB AUDIO DSP HARMONIC SYNTH, THEME, NAV & SCROLL REVEALS
+            // 1. WEB AUDIO API HARMONIC SYNTHESIZER
             // -----------------------------------------------------------------
             let audioCtx = null;
             let audioEnabled = false;
-            const pentatonicHz = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
+            const pentatonicHz = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
 
-            function triggerHarmonicNote(noteIdx = 0, gainPeak = 0.035) {
-                if (!audioEnabled) return;
-                try {
-                    if (!audioCtx) {
-                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                        if (AudioCtx) audioCtx = new AudioCtx();
-                    }
-                    if (!audioCtx) return;
-                    if (audioCtx.state === 'suspended') audioCtx.resume();
-
-                    const now = audioCtx.currentTime;
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    const freq = pentatonicHz[Math.abs(noteIdx) % pentatonicHz.length];
-
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, now);
-
-                    gain.gain.setValueAtTime(0.0001, now);
-                    gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.02);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.48);
-                } catch (_) {
-                    // Ignore autoplay restrictions until user interaction
+            function initAudioContext() {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
                 }
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            }
+
+            function triggerHarmonicNote(normIndex = 0.5, gainLevel = 0.04) {
+                if (!audioEnabled) return;
+                initAudioContext();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                const idx = Math.max(0, Math.min(pentatonicHz.length - 1, Math.floor(normIndex * pentatonicHz.length)));
+                const freq = pentatonicHz[idx];
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.004, now + 0.35);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(gainLevel, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.45);
             }
 
             const audioToggleBtn = document.getElementById('audio-toggle-btn');
@@ -771,32 +1022,36 @@
             if (audioToggleBtn) {
                 audioToggleBtn.addEventListener('click', () => {
                     audioEnabled = !audioEnabled;
-                    if (audioIcon) {
-                        audioIcon.className = audioEnabled ? 'fas fa-volume-high text-xs text-emerald-500' : 'fas fa-volume-xmark text-xs';
-                    }
                     if (audioEnabled) {
-                        triggerHarmonicNote(0, 0.045);
-                        showToast('Ambient DSP Audio On');
+                        initAudioContext();
+                        triggerHarmonicNote(0.6, 0.05);
+                        if (audioIcon) audioIcon.className = 'fas fa-volume-high text-xs text-indigo-500 dark:text-indigo-400';
+                        showToast('Ambient Audio Enabled');
                     } else {
-                        showToast('Ambient DSP Audio Muted');
+                        if (audioIcon) audioIcon.className = 'fas fa-volume-xmark text-xs';
+                        showToast('Ambient Audio Muted');
                     }
                 });
             }
 
+            // -----------------------------------------------------------------
+            // 2. THEME, NAVIGATION, REVEAL & PROJECT LAUNCH HANDLERS
+            // -----------------------------------------------------------------
             const themeToggleBtn = document.getElementById('theme-toggle-btn');
             const themeIcon = document.getElementById('theme-icon');
-            function syncThemeUI() {
-                if (themeIcon) {
-                    themeIcon.className = isDarkTheme() ? 'fas fa-sun text-xs' : 'fas fa-moon text-xs';
-                }
+            function syncThemeIcon() {
+                if (!themeIcon) return;
+                themeIcon.className = isDarkTheme()
+                    ? 'fas fa-sun text-xs text-amber-300'
+                    : 'fas fa-moon text-xs text-indigo-600';
             }
-            syncThemeUI();
+            syncThemeIcon();
 
             if (themeToggleBtn) {
                 themeToggleBtn.addEventListener('click', () => {
                     document.documentElement.classList.toggle('dark');
-                    syncThemeUI();
-                    triggerHarmonicNote(4, 0.03);
+                    syncThemeIcon();
+                    triggerHarmonicNote(isDarkTheme() ? 0.25 : 0.75, 0.035);
                 });
             }
 
@@ -804,76 +1059,109 @@
             const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
             if (mobileNavBtn && mobileNavDrawer) {
                 mobileNavBtn.addEventListener('click', () => mobileNavDrawer.classList.toggle('hidden'));
-                document.querySelectorAll('.mobile-nav-item').forEach(link => {
-                    link.addEventListener('click', () => mobileNavDrawer.classList.add('hidden'));
+                document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                    item.addEventListener('click', () => mobileNavDrawer.classList.add('hidden'));
                 });
             }
 
+            let smoothScrollY = window.scrollY || 0;
+            let rawScrollY = window.scrollY || 0;
+            window.addEventListener('scroll', () => {
+                rawScrollY = window.scrollY || 0;
+            }, { passive: true });
+
             const revealObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        revealObserver.unobserve(entry.target);
-                    }
+                    if (entry.isIntersecting) entry.target.classList.add('is-visible');
                 });
             }, { threshold: 0.08 });
-            document.querySelectorAll('.reveal-up, .scroll-stagger-item').forEach(el => revealObserver.observe(el));
+            document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
+
+            let isDraggingCard = false;
+            document.querySelectorAll('.project-launch-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (isDraggingCard || e.target.closest('a, button')) return;
+                    const url = card.getAttribute('data-project-url');
+                    const title = card.getAttribute('data-project-title') || 'Project';
+                    if (url) {
+                        showToast(`Opening ${title}...`);
+                        setTimeout(() => { window.location.href = url; }, 140);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.same-page-project-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const url = link.getAttribute('href');
+                    const title = link.getAttribute('data-project-title') || 'Project';
+                    if (url) {
+                        showToast(`Opening ${title}...`);
+                        setTimeout(() => { window.location.href = url; }, 140);
+                    }
+                });
+            });
 
             // -----------------------------------------------------------------
-            // 2. SPRING-ELASTIC TYPOGRAPHY
+            // 3. SPRING-ELASTIC TYPOGRAPHY ENGINE
             // -----------------------------------------------------------------
-            const springGlyphs = [];
+            const springGlyphNodes = [];
             document.querySelectorAll('.spring-phrase').forEach(phraseEl => {
                 const rawText = phraseEl.getAttribute('data-phrase') || phraseEl.textContent || '';
                 phraseEl.innerHTML = '';
-                for (const ch of rawText) {
+                Array.from(rawText).forEach((ch, idx) => {
+                    if (ch === ' ') {
+                        phraseEl.appendChild(document.createTextNode(' '));
+                        return;
+                    }
                     const span = document.createElement('span');
                     span.className = 'spring-glyph';
-                    span.textContent = ch === ' ' ? '\u00A0' : ch;
+                    span.textContent = ch;
                     phraseEl.appendChild(span);
-                    if (ch !== ' ') {
-                        springGlyphs.push({ el: span, x: 0, y: 0, vx: 0, vy: 0, rot: 0, vrot: 0 });
-                    }
-                }
+                    springGlyphNodes.push({
+                        el: span,
+                        idx,
+                        ox: 0, oy: 0,
+                        vx: 0, vy: 0,
+                        rot: 0, vrot: 0
+                    });
+                });
             });
 
-            function updateSpringTypography() {
-                const radius = window.innerWidth < 768 ? 90 : 135;
-                for (let i = 0; i < springGlyphs.length; i++) {
-                    const g = springGlyphs[i];
+            function updateSpringTypography(scrollVel, timeSec) {
+                for (let i = 0; i < springGlyphNodes.length; i++) {
+                    const g = springGlyphNodes[i];
                     const rect = g.el.getBoundingClientRect();
                     if (rect.bottom < -40 || rect.top > window.innerHeight + 40) continue;
 
+                    const cx = rect.left + rect.width * 0.5;
+                    const cy = rect.top + rect.height * 0.5;
+                    const dx = cx - pointer.x;
+                    const dy = cy - pointer.y;
+                    const dist = Math.hypot(dx, dy);
+
                     let targetX = 0;
-                    let targetY = 0;
+                    let targetY = Math.max(-6, Math.min(6, scrollVel * 0.14 * Math.sin(g.idx * 0.45 + timeSec * 2)));
                     let targetRot = 0;
 
-                    if (pointer.active) {
-                        const cx = rect.left + rect.width * 0.5 - g.x;
-                        const cy = rect.top + rect.height * 0.5 - g.y;
-                        const dx = cx - pointer.x;
-                        const dy = cy - pointer.y;
-                        const dist = Math.hypot(dx, dy);
-
-                        if (dist < radius && dist > 0.01) {
-                            const force = 1 - dist / radius;
-                            const eased = force * force;
-                            targetX = (dx / dist) * eased * 15 + pointer.vx * eased * 0.2;
-                            targetY = (dy / dist) * eased * 15 + pointer.vy * eased * 0.2;
-                            targetRot = (dx / radius) * eased * 12;
-                        }
+                    if (pointer.active && dist < 110) {
+                        const pull = (1 - dist / 110);
+                        targetX += (dx / (dist || 1)) * pull * 6;
+                        targetY += (dy / (dist || 1)) * pull * 6 - pull * 4;
+                        targetRot = (dx / 110) * pull * 8;
                     }
 
-                    g.vx = (g.vx + (targetX - g.x) * 0.16) * 0.76;
-                    g.vy = (g.vy + (targetY - g.y) * 0.16) * 0.76;
-                    g.vrot = (g.vrot + (targetRot - g.rot) * 0.16) * 0.76;
+                    g.vx = (g.vx + (targetX - g.ox) * 0.16) * 0.74;
+                    g.vy = (g.vy + (targetY - g.oy) * 0.16) * 0.74;
+                    g.vrot = (g.vrot + (targetRot - g.rot) * 0.16) * 0.74;
 
-                    g.x += g.vx;
-                    g.y += g.vy;
+                    g.ox += g.vx;
+                    g.oy += g.vy;
                     g.rot += g.vrot;
 
-                    if (Math.abs(g.x) > 0.02 || Math.abs(g.y) > 0.02 || Math.abs(g.rot) > 0.02) {
-                        g.el.style.transform = `translate3d(${g.x.toFixed(2)}px, ${g.y.toFixed(2)}px, 0) rotate(${g.rot.toFixed(2)}deg)`;
+                    if (Math.abs(g.ox) > 0.03 || Math.abs(g.oy) > 0.03 || Math.abs(g.rot) > 0.03) {
+                        g.el.style.transform = `translate3d(${g.ox.toFixed(2)}px, ${g.oy.toFixed(2)}px, 0) rotate(${g.rot.toFixed(2)}deg)`;
                     } else if (g.el.style.transform) {
                         g.el.style.transform = '';
                     }
@@ -881,279 +1169,374 @@
             }
 
             // -----------------------------------------------------------------
-            // 3. RK4 STRANGE ATTRACTOR & SHOCKWAVE OVERLAY CANVAS
+            // 4. 3D RK4 DYNAMICAL MANIFOLD & GLOWING ORBITAL BALL ENGINE
             // -----------------------------------------------------------------
             const spatialCanvas = document.getElementById('spatial-canvas');
             const sCtx = spatialCanvas ? spatialCanvas.getContext('2d') : null;
-            const shockwaves = [];
-            const attractorPts = [];
-            const attractorNames = ['Aizawa', 'Lorenz', 'Thomas'];
-            let attractorIdx = 0;
-            let attractorEnergy = 0;
-
-            function buildAttractor(typeIdx) {
-                attractorPts.length = 0;
-                const steps = window.innerWidth < 768 ? 850 : 1400;
-                if (typeIdx === 0) {
-                    let x = 0.1, y = 0, z = 0;
-                    const a = 0.95, b = 0.7, c = 0.6, d = 3.5, e = 0.25, f = 0.1, dt = 0.0085;
-                    for (let i = 0; i < steps; i++) {
-                        const dx = (z - b) * x - d * y;
-                        const dy = d * x + (z - b) * y;
-                        const dz = c + a * z - (z * z * z) / 3 - (x * x + y * y) * (1 + e * z) + f * z * x * x * x;
-                        x += dx * dt; y += dy * dt; z += dz * dt;
-                        if (i > 40) attractorPts.push({ x: x * 1.1, y: y * 1.1, z: (z - 0.7) * 1.1 });
-                    }
-                } else if (typeIdx === 1) {
-                    let x = 0.1, y = 0, z = 0;
-                    const sigma = 10, rho = 28, beta = 8 / 3, dt = 0.006;
-                    for (let i = 0; i < steps; i++) {
-                        const dx = sigma * (y - x);
-                        const dy = x * (rho - z) - y;
-                        const dz = x * y - beta * z;
-                        x += dx * dt; y += dy * dt; z += dz * dt;
-                        if (i > 40) attractorPts.push({ x: x * 0.055, y: y * 0.055, z: (z - 25) * 0.055 });
-                    }
-                } else {
-                    let x = 0.1, y = 0, z = 0;
-                    const b = 0.19, dt = 0.09;
-                    for (let i = 0; i < steps; i++) {
-                        const dx = Math.sin(y) - b * x;
-                        const dy = Math.sin(z) - b * y;
-                        const dz = Math.sin(x) - b * z;
-                        x += dx * dt; y += dy * dt; z += dz * dt;
-                        if (i > 40) attractorPts.push({ x: x * 0.42, y: y * 0.42, z: z * 0.42 });
-                    }
-                }
-            }
-            buildAttractor(0);
+            let spatialW = window.innerWidth;
+            let spatialH = window.innerHeight;
 
             function resizeSpatialCanvas() {
                 if (!spatialCanvas || !sCtx) return;
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                spatialCanvas.width = window.innerWidth * dpr;
-                spatialCanvas.height = window.innerHeight * dpr;
+                spatialW = window.innerWidth;
+                spatialH = window.innerHeight;
+                spatialCanvas.width = Math.floor(spatialW * dpr);
+                spatialCanvas.height = Math.floor(spatialH * dpr);
                 sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
             resizeSpatialCanvas();
 
+            const manifolds = [
+                {
+                    name: 'Elliptic Trefoil',
+                    dt: 0.008,
+                    steps: 2400,
+                    scale: 128,
+                    init: [1.15, 0.0, 0.25],
+                    deriv: ([x, y, z]) => [
+                        -y - 0.14 * z + 0.18 * Math.sin(1.5 * y),
+                        x + 0.14 * y,
+                        0.32 + z * (x - 1.48)
+                    ]
+                },
+                {
+                    name: 'Aizawa Manifold',
+                    dt: 0.009,
+                    steps: 3400,
+                    scale: 175,
+                    init: [0.1, 0.0, 0.0],
+                    deriv: ([x, y, z]) => {
+                        const a = 0.95, b = 0.7, c = 0.6, d = 3.5, e = 0.25, f = 0.1;
+                        return [
+                            (z - b) * x - d * y,
+                            d * x + (z - b) * y,
+                            c + a * z - (z * z * z) / 3 - (x * x + y * y) * (1 + e * z) + f * z * x * x * x
+                        ];
+                    }
+                },
+                {
+                    name: 'Lorenz Manifold',
+                    dt: 0.0055,
+                    steps: 3200,
+                    scale: 9.2,
+                    init: [0.1, 0.0, 0.0],
+                    deriv: ([x, y, z]) => [
+                        10 * (y - x),
+                        x * (28 - z) - y,
+                        x * y - (8 / 3) * z
+                    ]
+                },
+                {
+                    name: 'Thomas Manifold',
+                    dt: 0.032,
+                    steps: 3200,
+                    scale: 58,
+                    init: [1.1, 1.1, -0.01],
+                    deriv: ([x, y, z]) => {
+                        const b = 0.19;
+                        return [
+                            Math.sin(y) - b * x,
+                            Math.sin(z) - b * y,
+                            Math.sin(x) - b * z
+                        ];
+                    }
+                }
+            ];
+
+            let currentManifoldIdx = 0;
+            let trajectoryPts = [];
+
+            function buildManifoldTrajectory(idx) {
+                const m = manifolds[idx];
+                let state = [...m.init];
+                const raw = [];
+                let cx = 0, cy = 0, cz = 0;
+
+                for (let i = 0; i < m.steps; i++) {
+                    const h = m.dt;
+                    const k1 = m.deriv(state);
+                    const k2 = m.deriv([state[0] + 0.5 * h * k1[0], state[1] + 0.5 * h * k1[1], state[2] + 0.5 * h * k1[2]]);
+                    const k3 = m.deriv([state[0] + 0.5 * h * k2[0], state[1] + 0.5 * h * k2[1], state[2] + 0.5 * h * k2[2]]);
+                    const k4 = m.deriv([state[0] + h * k3[0], state[1] + h * k3[1], state[2] + h * k3[2]]);
+
+                    state = [
+                        state[0] + (h / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
+                        state[1] + (h / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]),
+                        state[2] + (h / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2])
+                    ];
+                    if (i > 120) {
+                        raw.push([...state]);
+                        cx += state[0];
+                        cy += state[1];
+                        cz += state[2];
+                    }
+                }
+
+                const len = Math.max(1, raw.length);
+                cx /= len; cy /= len; cz /= len;
+
+                // Center and apply smooth cosine closure so the trajectory forms an unbroken loop
+                const centered = raw.map(p => [(p[0] - cx) * m.scale, (p[1] - cy) * m.scale, (p[2] - cz) * m.scale]);
+                const blendN = Math.min(90, Math.floor(centered.length * 0.08));
+                if (blendN > 4 && centered.length > blendN * 2) {
+                    const first = centered[0];
+                    for (let i = 0; i < blendN; i++) {
+                        const idxTail = centered.length - blendN + i;
+                        const w = 0.5 - 0.5 * Math.cos((Math.PI * (i + 1)) / blendN);
+                        centered[idxTail][0] = centered[idxTail][0] * (1 - w) + first[0] * w;
+                        centered[idxTail][1] = centered[idxTail][1] * (1 - w) + first[1] * w;
+                        centered[idxTail][2] = centered[idxTail][2] * (1 - w) + first[2] * w;
+                    }
+                }
+                trajectoryPts = centered;
+            }
+            buildManifoldTrajectory(0);
+
+            function cycleManifold() {
+                currentManifoldIdx = (currentManifoldIdx + 1) % manifolds.length;
+                buildManifoldTrajectory(currentManifoldIdx);
+                const name = manifolds[currentManifoldIdx].name;
+                const heroLabel = document.getElementById('hero-manifold-label');
+                const cardLabel = document.getElementById('attractor-badge-label');
+                if (heroLabel) heroLabel.textContent = name;
+                if (cardLabel) cardLabel.textContent = name;
+                triggerHarmonicNote(currentManifoldIdx / manifolds.length, 0.04);
+                showToast(`Manifold: ${name}`);
+            }
+
+            const heroManifoldBtn = document.getElementById('hero-manifold-switch-btn');
+            const cycleAttractorBtn = document.getElementById('cycle-attractor-btn');
+            if (heroManifoldBtn) heroManifoldBtn.addEventListener('click', cycleManifold);
+            if (cycleAttractorBtn) cycleAttractorBtn.addEventListener('click', cycleManifold);
+
+            const shockwaves = [];
+            let scrollOrbitalPhase = 0;
+
             function spawnShockwave(x, y) {
-                shockwaves.push({
-                    x,
-                    y,
-                    radius: 8,
-                    maxRadius: Math.max(window.innerWidth, window.innerHeight) * 0.55,
-                    alpha: 0.65
-                });
-                attractorEnergy = Math.min(2.0, attractorEnergy + 1.0);
+                shockwaves.push({ x, y, r: 8, maxR: Math.max(spatialW, spatialH) * 0.35, alpha: 0.55 });
+                triggerHarmonicNote(x / Math.max(1, spatialW), 0.045);
             }
 
             const heroShockwaveBtn = document.getElementById('hero-shockwave-btn');
             if (heroShockwaveBtn) {
-                heroShockwaveBtn.addEventListener('click', (e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    spawnShockwave(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
-                    triggerHarmonicNote(5, 0.045);
-                    showToast('Singularity Pulse Emitted');
-                });
-            }
-
-            const cycleAttractorBtn = document.getElementById('cycle-attractor-btn');
-            const activeAttractorBadge = document.getElementById('active-attractor-badge');
-            if (cycleAttractorBtn) {
-                cycleAttractorBtn.addEventListener('click', () => {
-                    attractorIdx = (attractorIdx + 1) % attractorNames.length;
-                    buildAttractor(attractorIdx);
-                    attractorEnergy = 1.2;
-                    if (activeAttractorBadge) activeAttractorBadge.textContent = attractorNames[attractorIdx];
-                    triggerHarmonicNote(attractorIdx + 2, 0.04);
-                    showToast(`Attractor: ${attractorNames[attractorIdx]}`);
+                heroShockwaveBtn.addEventListener('click', () => {
+                    spawnShockwave(spatialW * 0.65, spatialH * 0.42);
                 });
             }
 
             function renderSpatialAtmosphere(timeSec) {
-                if (!spatialCanvas || !sCtx) return;
-                const w = window.innerWidth;
-                const h = window.innerHeight;
+                if (!sCtx || trajectoryPts.length === 0) return;
+                sCtx.clearRect(0, 0, spatialW, spatialH);
+
                 const dark = isDarkTheme();
+                const maxScroll = Math.max(1, document.documentElement.scrollHeight - spatialH);
+                const scrollNorm = Math.max(0, Math.min(1, smoothScrollY / maxScroll));
 
-                sCtx.clearRect(0, 0, w, h);
-                smoothScrollY += ((window.scrollY || 0) - smoothScrollY) * 0.09;
-                attractorEnergy *= 0.96;
+                // Scroll-coupled 3D camera & manifold kinematics
+                const baseCenterX = spatialW < 768 ? spatialW * 0.54 : spatialW * 0.68;
+                const centerX = baseCenterX - Math.sin(scrollNorm * Math.PI) * (spatialW * 0.16);
+                const centerY = spatialH * 0.48 + Math.cos(scrollNorm * Math.PI * 1.5) * (spatialH * 0.06);
 
-                const angleY = timeSec * 0.22 + smoothScrollY * 0.0016;
-                const angleX = 0.42 + Math.sin(timeSec * 0.16) * 0.14;
-                const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
-                const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
-                const scale = Math.min(w, h) * (w < 768 ? 0.22 : 0.25) * (1 + attractorEnergy * 0.12);
-                const centerX = w < 768 ? w * 0.52 : w * 0.75;
-                const centerY = h * 0.42 - (smoothScrollY * 0.1) % (h * 0.3);
+                const rotY = timeSec * 0.22 + scrollNorm * Math.PI * 2.2 + (pointer.nx - 0.5) * 0.65;
+                const rotX = Math.sin(timeSec * 0.16) * 0.28 + scrollNorm * 1.45 + (pointer.ny - 0.5) * 0.45;
+                const rotZ = scrollNorm * 0.9;
+                const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+                const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+                const cosZ = Math.cos(rotZ), sinZ = Math.sin(rotZ);
+                const scaleMod = (spatialW < 640 ? 0.65 : 1.0) * (1 + Math.sin(scrollNorm * Math.PI) * 0.14);
 
+                const projected = new Array(trajectoryPts.length);
                 sCtx.beginPath();
-                for (let i = 0; i < attractorPts.length; i++) {
-                    const pt = attractorPts[i];
-                    const rx = pt.x * cosY - pt.z * sinY;
-                    const rz1 = pt.x * sinY + pt.z * cosY;
-                    const ry = pt.y * cosX - rz1 * sinX;
-                    const rz = pt.y * sinX + rz1 * cosX;
-                    const fov = 4.2 / (4.2 + rz);
-                    const px = centerX + rx * scale * fov;
-                    const py = centerY + ry * scale * fov;
-                    if (i === 0) sCtx.moveTo(px, py);
-                    else sCtx.lineTo(px, py);
+                for (let i = 0; i < trajectoryPts.length; i++) {
+                    const [px0, py0, pz0] = trajectoryPts[i];
+                    const x1 = px0 * cosY - pz0 * sinY;
+                    const z1 = px0 * sinY + pz0 * cosY;
+                    const y2 = py0 * cosX - z1 * sinX;
+                    const z2 = py0 * sinX + z1 * cosX;
+                    const x3 = x1 * cosZ - y2 * sinZ;
+                    const y3 = x1 * sinZ + y2 * cosZ;
+
+                    const denom = Math.max(140, 680 + z2);
+                    const persp = (620 / denom) * scaleMod;
+                    const sx = centerX + x3 * persp;
+                    const sy = centerY + y3 * persp;
+                    projected[i] = [sx, sy, persp];
+
+                    if (i === 0) sCtx.moveTo(sx, sy);
+                    else sCtx.lineTo(sx, sy);
                 }
+                sCtx.closePath();
+                const speedBoost = Math.min(1, Math.abs(scrollVelocity) * 0.035);
                 sCtx.strokeStyle = dark
-                    ? `rgba(129, 140, 248, ${(0.16 + attractorEnergy * 0.14).toFixed(3)})`
-                    : `rgba(79, 70, 229, ${(0.13 + attractorEnergy * 0.11).toFixed(3)})`;
-                sCtx.lineWidth = 1.1;
+                    ? `rgba(165, 180, 252, ${(0.22 + speedBoost * 0.18).toFixed(3)})`
+                    : `rgba(99, 102, 241, ${(0.20 + speedBoost * 0.16).toFixed(3)})`;
+                sCtx.lineWidth = 1.15 + speedBoost * 0.65;
                 sCtx.stroke();
 
+                // Luminous Orbital Ball + Comet Tail (accelerated by scroll velocity & scroll position)
+                const total = projected.length;
+                scrollOrbitalPhase += scrollVelocity * 1.85;
+                const rawHead = Math.floor(timeSec * 190 + scrollOrbitalPhase);
+                const headIdx = ((rawHead % total) + total) % total;
+                const tailLen = Math.min(84, Math.floor(48 + speedBoost * 32));
+
+                for (let t = 1; t < tailLen; t++) {
+                    const idx0 = (headIdx - t + total) % total;
+                    const idx1 = (headIdx - t + 1 + total) % total;
+                    const p0 = projected[idx0];
+                    const p1 = projected[idx1];
+                    if (!p0 || !p1) continue;
+                    const ratio = 1 - t / tailLen;
+                    sCtx.beginPath();
+                    sCtx.moveTo(p0[0], p0[1]);
+                    sCtx.lineTo(p1[0], p1[1]);
+                    sCtx.strokeStyle = dark
+                        ? `rgba(110, 231, 183, ${(ratio * 0.72).toFixed(3)})`
+                        : `rgba(16, 185, 129, ${(ratio * 0.65).toFixed(3)})`;
+                    sCtx.lineWidth = 1.2 + ratio * (2.2 + speedBoost * 1.1);
+                    sCtx.stroke();
+                }
+
+                const head = projected[headIdx];
+                if (head && Number.isFinite(head[0]) && Number.isFinite(head[1]) && Number.isFinite(head[2])) {
+                    const bx = head[0];
+                    const by = head[1];
+                    const haloR = Math.max(14, Math.min(48, 26 * head[2]));
+                    const grad = sCtx.createRadialGradient(bx, by, 1, bx, by, haloR);
+                    grad.addColorStop(0, dark ? 'rgba(236, 253, 245, 0.98)' : 'rgba(255, 255, 255, 0.98)');
+                    grad.addColorStop(0.28, dark ? 'rgba(110, 231, 183, 0.72)' : 'rgba(16, 185, 129, 0.65)');
+                    grad.addColorStop(0.65, dark ? 'rgba(129, 140, 248, 0.25)' : 'rgba(99, 102, 241, 0.22)');
+                    grad.addColorStop(1, 'rgba(99, 102, 241, 0)');
+
+                    sCtx.fillStyle = grad;
+                    sCtx.beginPath();
+                    sCtx.arc(bx, by, haloR, 0, Math.PI * 2);
+                    sCtx.fill();
+
+                    sCtx.fillStyle = dark ? '#ffffff' : '#059669';
+                    sCtx.beginPath();
+                    sCtx.arc(bx, by, 3.4, 0, Math.PI * 2);
+                    sCtx.fill();
+                }
+
+                // Expanding Pulse Shockwaves
                 for (let i = shockwaves.length - 1; i >= 0; i--) {
                     const sw = shockwaves[i];
-                    sw.radius += (sw.maxRadius - sw.radius) * 0.065 + 4;
-                    sw.alpha *= 0.94;
+                    sw.r += 7.5;
+                    sw.alpha *= 0.955;
+                    if (sw.alpha < 0.015 || sw.r > sw.maxR) {
+                        shockwaves.splice(i, 1);
+                        continue;
+                    }
                     sCtx.beginPath();
-                    sCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                    sCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
                     sCtx.strokeStyle = dark
-                        ? `rgba(129, 140, 248, ${sw.alpha.toFixed(3)})`
-                        : `rgba(79, 70, 229, ${sw.alpha.toFixed(3)})`;
-                    sCtx.lineWidth = 1.4;
+                        ? `rgba(165, 180, 252, ${sw.alpha.toFixed(3)})`
+                        : `rgba(99, 102, 241, ${sw.alpha.toFixed(3)})`;
+                    sCtx.lineWidth = 1.5;
                     sCtx.stroke();
-                    if (sw.alpha < 0.015) shockwaves.splice(i, 1);
                 }
             }
 
             // -----------------------------------------------------------------
-            // 4. BENTO GRID REORDERING & SAME-TAB PROJECT NAVIGATION
+            // 5. REBUILT CLEAN OPTICAL GLSL AMBIENT FIELD (WEBGL2)
             // -----------------------------------------------------------------
-            const bentoGrid = document.getElementById('bento-projects-grid');
-            let draggedBento = null;
-            let isDraggingCard = false;
-
-            document.querySelectorAll('.project-launch-card').forEach(card => {
-                card.addEventListener('click', (e) => {
-                    if (isDraggingCard || e.target.closest('a, button')) return;
-                    const url = card.getAttribute('data-project-url');
-                    if (url) window.location.href = url;
-                });
-            });
-
-            document.querySelectorAll('.bento-card').forEach(card => {
-                card.addEventListener('dragstart', () => {
-                    isDraggingCard = true;
-                    draggedBento = card;
-                    card.classList.add('opacity-50', 'scale-[0.98]');
-                });
-                card.addEventListener('dragend', () => {
-                    card.classList.remove('opacity-50', 'scale-[0.98]');
-                    draggedBento = null;
-                    setTimeout(() => { isDraggingCard = false; }, 60);
-                });
-                card.addEventListener('dragover', (e) => e.preventDefault());
-                card.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    if (draggedBento && draggedBento !== card && bentoGrid) {
-                        const list = Array.from(bentoGrid.children);
-                        if (list.indexOf(draggedBento) < list.indexOf(card)) {
-                            bentoGrid.insertBefore(draggedBento, card.nextSibling);
-                        } else {
-                            bentoGrid.insertBefore(draggedBento, card);
-                        }
-                        triggerHarmonicNote(3, 0.03);
-                        showToast('Grid Reordered');
-                    }
-                });
-            });
-
-            // -----------------------------------------------------------------
-            // 5. SHADER STUDIO CONTROLS, AMBIENT WEBGL2 ENGINE & CODE READOUT
-            // -----------------------------------------------------------------
-            const shaderUniforms = {
-                warp: 1.2,
-                chroma: 0.65,
-                speed: 0.85,
-                mode: 0
-            };
-
             const glslCanvas = document.getElementById('glsl-ambient-canvas');
-            const gl = glslCanvas ? (glslCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true }) || glslCanvas.getContext('webgl', { alpha: true, premultipliedAlpha: true })) : null;
+            const gl = glslCanvas ? glslCanvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true }) : null;
+            const shaderUniforms = { warp: 1.15, chroma: 0.65, speed: 0.75, mode: 0 };
             let glProgram = null;
-            let glUniformLocs = null;
-            let glAccumTime = 0;
+            let uLocs = {};
 
-            if (gl) {
-                const vsSource = `
-                    attribute vec2 a_pos;
-                    void main() {
-                        gl_Position = vec4(a_pos, 0.0, 1.0);
+            if (gl && glslCanvas) {
+                const vsSource = `#version 300 es
+                in vec2 a_pos;
+                out vec2 v_uv;
+                void main() {
+                    v_uv = a_pos * 0.5 + 0.5;
+                    gl_Position = vec4(a_pos, 0.0, 1.0);
+                }`;
+
+                const fsSource = `#version 300 es
+                precision highp float;
+                in vec2 v_uv;
+                out vec4 fragColor;
+
+                uniform float u_time;
+                uniform vec2  u_resolution;
+                uniform vec2  u_pointer;
+                uniform float u_warp;
+                uniform float u_chroma;
+                uniform float u_speed;
+                uniform int   u_mode;
+                uniform float u_dark;
+
+                void main() {
+                    vec2 uv = v_uv;
+                    float aspect = u_resolution.x / max(1.0, u_resolution.y);
+                    vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+                    vec2 m = (u_pointer - 0.5) * vec2(aspect, 1.0);
+                    float t = u_time * u_speed * 0.42;
+
+                    // Subtle pointer gravity lens
+                    vec2 pm = p - m;
+                    p += pm * exp(-dot(pm, pm) * 5.0) * 0.07 * u_warp;
+
+                    vec3 color = vec3(0.0);
+                    float alpha = 0.0;
+
+                    if (u_mode == 0) {
+                        // Mode 0: Clean Optical Aurora Veil (3 thin Gaussian light curtains)
+                        float curve1 = p.y - 0.16 * sin(p.x * (1.8 + u_warp * 0.45) + t) - 0.08 * cos(p.x * 3.1 - t * 0.7) - 0.06;
+                        float curve2 = p.y + 0.18 * cos(p.x * (1.5 + u_warp * 0.4) - t * 0.85) + 0.09 * sin(p.x * 2.6 + t * 0.6) + 0.08;
+                        float curve3 = p.x - 0.28 - 0.22 * sin(p.y * (2.0 + u_warp * 0.35) + t * 0.9);
+
+                        float g1 = exp(-curve1 * curve1 * 18.0);
+                        float g2 = exp(-curve2 * curve2 * 14.0);
+                        float g3 = exp(-curve3 * curve3 * 10.0);
+
+                        vec3 cIndigo = mix(vec3(0.38, 0.46, 0.98), vec3(0.48, 0.56, 1.00), u_dark);
+                        vec3 cCyan   = mix(vec3(0.12, 0.78, 0.72), vec3(0.28, 0.92, 0.86), u_dark);
+                        vec3 cRose   = mix(vec3(0.88, 0.42, 0.74), vec3(0.96, 0.55, 0.84), u_dark);
+
+                        color = cIndigo * g1 + cCyan * g2 + cRose * g3 * (0.45 + u_chroma * 0.55);
+                        alpha = clamp((g1 * 0.11 + g2 * 0.10 + g3 * 0.08), 0.0, 0.15);
+                    } else if (u_mode == 1) {
+                        // Mode 1: Prismatic Horizon (Clean diagonal chromatic dispersion beam)
+                        float diag = (p.x * 0.62 + p.y * 0.78) + 0.14 * sin(p.x * 2.2 - t) * u_warp;
+                        float spread = 0.025 + u_chroma * 0.045;
+                        float rBeam = exp(-pow(diag - spread, 2.0) * 26.0);
+                        float gBeam = exp(-pow(diag, 2.0) * 26.0);
+                        float bBeam = exp(-pow(diag + spread, 2.0) * 26.0);
+
+                        color = vec3(rBeam * 0.95, gBeam * 0.92, bBeam * 1.0);
+                        alpha = clamp((rBeam + gBeam + bBeam) * 0.065, 0.0, 0.14);
+                    } else {
+                        // Mode 2: Optical Bokeh Orbs (Soft out-of-focus studio light spheres)
+                        vec2 o1 = vec2(0.34 * cos(t * 0.7), 0.22 * sin(t * 0.9));
+                        vec2 o2 = vec2(-0.32 * sin(t * 0.6), -0.20 * cos(t * 0.8));
+                        vec2 o3 = vec2(0.18 * sin(t * 0.85 + 1.4), -0.24 * sin(t * 0.65));
+
+                        float d1 = exp(-dot(p - o1, p - o1) * (5.5 / max(0.5, u_warp * 0.75)));
+                        float d2 = exp(-dot(p - o2, p - o2) * (6.0 / max(0.5, u_warp * 0.75)));
+                        float d3 = exp(-dot(p - o3, p - o3) * (7.0 / max(0.5, u_warp * 0.75)));
+
+                        vec3 b1 = vec3(0.45, 0.58, 1.00);
+                        vec3 b2 = vec3(0.25, 0.90, 0.82);
+                        vec3 b3 = vec3(0.95, 0.52, 0.82);
+
+                        color = b1 * d1 + b2 * d2 + b3 * d3 * (0.4 + u_chroma * 0.6);
+                        alpha = clamp((d1 + d2 + d3) * 0.08, 0.0, 0.14);
                     }
-                `;
-                const fsSource = `
-                    precision highp float;
-                    uniform vec2 u_res;
-                    uniform float u_time;
-                    uniform float u_warp;
-                    uniform float u_chroma;
-                    uniform float u_mode;
-                    uniform vec2 u_mouse;
-                    uniform float u_dark;
 
-                    float field(vec2 p, float t) {
-                        if (u_mode < 0.5) {
-                            // Mode 0: Silk Waves
-                            p += 0.36 * sin(p.yx * u_warp + t);
-                            p += 0.20 * cos(p.xy * (u_warp * 1.35) - t * 0.75);
-                            return sin(p.x * 2.1 + cos(p.y * 2.1 - t));
-                        } else if (u_mode < 1.5) {
-                            // Mode 1: Harmonic Interference Mesh
-                            vec2 q = p * (1.2 + u_warp * 0.55);
-                            float w1 = sin(q.x + t) * cos(q.y - t * 0.7);
-                            float w2 = sin(length(q) * 2.0 - t * 1.3);
-                            return mix(w1, w2, 0.5);
-                        } else {
-                            // Mode 2: Caustic Flow
-                            vec2 q = p * (1.1 + u_warp * 0.45);
-                            for (int i = 0; i < 3; i++) {
-                                float fi = float(i) + 1.0;
-                                q += 0.32 / fi * sin(fi * q.yx + t * 0.75 + fi);
-                            }
-                            return cos(q.x + q.y);
-                        }
-                    }
+                    // Soft radial vignette so screen edges stay pure
+                    float edgeFade = smoothstep(1.25, 0.25, length((uv - 0.5) * vec2(0.85, 1.0)));
+                    alpha *= edgeFade * mix(0.75, 1.0, u_dark);
 
-                    void main() {
-                        vec2 st = gl_FragCoord.xy / u_res.xy;
-                        vec2 uv = (gl_FragCoord.xy - 0.5 * u_res.xy) / min(u_res.x, u_res.y);
-                        uv += (u_mouse - 0.5) * 0.18;
+                    fragColor = vec4(color * alpha, alpha);
+                }`;
 
-                        float shift = u_chroma * 0.05;
-                        float r = field(uv + vec2(shift, 0.0), u_time);
-                        float g = field(uv, u_time + 0.15);
-                        float b = field(uv - vec2(shift, 0.0), u_time + 0.3);
-
-                        // Smooth normalized wave intensities (no sharp step cutoffs)
-                        float wR = 0.5 + 0.5 * r;
-                        float wG = 0.5 + 0.5 * g;
-                        float wB = 0.5 + 0.5 * b;
-
-                        vec3 colIndigo  = vec3(0.39, 0.40, 0.95);
-                        vec3 colEmerald = vec3(0.06, 0.73, 0.51);
-                        vec3 colRose    = vec3(0.93, 0.28, 0.60);
-
-                        vec3 aurora = (colIndigo * wR + colEmerald * wG + colRose * wB) * 0.36;
-
-                        // Smooth radial edge fade so borders dissolve seamlessly
-                        vec2 centered = st * 2.0 - 1.0;
-                        float radialFade = clamp(1.0 - dot(centered * 0.78, centered * 0.78), 0.0, 1.0);
-                        radialFade = radialFade * radialFade * (3.0 - 2.0 * radialFade);
-
-                        float intensity = mix(0.24, 0.34, u_dark) * radialFade;
-                        vec3 premulColor = aurora * intensity;
-                        gl_FragColor = vec4(premulColor, intensity);
-                    }
-                `;
-
-                const compileShader = (type, src) => {
+                function compileShader(type, src) {
                     const sh = gl.createShader(type);
                     gl.shaderSource(sh, src);
                     gl.compileShader(sh);
@@ -1162,7 +1545,7 @@
                         return null;
                     }
                     return sh;
-                };
+                }
 
                 const vs = compileShader(gl.VERTEX_SHADER, vsSource);
                 const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
@@ -1173,118 +1556,98 @@
                     gl.linkProgram(glProgram);
                     if (gl.getProgramParameter(glProgram, gl.LINK_STATUS)) {
                         gl.useProgram(glProgram);
+                        const quad = new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]);
                         const buf = gl.createBuffer();
                         gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-                        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+                        gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
                         const posLoc = gl.getAttribLocation(glProgram, 'a_pos');
                         gl.enableVertexAttribArray(posLoc);
                         gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
-                        glUniformLocs = {
-                            res: gl.getUniformLocation(glProgram, 'u_res'),
-                            time: gl.getUniformLocation(glProgram, 'u_time'),
-                            warp: gl.getUniformLocation(glProgram, 'u_warp'),
-                            chroma: gl.getUniformLocation(glProgram, 'u_chroma'),
-                            mode: gl.getUniformLocation(glProgram, 'u_mode'),
-                            mouse: gl.getUniformLocation(glProgram, 'u_mouse'),
-                            dark: gl.getUniformLocation(glProgram, 'u_dark')
+                        uLocs = {
+                            u_time: gl.getUniformLocation(glProgram, 'u_time'),
+                            u_resolution: gl.getUniformLocation(glProgram, 'u_resolution'),
+                            u_pointer: gl.getUniformLocation(glProgram, 'u_pointer'),
+                            u_warp: gl.getUniformLocation(glProgram, 'u_warp'),
+                            u_chroma: gl.getUniformLocation(glProgram, 'u_chroma'),
+                            u_speed: gl.getUniformLocation(glProgram, 'u_speed'),
+                            u_mode: gl.getUniformLocation(glProgram, 'u_mode'),
+                            u_dark: gl.getUniformLocation(glProgram, 'u_dark')
                         };
-                    } else {
-                        glProgram = null;
                     }
                 }
-            } else {
-                const statusEl = document.getElementById('glsl-backend-status');
-                if (statusEl) statusEl.textContent = 'WEBGL UNAVAILABLE';
             }
 
             function resizeGlslCanvas() {
                 if (!glslCanvas || !gl) return;
                 const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-                const w = Math.max(1, Math.floor(window.innerWidth * dpr));
-                const h = Math.max(1, Math.floor(window.innerHeight * dpr));
-                if (glslCanvas.width !== w || glslCanvas.height !== h) {
-                    glslCanvas.width = w;
-                    glslCanvas.height = h;
-                }
+                glslCanvas.width = Math.floor(window.innerWidth * dpr);
+                glslCanvas.height = Math.floor(window.innerHeight * dpr);
                 gl.viewport(0, 0, glslCanvas.width, glslCanvas.height);
             }
             resizeGlslCanvas();
 
-            function renderGlslPreview(dtSec) {
-                if (!gl || !glProgram || !glUniformLocs || !glslCanvas) return;
-
-                glAccumTime += dtSec * shaderUniforms.speed;
-
-                const mx = Math.max(0, Math.min(1, pointer.x / Math.max(1, window.innerWidth)));
-                const my = 1.0 - Math.max(0, Math.min(1, pointer.y / Math.max(1, window.innerHeight)));
-
+            function renderGlslAmbient(timeSec) {
+                if (!gl || !glProgram || !glslCanvas) return;
                 gl.useProgram(glProgram);
-                gl.uniform2f(glUniformLocs.res, glslCanvas.width, glslCanvas.height);
-                gl.uniform1f(glUniformLocs.time, glAccumTime);
-                gl.uniform1f(glUniformLocs.warp, shaderUniforms.warp);
-                gl.uniform1f(glUniformLocs.chroma, shaderUniforms.chroma);
-                gl.uniform1f(glUniformLocs.mode, shaderUniforms.mode);
-                gl.uniform2f(glUniformLocs.mouse, mx, my);
-                gl.uniform1f(glUniformLocs.dark, isDarkTheme() ? 1.0 : 0.0);
-                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                gl.clearColor(0, 0, 0, 0);
+                gl.clear(gl.COLOR_BUFFER_BIT);
+                gl.uniform1f(uLocs.u_time, timeSec);
+                gl.uniform2f(uLocs.u_resolution, glslCanvas.width, glslCanvas.height);
+                gl.uniform2f(uLocs.u_pointer, pointer.nx, 1.0 - pointer.ny);
+                gl.uniform1f(uLocs.u_warp, shaderUniforms.warp);
+                gl.uniform1f(uLocs.u_chroma, shaderUniforms.chroma);
+                gl.uniform1f(uLocs.u_speed, shaderUniforms.speed);
+                gl.uniform1i(uLocs.u_mode, shaderUniforms.mode);
+                gl.uniform1f(uLocs.u_dark, isDarkTheme() ? 1.0 : 0.0);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
             }
 
-            const sliderWarp = document.getElementById('slider-warp');
-            const sliderChroma = document.getElementById('slider-chroma');
-            const sliderSpeed = document.getElementById('slider-speed');
-
-            if (sliderWarp) {
-                sliderWarp.addEventListener('input', (e) => {
-                    const num = parseFloat(e.target.value);
-                    shaderUniforms.warp = num;
-                    const v = num.toFixed(2);
-                    const valEl = document.getElementById('val-warp');
-                    const codeEl = document.getElementById('code-warp');
-                    if (valEl) valEl.textContent = v;
-                    if (codeEl) codeEl.textContent = v;
-                });
+            const glslCodeReadout = document.getElementById('glsl-code-readout');
+            function refreshGlslReadout() {
+                if (!glslCodeReadout) return;
+                glslCodeReadout.textContent =
+`uniform float u_time;
+uniform vec2  u_resolution;
+uniform vec2  u_pointer;
+uniform float u_warp   = ${shaderUniforms.warp.toFixed(2)};
+uniform float u_chroma = ${shaderUniforms.chroma.toFixed(2)};
+uniform float u_speed  = ${shaderUniforms.speed.toFixed(2)};
+uniform int   u_mode   = ${shaderUniforms.mode};`;
             }
 
-            if (sliderChroma) {
-                sliderChroma.addEventListener('input', (e) => {
-                    const num = parseFloat(e.target.value);
-                    shaderUniforms.chroma = num;
-                    const v = num.toFixed(2);
-                    const valEl = document.getElementById('val-chroma');
-                    const codeEl = document.getElementById('code-chroma');
-                    if (valEl) valEl.textContent = v;
-                    if (codeEl) codeEl.textContent = v;
-                });
-            }
-
-            if (sliderSpeed) {
-                sliderSpeed.addEventListener('input', (e) => {
-                    const num = parseFloat(e.target.value);
-                    shaderUniforms.speed = num;
-                    const v = num.toFixed(2);
-                    const valEl = document.getElementById('val-speed');
-                    if (valEl) valEl.textContent = v;
-                });
-            }
+            [
+                { id: 'slider-warp', valId: 'val-warp', key: 'warp' },
+                { id: 'slider-chroma', valId: 'val-chroma', key: 'chroma' },
+                { id: 'slider-speed', valId: 'val-speed', key: 'speed' }
+            ].forEach(cfg => {
+                const el = document.getElementById(cfg.id);
+                const out = document.getElementById(cfg.valId);
+                if (el && out) {
+                    el.addEventListener('input', () => {
+                        const v = parseFloat(el.value);
+                        shaderUniforms[cfg.key] = v;
+                        out.textContent = v.toFixed(2);
+                        refreshGlslReadout();
+                    });
+                }
+            });
 
             document.querySelectorAll('.shader-preset-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const mode = btn.getAttribute('data-shader-preset') || '0';
-                    shaderUniforms.mode = parseFloat(mode);
-                    const codeMode = document.getElementById('code-mode');
-                    if (codeMode) codeMode.textContent = mode;
-
+                    const m = parseInt(btn.getAttribute('data-shader-mode') || '0', 10);
+                    shaderUniforms.mode = m;
                     document.querySelectorAll('.shader-preset-btn').forEach(b => {
-                        b.className = 'shader-preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-900/10 dark:hover:bg-white/10 transition-all';
+                        b.className = 'shader-preset-btn px-3 py-1.5 rounded-full editorial-card text-zinc-600 dark:text-zinc-300 text-xs font-medium transition-all';
                     });
-                    btn.className = 'shader-preset-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 transition-all';
-                    triggerHarmonicNote(parseInt(mode, 10) + 1, 0.04);
+                    btn.className = 'shader-preset-btn px-3 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-medium transition-all';
+                    refreshGlslReadout();
+                    triggerHarmonicNote(0.3 + m * 0.25, 0.03);
                 });
             });
 
             // -----------------------------------------------------------------
-            // 6. COUPLED SPRING-PHYSICS SANDBOX & INTERACTIVE TOPOLOGY GRAPH
+            // 6. SPRING-COUPLED BALLS & ELASTIC TETHERS
             // -----------------------------------------------------------------
             const springArena = document.getElementById('spring-arena');
             const springSvg = document.getElementById('spring-links-svg');
@@ -1295,17 +1658,10 @@
 
             pillEls.forEach((el, idx) => {
                 springNodes.push({
-                    el,
-                    idx,
-                    x: 40 + idx * 75,
-                    y: 60 + (idx % 2) * 100,
-                    vx: 0,
-                    vy: 0,
-                    w: 150,
-                    h: 58,
-                    dragging: false,
-                    dragOffsetX: 0,
-                    dragOffsetY: 0
+                    el, idx,
+                    x: 40 + idx * 70, y: 60 + (idx % 2) * 80,
+                    vx: 0, vy: 0, w: 64, h: 64,
+                    dragging: false, dragOffsetX: 0, dragOffsetY: 0
                 });
             });
 
@@ -1313,8 +1669,7 @@
                 for (let i = 0; i < springNodes.length; i++) {
                     for (let j = i + 1; j < springNodes.length; j++) {
                         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-                        line.setAttribute('stroke-width', '1.2');
-                        line.setAttribute('stroke-dasharray', '4 4');
+                        line.setAttribute('stroke-width', '1.5');
                         springSvg.appendChild(line);
                         springLines.push({ a: i, b: j, line });
                     }
@@ -1324,17 +1679,28 @@
             function layoutSpringNodes() {
                 if (!springArena) return;
                 const rect = springArena.getBoundingClientRect();
-                const cols = rect.width < 520 ? 2 : 4;
+                const isMobile = rect.width < 600;
+                const anchors = isMobile
+                    ? [
+                        [0.24, 0.28],
+                        [0.74, 0.28],
+                        [0.24, 0.68],
+                        [0.74, 0.68]
+                      ]
+                    : [
+                        [0.22, 0.30],
+                        [0.72, 0.26],
+                        [0.28, 0.68],
+                        [0.76, 0.66]
+                      ];
                 springNodes.forEach((node, i) => {
-                    node.w = node.el.offsetWidth || 145;
-                    node.h = node.el.offsetHeight || 56;
-                    const col = i % cols;
-                    const row = Math.floor(i / cols);
-                    const cellW = (rect.width - 32) / cols;
-                    node.x = Math.max(16, Math.min(rect.width - node.w - 16, 16 + col * cellW + (cellW - node.w) * 0.5));
-                    node.y = Math.max(20, Math.min(rect.height - node.h - 44, 44 + row * 115));
-                    node.vx = (Math.random() - 0.5) * 1.6;
-                    node.vy = (Math.random() - 0.5) * 1.6;
+                    node.w = node.el.offsetWidth || (isMobile ? 124 : 148);
+                    node.h = node.el.offsetHeight || 54;
+                    const [ax, ay] = anchors[i % anchors.length];
+                    node.x = Math.max(14, Math.min(rect.width - node.w - 14, rect.width * ax - node.w * 0.5));
+                    node.y = Math.max(16, Math.min(rect.height - node.h - 38, rect.height * ay - node.h * 0.5));
+                    node.vx = (Math.random() - 0.5) * 1.4;
+                    node.vy = (Math.random() - 0.5) * 1.4;
                 });
             }
             layoutSpringNodes();
@@ -1349,7 +1715,7 @@
                     node.vx = 0;
                     node.vy = 0;
                     node.el.setPointerCapture(e.pointerId);
-                    triggerHarmonicNote(node.idx + 1, 0.035);
+                    triggerHarmonicNote(node.idx / Math.max(1, springNodes.length), 0.025);
                 });
 
                 node.el.addEventListener('pointermove', (e) => {
@@ -1373,7 +1739,6 @@
                 orbitModeBtn.addEventListener('click', () => {
                     gravityWellActive = !gravityWellActive;
                     orbitModeBtn.textContent = `Gravity: ${gravityWellActive ? 'On' : 'Off'}`;
-                    showToast(gravityWellActive ? 'Gravity Well Enabled' : 'Gravity Well Disabled');
                 });
             }
 
@@ -1381,19 +1746,16 @@
             if (impulseBurstBtn) {
                 impulseBurstBtn.addEventListener('click', () => {
                     springNodes.forEach(n => {
-                        n.vx += (Math.random() - 0.5) * 18;
-                        n.vy += (Math.random() - 0.5) * 18;
+                        n.vx += (Math.random() - 0.5) * 20;
+                        n.vy += (Math.random() - 0.5) * 20;
                     });
-                    triggerHarmonicNote(6, 0.045);
+                    triggerHarmonicNote(0.75, 0.035);
                 });
             }
 
             const recenterNodesBtn = document.getElementById('recenter-nodes-btn');
             if (recenterNodesBtn) {
-                recenterNodesBtn.addEventListener('click', () => {
-                    layoutSpringNodes();
-                    showToast('Nodes Re-Centered');
-                });
+                recenterNodesBtn.addEventListener('click', () => layoutSpringNodes());
             }
 
             function stepSpringArena() {
@@ -1415,18 +1777,18 @@
                         const dx = bx - ax;
                         const dy = by - ay;
                         const dist = Math.hypot(dx, dy) || 1;
-                        const restLen = arenaW < 520 ? 140 : 210;
+                        const restLen = arenaW < 600 ? 155 : 275;
 
-                        const springForce = (dist - restLen) * 0.0014;
+                        const springForce = (dist - restLen) * 0.0018;
                         const fx = (dx / dist) * springForce;
                         const fy = (dy / dist) * springForce;
 
                         if (!a.dragging) { a.vx += fx; a.vy += fy; }
                         if (!b.dragging) { b.vx -= fx; b.vy -= fy; }
 
-                        const minSep = (a.w + b.w) * 0.48;
+                        const minSep = (a.w + b.w) * 0.65;
                         if (dist < minSep) {
-                            const push = (minSep - dist) * 0.035;
+                            const push = (minSep - dist) * 0.04;
                             const px = (dx / dist) * push;
                             const py = (dy / dist) * push;
                             if (!a.dragging) { a.vx -= px; a.vy -= py; }
@@ -1446,6 +1808,7 @@
                             n.vx += dx * 0.0035 - dy * 0.0022;
                             n.vy += dy * 0.0035 + dx * 0.0022;
                         }
+
                         n.vx *= 0.965;
                         n.vy *= 0.965;
                         n.x += n.vx;
@@ -1457,7 +1820,7 @@
                         if (n.y > arenaH - n.h - 38) { n.y = arenaH - n.h - 38; n.vy *= -0.78; }
                     }
 
-                    const tilt = Math.max(-9, Math.min(9, n.vx * 1.1));
+                    const tilt = Math.max(-12, Math.min(12, n.vx * 1.2));
                     n.el.style.transform = `translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
                 }
 
@@ -1469,179 +1832,311 @@
                     link.line.setAttribute('y1', (a.y + a.h * 0.5).toFixed(1));
                     link.line.setAttribute('x2', (b.x + b.w * 0.5).toFixed(1));
                     link.line.setAttribute('y2', (b.y + b.h * 0.5).toFixed(1));
-                    link.line.setAttribute('stroke', dark ? 'rgba(129, 140, 248, 0.25)' : 'rgba(79, 70, 229, 0.22)');
+                    link.line.setAttribute('stroke', dark ? 'rgba(165, 180, 252, 0.25)' : 'rgba(99, 102, 241, 0.24)');
                 }
             }
 
-            // Interactive System Topology Graph
-            const archBox = document.getElementById('arch-canvas-box');
-            const archSvg = document.getElementById('arch-bezier-svg');
-            const archNodeEls = Array.from(document.querySelectorAll('.arch-node'));
-            const archSpecs = {
-                input: {
+            // -----------------------------------------------------------------
+            // 6B. RUNTIME PIPELINE INTERACTIVE GRAPH & MODULE INSPECTOR
+            // -----------------------------------------------------------------
+            const pipelineArena = document.getElementById('pipeline-arena');
+            const pipelineSvg = document.getElementById('pipeline-svg');
+            const pipeNodeEls = Array.from(document.querySelectorAll('.pipe-node'));
+            const pipeModules = [
+                {
                     title: 'Pointer & Scroll Bus',
-                    desc: 'Samples high-frequency pointer velocities and smoothed scroll deltas into a unified zero-allocation state bus.',
+                    desc: 'Samples passive pointer coordinates, velocity deltas, and scroll offsets at 60–120Hz with zero layout thrashing, feeding normalized vectors to all downstream engines.',
                     complexity: 'O(1) / Frame',
-                    thread: 'Main Thread Passive'
+                    exec: 'Passive Event Bus'
                 },
-                rk4: {
+                {
                     title: 'RK4 ODE Integrator',
-                    desc: 'Solves coupled nonlinear differential equations (Aizawa, Lorenz, Thomas) with 4th-order Runge-Kutta numerical accuracy.',
-                    complexity: 'O(N) / Integration',
-                    thread: 'Canvas 2D Vector'
+                    desc: 'Solves 4th-order Runge-Kutta differential equations across thousands of steps with smooth cosine loop closure and real-time 3D perspective projection.',
+                    complexity: 'O(N) / Precompute',
+                    exec: 'Main-Thread Typed Array'
                 },
-                glsl: {
+                {
                     title: 'WebGL2 SDF Pipeline',
-                    desc: 'Evaluates smooth-minimum Signed Distance Functions across 48 raymarching steps per fragment, computing analytical surface normals and subtle Fresnel dispersion.',
+                    desc: 'Evaluates smooth-minimum Signed Distance Functions and optical Gaussian wave fields across each fragment, computing analytical lensing and chromatic dispersion.',
                     complexity: 'O(1) / Fragment',
-                    thread: 'SIMD GPU Shader'
+                    exec: 'SIMD GPU Shader'
                 },
-                audio: {
+                {
                     title: 'Web Audio Synth',
-                    desc: 'Synthesizes zero-asset pentatonic sine harmonics with exponential envelope shaping triggered directly by spatial interactions.',
+                    desc: 'Synthesizes zero-dependency pentatonic sine harmonics with exponential gain envelopes triggered by user gestures, manifold switches, and spatial pulses.',
                     complexity: 'O(1) / Voice',
-                    thread: 'AudioWorklet / DSP'
+                    exec: 'WebAudio DSP Graph'
                 }
-            };
+            ];
 
-            const archNodes = archNodeEls.map((el, idx) => ({
+            const pipeNodes = pipeNodeEls.map((el, idx) => ({
                 el,
-                id: el.getAttribute('data-node-id') || 'glsl',
-                x: 24 + (idx % 2) * 210,
-                y: 36 + Math.floor(idx / 2) * 140,
+                idx,
+                x: 40,
+                y: 40,
+                w: 170,
+                h: 62,
                 dragging: false,
                 offsetX: 0,
                 offsetY: 0
             }));
 
-            const archEdges = [
-                ['input', 'rk4'],
-                ['input', 'glsl'],
-                ['rk4', 'audio'],
-                ['glsl', 'audio']
+            const pipeEdges = [
+                [0, 2],
+                [0, 1],
+                [2, 3],
+                [1, 3]
             ];
-            const archPaths = [];
+            const pipePaths = [];
 
-            if (archSvg) {
-                archEdges.forEach(([fromId, toId]) => {
+            if (pipelineSvg) {
+                pipeEdges.forEach(([a, b]) => {
                     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
                     path.setAttribute('fill', 'none');
-                    path.setAttribute('stroke-width', '1.5');
-                    archSvg.appendChild(path);
-                    archPaths.push({ fromId, toId, path });
+                    path.setAttribute('stroke-width', '1.6');
+                    pipelineSvg.appendChild(path);
+                    pipePaths.push({ a, b, path });
                 });
             }
 
-            function selectArchNode(id) {
-                const spec = archSpecs[id];
-                if (!spec) return;
-                const titleEl = document.getElementById('inspector-title');
-                const descEl = document.getElementById('inspector-desc');
-                const compEl = document.getElementById('inspector-complexity');
-                const threadEl = document.getElementById('inspector-thread');
-                if (titleEl) titleEl.textContent = spec.title;
-                if (descEl) descEl.textContent = spec.desc;
-                if (compEl) compEl.textContent = spec.complexity;
-                if (threadEl) threadEl.textContent = spec.thread;
+            function selectPipelineModule(idx) {
+                const mod = pipeModules[idx];
+                if (!mod) return;
+                const tEl = document.getElementById('inspector-title');
+                const dEl = document.getElementById('inspector-desc');
+                const cEl = document.getElementById('inspector-complexity');
+                const eEl = document.getElementById('inspector-exec');
+                if (tEl) tEl.textContent = mod.title;
+                if (dEl) dEl.textContent = mod.desc;
+                if (cEl) cEl.textContent = mod.complexity;
+                if (eEl) eEl.textContent = mod.exec;
 
-                archNodes.forEach(n => {
-                    if (n.id === id) {
-                        n.el.classList.add('ring-2', 'ring-indigo-500/60');
+                pipeNodes.forEach((n, i) => {
+                    const tag = n.el.firstElementChild;
+                    if (i === idx) {
+                        n.el.className = 'pipe-node absolute px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border-2 border-indigo-500 shadow-[0_8px_24px_-6px_rgba(99,102,241,0.35)] text-left transition-shadow cursor-grab active:cursor-grabbing';
+                        if (tag) tag.className = 'text-[10px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400';
                     } else {
-                        n.el.classList.remove('ring-2', 'ring-indigo-500/60');
+                        n.el.className = 'pipe-node absolute px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-900/10 dark:border-white/10 shadow-md text-left transition-shadow cursor-grab active:cursor-grabbing';
+                        if (tag) tag.className = 'text-[10px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500';
                     }
                 });
             }
 
-            function layoutArchNodes() {
-                if (!archBox) return;
-                const w = archBox.clientWidth;
-                const h = archBox.clientHeight;
-                const positions = [
-                    { x: Math.max(16, w * 0.06), y: Math.max(24, h * 0.14) },
-                    { x: Math.max(16, w * 0.52), y: Math.max(24, h * 0.10) },
-                    { x: Math.max(16, w * 0.12), y: Math.max(150, h * 0.56) },
-                    { x: Math.max(16, w * 0.55), y: Math.max(150, h * 0.54) }
-                ];
-                archNodes.forEach((n, i) => {
-                    const pos = positions[i] || { x: 24, y: 24 };
-                    n.x = Math.min(w - (n.el.offsetWidth || 160) - 12, pos.x);
-                    n.y = Math.min(h - (n.el.offsetHeight || 64) - 12, pos.y);
+            function renderPipelineEdges() {
+                const dark = isDarkTheme();
+                pipePaths.forEach(({ a, b, path }) => {
+                    const na = pipeNodes[a];
+                    const nb = pipeNodes[b];
+                    if (!na || !nb) return;
+                    const x1 = na.x + na.w * 0.5;
+                    const y1 = na.y + na.h * 0.5;
+                    const x2 = nb.x + nb.w * 0.5;
+                    const y2 = nb.y + nb.h * 0.5;
+                    const mx = (x1 + x2) * 0.5;
+                    const my = (y1 + y2) * 0.5 - Math.abs(x2 - x1) * 0.08;
+                    path.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+                    path.setAttribute('stroke', dark ? 'rgba(129, 140, 248, 0.35)' : 'rgba(99, 102, 241, 0.35)');
+                });
+            }
+
+            function layoutPipelineNodes() {
+                if (!pipelineArena || pipeNodes.length === 0) return;
+                const rect = pipelineArena.getBoundingClientRect();
+                const isMobile = rect.width < 520;
+                const layout = isMobile
+                    ? [
+                        [0.06, 0.72],
+                        [0.52, 0.72],
+                        [0.06, 0.16],
+                        [0.52, 0.16]
+                      ]
+                    : [
+                        [0.08, 0.72],
+                        [0.64, 0.72],
+                        [0.08, 0.24],
+                        [0.64, 0.12]
+                      ];
+                pipeNodes.forEach((n, i) => {
+                    n.w = n.el.offsetWidth || (isMobile ? 148 : 185);
+                    n.h = n.el.offsetHeight || 58;
+                    const [lx, ly] = layout[i];
+                    n.x = Math.max(12, Math.min(rect.width - n.w - 12, rect.width * lx));
+                    n.y = Math.max(14, Math.min(rect.height - n.h - 14, rect.height * ly));
                     n.el.style.transform = `translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0)`;
                 });
+                renderPipelineEdges();
             }
-            layoutArchNodes();
-            selectArchNode('glsl');
+            layoutPipelineNodes();
 
-            archNodes.forEach(node => {
-                node.el.addEventListener('pointerdown', (e) => {
+            pipeNodes.forEach(n => {
+                n.el.addEventListener('pointerdown', (e) => {
                     e.stopPropagation();
-                    node.dragging = true;
-                    const rect = archBox.getBoundingClientRect();
-                    node.offsetX = e.clientX - rect.left - node.x;
-                    node.offsetY = e.clientY - rect.top - node.y;
-                    node.el.setPointerCapture(e.pointerId);
-                    selectArchNode(node.id);
-                    triggerHarmonicNote(2, 0.03);
+                    selectPipelineModule(n.idx);
+                    triggerHarmonicNote(0.2 + n.idx * 0.2, 0.03);
+                    if (!pipelineArena) return;
+                    const rect = pipelineArena.getBoundingClientRect();
+                    n.dragging = true;
+                    n.offsetX = e.clientX - rect.left - n.x;
+                    n.offsetY = e.clientY - rect.top - n.y;
+                    n.el.setPointerCapture(e.pointerId);
                 });
 
-                node.el.addEventListener('pointermove', (e) => {
-                    if (!node.dragging || !archBox) return;
-                    const rect = archBox.getBoundingClientRect();
-                    const nw = node.el.offsetWidth || 160;
-                    const nh = node.el.offsetHeight || 64;
-                    node.x = Math.max(10, Math.min(rect.width - nw - 10, e.clientX - rect.left - node.offsetX));
-                    node.y = Math.max(10, Math.min(rect.height - nh - 10, e.clientY - rect.top - node.offsetY));
-                    node.el.style.transform = `translate3d(${node.x.toFixed(1)}px, ${node.y.toFixed(1)}px, 0)`;
+                n.el.addEventListener('pointermove', (e) => {
+                    if (!n.dragging || !pipelineArena) return;
+                    const rect = pipelineArena.getBoundingClientRect();
+                    n.x = Math.max(10, Math.min(rect.width - n.w - 10, e.clientX - rect.left - n.offsetX));
+                    n.y = Math.max(10, Math.min(rect.height - n.h - 10, e.clientY - rect.top - n.offsetY));
+                    n.el.style.transform = `translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0)`;
+                    renderPipelineEdges();
                 });
 
-                const releaseArch = () => { node.dragging = false; };
-                node.el.addEventListener('pointerup', releaseArch);
-                node.el.addEventListener('pointercancel', releaseArch);
+                const endPipeDrag = () => { n.dragging = false; };
+                n.el.addEventListener('pointerup', endPipeDrag);
+                n.el.addEventListener('pointercancel', endPipeDrag);
             });
 
-            function updateArchBezierWires() {
-                if (!archBox || archPaths.length === 0) return;
-                const dark = isDarkTheme();
-                const nodeMap = {};
-                archNodes.forEach(n => { nodeMap[n.id] = n; });
+            // -----------------------------------------------------------------
+            // 7. BENTO GRID REORDERING & TILT
+            // -----------------------------------------------------------------
+            const bentoGrid = document.getElementById('bento-projects-grid');
+            let draggedBento = null;
 
-                archPaths.forEach(({ fromId, toId, path }) => {
-                    const a = nodeMap[fromId];
-                    const b = nodeMap[toId];
-                    if (!a || !b) return;
-                    const ax = a.x + (a.el.offsetWidth || 160) * 0.5;
-                    const ay = a.y + (a.el.offsetHeight || 64) * 0.5;
-                    const bx = b.x + (b.el.offsetWidth || 160) * 0.5;
-                    const by = b.y + (b.el.offsetHeight || 64) * 0.5;
-                    const cx = (ax + bx) * 0.5;
-                    path.setAttribute('d', `M ${ax.toFixed(1)} ${ay.toFixed(1)} C ${cx.toFixed(1)} ${ay.toFixed(1)}, ${cx.toFixed(1)} ${by.toFixed(1)}, ${bx.toFixed(1)} ${by.toFixed(1)}`);
-                    path.setAttribute('stroke', dark ? 'rgba(129, 140, 248, 0.35)' : 'rgba(79, 70, 229, 0.3)');
+            // Pointer-reactive radial spotlight across all editorial surfaces
+            document.querySelectorAll('.editorial-card').forEach(surface => {
+                surface.addEventListener('pointermove', (e) => {
+                    if (e.pointerType === 'touch') return;
+                    const rect = surface.getBoundingClientRect();
+                    surface.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+                    surface.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+                }, { passive: true });
+            });
+
+            document.querySelectorAll('.bento-card').forEach(card => {
+                card.addEventListener('pointermove', (e) => {
+                    if (e.pointerType === 'touch') return;
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rx = ((y / rect.height) - 0.5) * -3.5;
+                    const ry = ((x / rect.width) - 0.5) * 3.5;
+                    card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+                });
+
+                card.addEventListener('pointerleave', () => {
+                    card.style.transform = '';
+                });
+
+                card.addEventListener('dragstart', () => {
+                    isDraggingCard = true;
+                    draggedBento = card;
+                    card.classList.add('opacity-50', 'scale-[0.98]');
+                });
+
+                card.addEventListener('dragend', () => {
+                    card.classList.remove('opacity-50', 'scale-[0.98]');
+                    draggedBento = null;
+                    setTimeout(() => { isDraggingCard = false; }, 60);
+                });
+
+                card.addEventListener('dragover', (e) => e.preventDefault());
+
+                card.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    if (draggedBento && draggedBento !== card && bentoGrid) {
+                        const list = Array.from(bentoGrid.children);
+                        if (list.indexOf(draggedBento) < list.indexOf(card)) {
+                            bentoGrid.insertBefore(draggedBento, card.nextSibling);
+                        } else {
+                            bentoGrid.insertBefore(draggedBento, card);
+                        }
+                        showToast('Layout Reordered');
+                    }
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 7B. PRO COMMAND PALETTE (⌘K / Ctrl+K) & CLIPBOARD HANDLER
+            // -----------------------------------------------------------------
+            const cmdBackdrop = document.getElementById('cmd-palette-backdrop');
+            const cmdInput = document.getElementById('cmd-palette-input');
+            const cmdList = document.getElementById('cmd-palette-list');
+            const cmdTrigger = document.getElementById('cmd-palette-trigger');
+            const cmdClose = document.getElementById('cmd-palette-close');
+
+            const commandItems = [
+                { label: 'Open NMV School Results Portal', tag: 'Project', action: () => { window.location.href = 'https://anuhas-induwara.github.io/projects/nmv'; } },
+                { label: 'Play 2.5D / 3D New Dino Game', tag: 'Project', action: () => { window.location.href = 'https://anuhas-induwara.github.io/projects/dino'; } },
+                { label: 'Launch Pascal Pro Studio IDE', tag: 'Project', action: () => { window.location.href = 'https://anuhas-induwara.github.io/projects/pascal'; } },
+                { label: 'Open CLZ Recording Hub', tag: 'Project', action: () => { window.location.href = 'https://anuhas-induwara.github.io/projects/clzrecording'; } },
+                { label: 'Switch 3D RK4 Manifold', tag: 'Math', action: () => cycleManifold() },
+                { label: 'Toggle Dark / Light Theme', tag: 'System', action: () => themeToggleBtn && themeToggleBtn.click() },
+                { label: 'Toggle Ambient Harmonic Audio', tag: 'Audio', action: () => audioToggleBtn && audioToggleBtn.click() },
+                { label: 'Jump to GLSL Optical Shader', tag: 'Section', action: () => document.getElementById('shader-lab')?.scrollIntoView({ behavior: 'smooth' }) },
+                { label: 'Jump to Spring-Coupled Physics', tag: 'Section', action: () => document.getElementById('kinetic-lab')?.scrollIntoView({ behavior: 'smooth' }) },
+                { label: 'Jump to Runtime Pipeline', tag: 'Section', action: () => document.getElementById('architecture-lab')?.scrollIntoView({ behavior: 'smooth' }) }
+            ];
+
+            function renderCommandItems(filter = '') {
+                if (!cmdList) return;
+                const q = filter.trim().toLowerCase();
+                const filtered = commandItems.filter(it => it.label.toLowerCase().includes(q) || it.tag.toLowerCase().includes(q));
+                cmdList.innerHTML = '';
+                filtered.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-left text-zinc-800 dark:text-zinc-200 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors';
+                    btn.innerHTML = `<span class="font-medium">${item.label}</span><span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-zinc-900/5 dark:bg-white/10 text-zinc-500">${item.tag}</span>`;
+                    btn.addEventListener('click', () => {
+                        closeCmdPalette();
+                        item.action();
+                    });
+                    cmdList.appendChild(btn);
                 });
             }
 
-            // -----------------------------------------------------------------
-            // 7. MAGNETIC BUTTONS
-            // -----------------------------------------------------------------
-            document.querySelectorAll('.magnetic-btn').forEach(btn => {
-                btn.addEventListener('pointermove', (e) => {
-                    if (e.pointerType === 'touch') return;
-                    const rect = btn.getBoundingClientRect();
-                    const dx = (e.clientX - (rect.left + rect.width * 0.5)) * 0.22;
-                    const dy = (e.clientY - (rect.top + rect.height * 0.5)) * 0.22;
-                    btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            function openCmdPalette() {
+                if (!cmdBackdrop) return;
+                cmdBackdrop.classList.remove('hidden');
+                if (cmdInput) {
+                    cmdInput.value = '';
+                    renderCommandItems('');
+                    setTimeout(() => cmdInput.focus(), 20);
+                }
+            }
+
+            function closeCmdPalette() {
+                if (cmdBackdrop) cmdBackdrop.classList.add('hidden');
+            }
+
+            if (cmdTrigger) cmdTrigger.addEventListener('click', openCmdPalette);
+            if (cmdClose) cmdClose.addEventListener('click', closeCmdPalette);
+            if (cmdBackdrop) {
+                cmdBackdrop.addEventListener('click', (e) => {
+                    if (e.target === cmdBackdrop) closeCmdPalette();
                 });
-                btn.addEventListener('pointerleave', () => {
-                    btn.style.transform = 'translate3d(0, 0, 0)';
+            }
+            if (cmdInput) {
+                cmdInput.addEventListener('input', () => renderCommandItems(cmdInput.value));
+            }
+
+            const copyHandleBtn = document.getElementById('copy-handle-btn');
+            if (copyHandleBtn) {
+                copyHandleBtn.addEventListener('click', () => {
+                    const temp = document.createElement('textarea');
+                    temp.value = 'https://github.com/anuhas-induwara';
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(temp);
+                    triggerHarmonicNote(0.85, 0.035);
+                    showToast('Copied GitHub URL to clipboard');
                 });
-            });
+            }
 
             // -----------------------------------------------------------------
             // 8. UNIFIED 60FPS ANIMATION LOOP & SCROLL MOTION CHOREOGRAPHY
             // -----------------------------------------------------------------
-            let lastFrameTime = performance.now();
-            let fpsAccumulator = 0;
-            let fpsFrames = 0;
             let prevSmoothScrollY = window.scrollY || 0;
             let scrollVelocity = 0;
             const heroSection = document.getElementById('hero-section');
@@ -1649,61 +2144,54 @@
             const scrubHeadings = Array.from(document.querySelectorAll('.scroll-scrub-heading'));
             const scrubCards = Array.from(document.querySelectorAll('.scroll-scrub-card'));
 
-            function updateScrollAnimations() {
+            function updateScrollChoreography() {
                 const vh = window.innerHeight || 1;
+                smoothScrollY += (rawScrollY - smoothScrollY) * 0.14;
+                if (Math.abs(rawScrollY - smoothScrollY) < 0.05) smoothScrollY = rawScrollY;
                 scrollVelocity = (smoothScrollY - prevSmoothScrollY);
                 prevSmoothScrollY = smoothScrollY;
 
-                // Fluid velocity-driven wave ripple across visible spring typography on scroll
-                if (Math.abs(scrollVelocity) > 0.15) {
-                    const clampedVel = Math.max(-18, Math.min(18, scrollVelocity));
-                    for (let i = 0; i < springGlyphs.length; i++) {
-                        const g = springGlyphs[i];
-                        const waveOffset = Math.sin(i * 0.45 + smoothScrollY * 0.015) * clampedVel * 0.35;
-                        g.vy += waveOffset * 0.08;
-                    }
+                // Hero scroll parallax & depth scale
+                if (heroSection && smoothScrollY < vh * 1.1) {
+                    const progress = Math.min(1, Math.max(0, smoothScrollY / (vh * 0.78)));
+                    const translateY = smoothScrollY * 0.2;
+                    const scale = 1 - progress * 0.03;
+                    const opacity = 1 - progress * 0.8;
+                    heroSection.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+                    heroSection.style.opacity = opacity.toFixed(3);
                 }
 
-                // Editorial parallax, subtle scale & fade on Hero as you scroll down
-                if (heroSection && smoothScrollY < vh * 1.15) {
-                    const heroRatio = Math.min(1, smoothScrollY / (vh * 0.8));
-                    const heroScale = 1 - heroRatio * 0.035;
-                    heroSection.style.transform = `translate3d(0, ${(smoothScrollY * 0.18).toFixed(1)}px, 0) scale(${heroScale.toFixed(4)})`;
-                    heroSection.style.opacity = `${(1 - heroRatio * 0.62).toFixed(3)}`;
-                }
-
-                // Scroll-scrubbed horizontal glide & subtle lift on section headers
+                // Section header horizontal scrub glide
                 for (let i = 0; i < scrubHeadings.length; i++) {
                     const el = scrubHeadings[i];
                     const rect = el.getBoundingClientRect();
-                    if (rect.top < vh * 1.1 && rect.bottom > -100) {
-                        const enterRatio = Math.max(0, Math.min(1, (rect.top - vh * 0.25) / (vh * 0.65)));
-                        const shiftX = enterRatio * 22;
-                        el.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0)`;
-                    }
+                    if (rect.bottom < -60 || rect.top > vh + 60) continue;
+                    const ratio = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.45)));
+                    const shiftX = (1 - ratio) * -16;
+                    el.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0)`;
                 }
 
-                // Scroll-scrubbed 3D tilt, perspective lift & velocity skew on major section cards
-                const velSkew = Math.max(-1.6, Math.min(1.6, scrollVelocity * 0.06));
+                // Cards subtle 3D tilt-in on scroll entry
                 for (let i = 0; i < scrubCards.length; i++) {
                     const card = scrubCards[i];
+                    if (card.matches(':hover')) continue;
                     const rect = card.getBoundingClientRect();
-                    if (rect.top < vh * 1.1 && rect.bottom > -100) {
-                        const enterRatio = Math.max(0, Math.min(1, (rect.top - vh * 0.22) / (vh * 0.7)));
-                        const scale = 1 - enterRatio * 0.025;
-                        const translateY = enterRatio * 16;
-                        const tiltX = enterRatio * 3.5;
-                        card.style.transform = `perspective(1100px) translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotateX(${tiltX.toFixed(2)}deg) skewY(${velSkew.toFixed(2)}deg)`;
+                    if (rect.bottom < -80 || rect.top > vh + 80) continue;
+                    const entry = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.36)));
+                    const tiltX = (1 - entry) * 4.5;
+                    const liftY = (1 - entry) * 14;
+                    if (entry < 0.995) {
+                        card.style.transform = `perspective(1100px) translate3d(0, ${liftY.toFixed(1)}px, 0) rotateX(${tiltX.toFixed(2)}deg)`;
+                    } else if (card.style.transform) {
+                        card.style.transform = '';
                     }
                 }
 
-                // Compact navbar elevation on scroll
+                // Update liquid specular refraction highlight on navbar
                 if (liquidNavbar) {
-                    if (smoothScrollY > 36) {
-                        liquidNavbar.style.transform = 'scale(0.985)';
-                    } else {
-                        liquidNavbar.style.transform = 'scale(1)';
-                    }
+                    const nRect = liquidNavbar.getBoundingClientRect();
+                    liquidNavbar.style.setProperty('--nav-x', `${(pointer.x - nRect.left).toFixed(1)}px`);
+                    liquidNavbar.style.setProperty('--nav-y', `${(pointer.y - nRect.top).toFixed(1)}px`);
                 }
             }
 
@@ -1712,17 +2200,38 @@
                 pointer.vy = y - pointer.y;
                 pointer.x = x;
                 pointer.y = y;
+                pointer.nx = x / Math.max(1, window.innerWidth);
+                pointer.ny = y / Math.max(1, window.innerHeight);
                 pointer.active = true;
             }
 
             window.addEventListener('pointermove', (e) => updatePointerCoords(e.clientX, e.clientY), { passive: true });
             window.addEventListener('pointerdown', (e) => {
                 updatePointerCoords(e.clientX, e.clientY);
-                if (!e.target.closest('button, a, input, .fluid-pill, .arch-node')) {
+                if (!e.target.closest('button, a, input, .fluid-pill')) {
                     spawnShockwave(e.clientX, e.clientY);
-                    triggerHarmonicNote(Math.floor((e.clientX / window.innerWidth) * 8), 0.04);
                 }
             }, { passive: true });
+
+            // Prevent pinch-zoom & Ctrl/Cmd + wheel/keyboard zoom
+            document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+            document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+            window.addEventListener('wheel', (e) => {
+                if (e.ctrlKey) e.preventDefault();
+            }, { passive: false });
+            window.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    if (cmdBackdrop && cmdBackdrop.classList.contains('hidden')) openCmdPalette();
+                    else closeCmdPalette();
+                }
+                if (e.key === 'Escape') {
+                    closeCmdPalette();
+                }
+                if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) {
+                    e.preventDefault();
+                }
+            });
 
             let resizeTimer;
             window.addEventListener('resize', () => {
@@ -1731,33 +2240,18 @@
                     resizeSpatialCanvas();
                     resizeGlslCanvas();
                     layoutSpringNodes();
-                    layoutArchNodes();
+                    layoutPipelineNodes();
                 }, 120);
             }, { passive: true });
 
             function frameLoop(now) {
-                const dtMs = Math.min(50, now - lastFrameTime);
-                lastFrameTime = now;
-
                 if (!document.hidden) {
                     const timeSec = now * 0.001;
-
-                    updateSpringTypography();
+                    renderGlslAmbient(timeSec);
                     renderSpatialAtmosphere(timeSec);
-                    renderGlslPreview(dtMs * 0.001);
-                    updateScrollAnimations();
+                    updateScrollChoreography();
+                    updateSpringTypography(scrollVelocity, timeSec);
                     stepSpringArena();
-                    updateArchBezierWires();
-
-                    fpsAccumulator += dtMs;
-                    fpsFrames++;
-                    if (fpsAccumulator >= 500) {
-                        const fps = Math.min(144, Math.round((fpsFrames * 1000) / fpsAccumulator));
-                        const fpsEl = document.getElementById('hud-fps');
-                        if (fpsEl) fpsEl.textContent = `${fps} FPS`;
-                        fpsAccumulator = 0;
-                        fpsFrames = 0;
-                    }
 
                     pointer.vx *= 0.85;
                     pointer.vy *= 0.85;
