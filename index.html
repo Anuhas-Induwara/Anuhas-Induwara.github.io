@@ -178,10 +178,10 @@
         .liquid-glass-nav {
             position: relative;
             width: 100%;
-            max-width: 1680px;
+            max-width: 1340px;
             margin: 0 auto;
-            min-height: 62px;
-            padding: 10px 28px;
+            min-height: 58px;
+            padding: 9px 24px;
             border-radius: 9999px;
             display: flex;
             align-items: center;
@@ -394,7 +394,7 @@
     </div>
 
     <!-- Clean Official Top Navigation Bar -->
-    <header id="liquid-header" class="liquid-header-wrap px-4 sm:px-8 lg:px-14">
+    <header id="liquid-header" class="liquid-header-wrap px-4 sm:px-8 lg:px-10">
         <nav id="liquid-navbar" class="liquid-glass-nav">
             <!-- Left Official Brand Monogram, Slow-Shimmering Name & Stationary Verified Badge -->
             <a href="#" class="relative z-10 flex items-center gap-3 shrink-0">
@@ -474,7 +474,7 @@
         </nav>
 
         <!-- Clean Mobile Drawer -->
-        <div id="mobile-nav-drawer" class="hidden md:hidden editorial-card w-full max-w-[1680px] mx-auto mt-2.5 p-2 rounded-3xl space-y-1 text-xs font-medium text-zinc-700 dark:text-zinc-200">
+        <div id="mobile-nav-drawer" class="hidden md:hidden editorial-card w-full max-w-[1340px] mx-auto mt-2.5 p-2 rounded-3xl space-y-1 text-xs font-medium text-zinc-700 dark:text-zinc-200">
             <a href="#work" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">Selected Work</a>
             <a href="#shader-lab" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">GLSL Ambient Field</a>
             <a href="#kinetic-lab" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">Spring Physics</a>
@@ -486,63 +486,63 @@
     <main class="relative z-10">
 
         <!-- HERO SECTION: Editorial Typography + Live 3D Attractor Canvas -->
-        <section id="hero-section" class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 pt-16 pb-24 sm:pt-32 sm:pb-40 will-change-transform">
-            <div class="max-w-5xl space-y-7 sm:space-y-8">
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full editorial-card text-[11px] sm:text-xs font-mono text-indigo-600 dark:text-indigo-400">
+        <section id="hero-section" class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-20 sm:pt-24 sm:pb-32 will-change-transform">
+            <div class="max-w-4xl space-y-6 sm:space-y-7">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full editorial-card text-[11px] font-mono text-indigo-600 dark:text-indigo-400">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                     <span>CREATIVE DEVELOPER &amp; SOFTWARE ARCHITECT</span>
                 </div>
 
-                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-[84px] font-bold tracking-tight text-zinc-900 dark:text-white leading-[1.04] select-none">
-                    <span class="block text-zinc-400 dark:text-zinc-500 font-medium text-xl sm:text-3xl lg:text-4xl xl:text-[42px] mb-3.5 spring-phrase" data-phrase="Crafting Interactive Web &amp; 3D Systems">Crafting Interactive Web &amp; 3D Systems</span>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] font-bold tracking-tight text-zinc-900 dark:text-white leading-[1.06] select-none">
+                    <span class="block text-zinc-400 dark:text-zinc-500 font-medium text-lg sm:text-2xl lg:text-3xl xl:text-[34px] mb-2.5 spring-phrase" data-phrase="Crafting Interactive Web &amp; 3D Systems">Crafting Interactive Web &amp; 3D Systems</span>
                     <span class="block spring-phrase" data-phrase="Anuhas Induwara">Anuhas Induwara</span>
                 </h1>
 
-                <p class="text-base sm:text-lg lg:text-xl xl:text-2xl text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed font-normal">
+                <p class="text-sm sm:text-base lg:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed font-normal">
                     Designing high-speed student portals, browser-native compilers, and <span class="aurora-accent-text font-medium">2.5D/3D web experiences</span>—engineered with clean spatial UI and spring-coupled physics.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <div class="flex flex-wrap items-center gap-3 pt-1">
                     <a href="#work"
-                       class="group inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-medium text-xs sm:text-sm lg:text-base shadow-[0_8px_24px_-6px_rgba(99,102,241,0.45)] transition-all hover:scale-[1.02] active:scale-95">
+                       class="group inline-flex items-center gap-2.5 px-5 sm:px-6 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-medium text-xs sm:text-sm shadow-[0_8px_24px_-6px_rgba(99,102,241,0.45)] transition-all hover:scale-[1.02] active:scale-95">
                         <span>Explore Work</span>
                         <i class="fas fa-arrow-down text-xs transition-transform group-hover:translate-y-0.5"></i>
                     </a>
                     <button type="button" id="hero-shockwave-btn"
-                       class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full editorial-card text-zinc-800 dark:text-zinc-200 font-medium text-xs sm:text-sm lg:text-base transition-all hover:scale-[1.02] active:scale-95">
+                       class="inline-flex items-center gap-2 px-5 py-3 rounded-full editorial-card text-zinc-800 dark:text-zinc-200 font-medium text-xs sm:text-sm transition-all hover:scale-[1.02] active:scale-95">
                         <span>Emit Pulse</span>
                     </button>
                     <button type="button" id="hero-manifold-switch-btn"
-                       class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full editorial-card text-sky-600 dark:text-sky-400 font-mono text-xs sm:text-sm transition-all hover:scale-[1.02] active:scale-95">
+                       class="inline-flex items-center gap-2 px-4 py-3 rounded-full editorial-card text-sky-600 dark:text-sky-400 font-mono text-xs transition-all hover:scale-[1.02] active:scale-95">
                         <i class="fas fa-atom text-xs"></i>
                         <span id="hero-manifold-label">Elliptic Trefoil</span>
                     </button>
                 </div>
 
                 <!-- Signature Craft Metrics Strip -->
-                <div class="pt-6 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl border-t border-zinc-900/[0.07] dark:border-white/[0.07]">
+                <div class="pt-5 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg border-t border-zinc-900/[0.07] dark:border-white/[0.07]">
                     <div>
-                        <div class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-zinc-900 dark:text-white">04+</div>
-                        <div class="text-[11px] sm:text-xs font-mono text-zinc-500">Live Platforms</div>
+                        <div class="font-display font-bold text-lg sm:text-2xl text-zinc-900 dark:text-white">04+</div>
+                        <div class="text-[11px] font-mono text-zinc-500">Live Platforms</div>
                     </div>
                     <div>
-                        <div class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-zinc-900 dark:text-white">60 FPS</div>
-                        <div class="text-[11px] sm:text-xs font-mono text-zinc-500">GPU &amp; Physics</div>
+                        <div class="font-display font-bold text-lg sm:text-2xl text-zinc-900 dark:text-white">60 FPS</div>
+                        <div class="text-[11px] font-mono text-zinc-500">GPU &amp; Physics</div>
                     </div>
                     <div>
-                        <div class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-zinc-900 dark:text-white">&lt;15ms</div>
-                        <div class="text-[11px] sm:text-xs font-mono text-zinc-500">Query Latency</div>
+                        <div class="font-display font-bold text-lg sm:text-2xl text-zinc-900 dark:text-white">&lt;15ms</div>
+                        <div class="text-[11px] font-mono text-zinc-500">Query Latency</div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- 01 // SELECTED WORK: CLEAN REORDERABLE BENTO -->
-        <section id="work" class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 reveal-up">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3 scroll-scrub-heading">
+        <section id="work" class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 reveal-up">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 scroll-scrub-heading">
                 <div>
                     <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">01 / Selected Work</p>
-                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white tracking-tight spring-phrase" data-phrase="Projects &amp; Builds">Projects &amp; Builds</h2>
+                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-white tracking-tight spring-phrase" data-phrase="Projects &amp; Builds">Projects &amp; Builds</h2>
                 </div>
                 <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
                     Drag cards to reorder • Click to launch
@@ -702,11 +702,11 @@
         </section>
 
         <!-- 02 // SHADER STUDIO: LIVE GLSL OPTICAL FIELD CONTROLS -->
-        <section id="shader-lab" class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 reveal-up">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3 scroll-scrub-heading">
+        <section id="shader-lab" class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 reveal-up">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 scroll-scrub-heading">
                 <div>
                     <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">02 / Optical Shader</p>
-                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="GLSL Ambient Field">GLSL Ambient Field</h2>
+                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="GLSL Ambient Field">GLSL Ambient Field</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" data-shader-mode="0" class="shader-preset-btn px-3.5 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-medium transition-all">Aurora Veil</button>
@@ -770,11 +770,11 @@ uniform int   u_mode   = 0;</pre>
         </section>
 
         <!-- 03 // TACTILE PHYSICS: SPRING-COUPLED NODES -->
-        <section id="kinetic-lab" class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 reveal-up">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3 scroll-scrub-heading">
+        <section id="kinetic-lab" class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 reveal-up">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 scroll-scrub-heading">
                 <div>
                     <p class="text-xs font-mono uppercase tracking-widest text-pink-600 dark:text-pink-400 mb-2">03 / Tactile Physics</p>
-                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="Spring-Coupled Nodes">Spring-Coupled Nodes</h2>
+                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="Spring-Coupled Nodes">Spring-Coupled Nodes</h2>
                 </div>
                 <div class="flex items-center gap-2">
                     <button type="button" id="orbit-mode-btn" class="px-4 py-1.5 rounded-full editorial-card text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-all active:scale-95">Gravity: Off</button>
@@ -826,11 +826,11 @@ uniform int   u_mode   = 0;</pre>
         </section>
 
         <!-- 04 // ARCHITECTURE: INTERACTIVE RUNTIME PIPELINE & MODULE INSPECTOR -->
-        <section id="architecture-lab" class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 reveal-up">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-3 scroll-scrub-heading">
+        <section id="architecture-lab" class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 reveal-up">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 scroll-scrub-heading">
                 <div>
                     <p class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-2">04 / Architecture</p>
-                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="Runtime Pipeline">Runtime Pipeline</h2>
+                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="Runtime Pipeline">Runtime Pipeline</h2>
                 </div>
                 <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
                     Click or drag nodes to inspect each subsystem.
@@ -896,9 +896,9 @@ uniform int   u_mode   = 0;</pre>
         </section>
 
         <!-- 05 // STUDIO COLLABORATION & STATUS FOOTER CARD -->
-        <section class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 pt-6 pb-16 reveal-up">
-            <div class="rounded-3xl editorial-card scroll-scrub-card p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                <div class="space-y-3 max-w-2xl">
+        <section class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 pt-4 pb-14 reveal-up">
+            <div class="rounded-3xl editorial-card scroll-scrub-card p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-2.5 max-w-xl">
                     <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
                         <span class="relative flex h-2 w-2">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -906,22 +906,22 @@ uniform int   u_mode   = 0;</pre>
                         </span>
                         <span>Colombo, Sri Lanka • Open for Engineering &amp; Creative Systems</span>
                     </div>
-                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-zinc-900 dark:text-white tracking-tight">
+                    <h2 class="font-display text-xl sm:text-3xl font-bold text-zinc-900 dark:text-white tracking-tight">
                         Let’s engineer something <span class="aurora-accent-text">remarkably fast</span>.
                     </h2>
-                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                         Available for full-stack web architecture, interactive 2.5D/3D browser experiences, and high-performance educational platforms.
                     </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3 shrink-0">
                     <a href="https://github.com/anuhas-induwara" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-medium text-xs sm:text-sm shadow-md hover:opacity-90 transition-all active:scale-95">
+                       class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-medium text-xs sm:text-sm shadow-md hover:opacity-90 transition-all active:scale-95">
                         <i class="fab fa-github text-sm"></i>
                         <span>Explore GitHub</span>
                     </a>
                     <button type="button" id="copy-handle-btn"
-                            class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full editorial-card text-zinc-800 dark:text-zinc-200 font-mono text-xs sm:text-sm transition-all active:scale-95">
+                            class="inline-flex items-center gap-2 px-4 py-3 rounded-full editorial-card text-zinc-800 dark:text-zinc-200 font-mono text-xs transition-all active:scale-95">
                         <i class="far fa-copy text-xs text-indigo-500"></i>
                         <span>@anuhas-induwara</span>
                     </button>
@@ -931,8 +931,8 @@ uniform int   u_mode   = 0;</pre>
     </main>
 
     <!-- Clean Minimal Footer -->
-    <footer class="relative z-10 border-t border-zinc-900/[0.06] dark:border-white/[0.06] mt-16">
-        <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-16 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500">
+    <footer class="relative z-10 border-t border-zinc-900/[0.06] dark:border-white/[0.06] mt-12">
+        <div class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
             <div class="font-mono">
                 &copy; <span id="year-now"></span> Anuhas Induwara
             </div>
