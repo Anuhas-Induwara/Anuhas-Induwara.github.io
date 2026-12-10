@@ -466,6 +466,16 @@
         #floating-nav #nav-brand-sub { transition: opacity 0.25s ease; }
         #floating-nav.nmv-nav-compact #nav-brand-sub { opacity: 0; }
         html { overflow-anchor: none; }
+        /* ===== Layout alignment fix: nav lines up exactly with page content ===== */
+        #floating-nav-wrap { box-sizing: border-box; margin-bottom: 4px; }
+        #floating-nav { max-width: 100% !important; width: 100%; box-sizing: border-box; }
+        @media (min-width: 1024px) {
+            #floating-nav { max-width: 100% !important; }
+            #floating-nav.nmv-nav-compact { max-width: min(1140px, 100%) !important; }
+        }
+        header { padding-top: 12px !important; }
+        main { padding-top: 16px !important; }
+
     
     
         /* ===== Top bar: adapts to the space it actually has (container query), never overflows ===== */
@@ -779,8 +789,8 @@
     </div>
 
     <!-- Floating Liquid Glass Top Navigation Bar -->
-    <div id="floating-nav-wrap" class="sticky top-2 sm:top-3 z-40 w-full px-2.5 sm:px-6 pointer-events-none">
-        <nav id="floating-nav" style="max-width: 1720px;"
+    <div id="floating-nav-wrap" class="sticky top-2 sm:top-3 z-40 w-full max-w-[1720px] mx-auto px-3 sm:px-6 pointer-events-none">
+        <nav id="floating-nav"
             class="pointer-events-auto w-full mx-auto py-2.5 px-3 sm:py-3 sm:px-6 rounded-full bg-white/75 dark:bg-nmv-navy/70 backdrop-blur-2xl border border-white/60 dark:border-white/20 shadow-[0_14px_40px_rgba(122,28,28,0.16)] flex flex-nowrap items-center justify-between gap-1.5 sm:gap-3 overflow-hidden">
             <!-- School Brand Crest & Name -->
             <a href="#home-top" class="flex items-center gap-2 sm:gap-3 shrink-0 group min-w-0">
