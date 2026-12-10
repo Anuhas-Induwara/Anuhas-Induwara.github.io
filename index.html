@@ -2,7 +2,7 @@
 <html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Anuhas Induwara — Spatial Systems &amp; Creative Engineering</title>
 
     <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk & JetBrains Mono -->
@@ -47,18 +47,6 @@
             --surface-border: rgba(255, 255, 255, 0.07);
             --surface-hover-border: rgba(129, 140, 248, 0.32);
             --surface-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-        }
-
-        /* Hide Scrollbar Completely While Preserving Smooth Scroll */
-        html, body {
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-        html::-webkit-scrollbar,
-        body::-webkit-scrollbar {
-            display: none;
-            width: 0;
-            height: 0;
         }
 
         body {
@@ -364,6 +352,60 @@
         input[type="range"].studio-slider::-webkit-slider-thumb:hover {
             transform: scale(1.25);
         }
+
+        :focus-visible { outline: 2px solid #6366f1; outline-offset: 3px; }
+        section[id] { scroll-margin-top: 90px; }
+
+        html, body { scrollbar-width: none; -ms-overflow-style: none; }
+        html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+        #rk4-card { align-self: start; padding: 1.1rem 1.25rem; }
+        #rk4-card h3 { font-size: 1rem; }
+        #rk4-card p { font-size: 0.75rem; margin-top: 0.4rem; }
+        #rk4-card .mb-5 { margin-bottom: 0.6rem; }
+        #rk4-card .mt-6 { margin-top: 0.75rem; padding-top: 0.6rem; }
+
+        #egg { position: fixed; inset: 0; z-index: 100; display: none; place-content: center; text-align: center; padding: 24px;
+               background: rgba(9, 9, 11, 0.94); color: #fff; cursor: pointer; }
+        #egg.show { display: grid; animation: eggFade .3s both; }
+        #egg b { font: 700 clamp(2rem, 7vw, 4.5rem)/1.15 'Space Grotesk', sans-serif; animation: eggPop .7s .15s cubic-bezier(.2,1.6,.4,1) both; }
+        #egg strong { display: block; margin-top: 16px; font: 700 clamp(1.5rem, 5vw, 3rem) 'Space Grotesk', sans-serif;
+               background: linear-gradient(90deg, #a5b4fc, #6ee7b7, #f9a8d4, #a5b4fc); background-size: 300% 100%;
+               -webkit-background-clip: text; background-clip: text; color: transparent;
+               animation: eggPop .7s .9s both, eggShine 3s linear infinite; }
+        #egg small { margin-top: 32px; color: #a1a1aa; }
+        @keyframes eggFade { from { opacity: 0; } }
+        @keyframes eggPop { from { opacity: 0; transform: scale(.4) translateY(40px); } }
+        @keyframes eggShine { to { background-position: -300% 0; } }
+
+        #rk4-card { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .7rem 1.1rem; border-radius: 1rem; }
+        #rk4-card p, #rk4-card .mb-5 { display: none; }
+        #rk4-card h3 { font-size: .875rem; }
+        #rk4-card .mt-6 { margin: 0 0 0 auto; padding: 0; border: 0; gap: .75rem; }
+        main .grid > * { min-width: 0; }
+        section .flex.items-center.gap-2 { flex-wrap: wrap; }
+        #egg { overflow-y: auto; }
+        #egg em { margin-bottom: 20px; color: #6ee7b7; font: 500 clamp(.9rem, 3.5vw, 1.25rem) 'JetBrains Mono', monospace; }
+        @media (max-width: 480px) {
+            #liquid-header { padding-inline: 8px; }
+            .liquid-glass-nav { padding: 8px 10px; gap: 6px; }
+            .liquid-glass-nav > a { gap: 6px; min-width: 0; }
+            .navbar-name-shine { font-size: .8rem; }
+            .fluid-pill, .pipe-node { padding: 8px 10px; }
+            .pipe-node div:last-child, .fluid-pill div div:last-child { font-size: 11px; }
+            .pipe-node { max-width: 46%; }
+        }
+        @media (max-width: 359px) {
+            .liquid-glass-nav > a > span:last-child { display: none; }
+        }
+        .flow { stroke-dasharray: 6 8; animation: flow 1s linear infinite; }
+        @keyframes flow { to { stroke-dashoffset: -14; } }
+        #spatial-canvas { transition: opacity .3s ease; }
+        #toast-stack { z-index: 110; }
+        #work { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        @media (max-width: 768px), (pointer: coarse) {
+            .editorial-card { backdrop-filter: none; -webkit-backdrop-filter: none; will-change: auto; }
+            .liquid-glass-nav { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-indigo-500 selection:text-white">
@@ -378,6 +420,12 @@
     <canvas id="spatial-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
     <!-- Minimal Floating Toast Stack -->
+    <div id="egg" role="alert">
+        <em id="egg-device"></em>
+        <b>You think it’s that easy?</b>
+        <strong>It’s me, Anuhas 😎</strong>
+        <small>Click or press Esc to close</small>
+    </div>
     <div id="toast-stack" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Pro Command Palette Modal (⌘K / Ctrl+K) -->
@@ -430,9 +478,8 @@
             </a>
 
             <!-- Center Navigation Links -->
-            <div class="relative z-10 hidden md:flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-300">
+            <div class="relative z-10 hidden lg:flex items-center gap-1 text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-300">
                 <a href="#work" class="px-4 py-1.5 rounded-full hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.08] hover:text-zinc-950 dark:hover:text-white transition-colors">Work</a>
-                <a href="#shader-lab" class="px-4 py-1.5 rounded-full hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.08] hover:text-zinc-950 dark:hover:text-white transition-colors">Shader</a>
                 <a href="#kinetic-lab" class="px-4 py-1.5 rounded-full hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.08] hover:text-zinc-950 dark:hover:text-white transition-colors">Physics</a>
                 <a href="#architecture-lab" class="px-4 py-1.5 rounded-full hover:bg-zinc-900/[0.05] dark:hover:bg-white/[0.08] hover:text-zinc-950 dark:hover:text-white transition-colors">Pipeline</a>
             </div>
@@ -443,7 +490,7 @@
                 <button id="cmd-palette-trigger" title="Quick Actions (Ctrl+K)"
                         class="nav-action-pill hidden sm:inline-flex items-center gap-2 h-9 px-3 rounded-full text-zinc-600 dark:text-zinc-300 active:scale-95 text-[11px] font-mono">
                     <i class="fas fa-magnifying-glass text-[10px]"></i>
-                    <span>⌘K</span>
+                    <span id="cmd-key-label" class="whitespace-nowrap leading-none">Ctrl K</span>
                 </button>
 
                 <!-- Web Audio Harmonic Synth Toggle -->
@@ -467,16 +514,15 @@
                 </a>
 
                 <button id="mobile-nav-btn" aria-label="Open Menu"
-                        class="nav-action-pill md:hidden w-9 h-9 rounded-full flex items-center justify-center text-zinc-700 dark:text-zinc-100 active:scale-95">
+                        class="nav-action-pill lg:hidden w-9 h-9 rounded-full flex items-center justify-center text-zinc-700 dark:text-zinc-100 active:scale-95">
                     <i class="fas fa-bars text-xs"></i>
                 </button>
             </div>
         </nav>
 
         <!-- Clean Mobile Drawer -->
-        <div id="mobile-nav-drawer" class="hidden md:hidden editorial-card w-full max-w-[1340px] mx-auto mt-2.5 p-2 rounded-3xl space-y-1 text-xs font-medium text-zinc-700 dark:text-zinc-200">
+        <div id="mobile-nav-drawer" class="hidden lg:hidden editorial-card w-full max-w-[1340px] mx-auto mt-2.5 p-2 rounded-3xl space-y-1 text-xs font-medium text-zinc-700 dark:text-zinc-200">
             <a href="#work" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">Selected Work</a>
-            <a href="#shader-lab" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">GLSL Ambient Field</a>
             <a href="#kinetic-lab" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">Spring Physics</a>
             <a href="#architecture-lab" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">Runtime Pipeline</a>
             <a href="https://github.com/anuhas-induwara" target="_blank" rel="noopener noreferrer" class="mobile-nav-item block px-4 py-2.5 rounded-2xl hover:bg-zinc-900/5 dark:hover:bg-white/10">GitHub Profile ↗</a>
@@ -515,7 +561,7 @@
                     <button type="button" id="hero-manifold-switch-btn"
                        class="inline-flex items-center gap-2 px-4 py-3 rounded-full editorial-card text-sky-600 dark:text-sky-400 font-mono text-xs transition-all hover:scale-[1.02] active:scale-95">
                         <i class="fas fa-atom text-xs"></i>
-                        <span id="hero-manifold-label">Elliptic Trefoil</span>
+                        <span id="hero-manifold-label">Twin Loop</span>
                     </button>
                 </div>
 
@@ -674,7 +720,7 @@
                 </article>
 
                 <!-- 5. 3D RK4 Strange-Attractor Manifold -->
-                <article draggable="true" class="bento-card editorial-card scroll-scrub-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-grab active:cursor-grabbing">
+                <article id="rk4-card" draggable="true" class="bento-card editorial-card scroll-scrub-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-grab active:cursor-grabbing">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-5">
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-400 text-[10px] font-mono uppercase tracking-wider font-medium">
@@ -691,7 +737,7 @@
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-zinc-900/[0.06] dark:border-white/[0.06] flex items-center justify-between text-xs">
-                        <span id="attractor-badge-label" class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">Elliptic Trefoil</span>
+                        <span id="attractor-badge-label" class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">Twin Loop</span>
                         <button type="button" id="cycle-attractor-btn" class="text-sky-600 dark:text-sky-400 font-medium hover:underline">
                             Switch Manifold →
                         </button>
@@ -701,79 +747,11 @@
             </div>
         </section>
 
-        <!-- 02 // SHADER STUDIO: LIVE GLSL OPTICAL FIELD CONTROLS -->
-        <section id="shader-lab" class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 reveal-up">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 scroll-scrub-heading">
-                <div>
-                    <p class="text-xs font-mono uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">02 / Optical Shader</p>
-                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="GLSL Ambient Field">GLSL Ambient Field</h2>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" data-shader-mode="0" class="shader-preset-btn px-3.5 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-medium transition-all">Aurora Veil</button>
-                    <button type="button" data-shader-mode="1" class="shader-preset-btn px-3.5 py-1.5 rounded-full editorial-card text-zinc-600 dark:text-zinc-300 text-xs font-medium transition-all">Prismatic Horizon</button>
-                    <button type="button" data-shader-mode="2" class="shader-preset-btn px-3.5 py-1.5 rounded-full editorial-card text-zinc-600 dark:text-zinc-300 text-xs font-medium transition-all">Optical Bokeh</button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                <!-- Interactive Uniform Controls -->
-                <div class="lg:col-span-7 rounded-3xl editorial-card scroll-scrub-card p-7 sm:p-8 flex flex-col justify-between space-y-6">
-                    <div class="space-y-5">
-                        <div>
-                            <div class="flex items-center justify-between text-xs font-mono mb-2">
-                                <span class="text-zinc-500 dark:text-zinc-400">Domain Curvature (u_warp)</span>
-                                <span id="val-warp" class="text-indigo-600 dark:text-indigo-400 font-semibold">1.15</span>
-                            </div>
-                            <input id="slider-warp" type="range" min="0.40" max="2.20" step="0.05" value="1.15" class="studio-slider w-full" />
-                        </div>
-
-                        <div>
-                            <div class="flex items-center justify-between text-xs font-mono mb-2">
-                                <span class="text-zinc-500 dark:text-zinc-400">Spectral Dispersion (u_chroma)</span>
-                                <span id="val-chroma" class="text-emerald-600 dark:text-emerald-400 font-semibold">0.65</span>
-                            </div>
-                            <input id="slider-chroma" type="range" min="0.00" max="1.50" step="0.05" value="0.65" class="studio-slider w-full" />
-                        </div>
-
-                        <div>
-                            <div class="flex items-center justify-between text-xs font-mono mb-2">
-                                <span class="text-zinc-500 dark:text-zinc-400">Temporal Flow (u_speed)</span>
-                                <span id="val-speed" class="text-pink-600 dark:text-pink-400 font-semibold">0.75</span>
-                            </div>
-                            <input id="slider-speed" type="range" min="0.10" max="2.00" step="0.05" value="0.75" class="studio-slider w-full" />
-                        </div>
-                    </div>
-
-                    <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed pt-2 border-t border-zinc-900/[0.06] dark:border-white/[0.06]">
-                        Rendered in real time across the background WebGL2 viewport using Gaussian optical falloff and pointer gravity lensing.
-                    </p>
-                </div>
-
-                <!-- Live Uniform Telemetry -->
-                <div class="lg:col-span-5 rounded-3xl editorial-card scroll-scrub-card p-7 sm:p-8 flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500">Fragment Uniforms</span>
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                            GLSL ES 3.00
-                        </span>
-                    </div>
-                    <pre id="glsl-code-readout" class="font-mono text-xs sm:text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300 bg-zinc-900/[0.03] dark:bg-black/30 rounded-2xl p-4 sm:p-5 overflow-x-auto border border-zinc-900/[0.05] dark:border-white/[0.05]">uniform float u_time;
-uniform vec2  u_resolution;
-uniform vec2  u_pointer;
-uniform float u_warp   = 1.15;
-uniform float u_chroma = 0.65;
-uniform float u_speed  = 0.75;
-uniform int   u_mode   = 0;</pre>
-                </div>
-            </div>
-        </section>
-
         <!-- 03 // TACTILE PHYSICS: SPRING-COUPLED NODES -->
         <section id="kinetic-lab" class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 reveal-up">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 scroll-scrub-heading">
                 <div>
-                    <p class="text-xs font-mono uppercase tracking-widest text-pink-600 dark:text-pink-400 mb-2">03 / Tactile Physics</p>
+                    <p class="text-xs font-mono uppercase tracking-widest text-pink-600 dark:text-pink-400 mb-2">02 / Tactile Physics</p>
                     <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="Spring-Coupled Nodes">Spring-Coupled Nodes</h2>
                 </div>
                 <div class="flex items-center gap-2">
@@ -829,7 +807,7 @@ uniform int   u_mode   = 0;</pre>
         <section id="architecture-lab" class="w-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20 reveal-up">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 scroll-scrub-heading">
                 <div>
-                    <p class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-2">04 / Architecture</p>
+                    <p class="text-xs font-mono uppercase tracking-widest text-sky-600 dark:text-sky-400 mb-2">03 / Architecture</p>
                     <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-white spring-phrase" data-phrase="Runtime Pipeline">Runtime Pipeline</h2>
                 </div>
                 <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
@@ -839,7 +817,7 @@ uniform int   u_mode   = 0;</pre>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                 <!-- Interactive Pipeline Node Graph -->
-                <div id="pipeline-arena" class="lg:col-span-8 relative h-[360px] sm:h-[420px] rounded-3xl editorial-card scroll-scrub-card overflow-hidden select-none">
+                <div id="pipeline-arena" class="lg:col-span-8 relative h-[560px] rounded-3xl editorial-card scroll-scrub-card overflow-hidden select-none">
                     <svg id="pipeline-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
 
                     <button type="button" data-pipe-idx="0"
@@ -857,7 +835,7 @@ uniform int   u_mode   = 0;</pre>
                     <button type="button" data-pipe-idx="2"
                             class="pipe-node absolute px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border-2 border-indigo-500 shadow-[0_8px_24px_-6px_rgba(99,102,241,0.35)] text-left transition-shadow cursor-grab active:cursor-grabbing">
                         <div class="text-[10px] font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">03 / GPU</div>
-                        <div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white mt-0.5">WebGL2 SDF Pipeline</div>
+                        <div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white mt-0.5">WebGL2 Shader Pipeline</div>
                     </button>
 
                     <button type="button" data-pipe-idx="3"
@@ -865,7 +843,10 @@ uniform int   u_mode   = 0;</pre>
                         <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">04 / DSP</div>
                         <div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white mt-0.5">Web Audio Synth</div>
                     </button>
-                </div>
+                <button type="button" data-pipe-idx="4" class="pipe-node absolute px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-900/10 dark:border-white/10 shadow-md text-left transition-shadow cursor-grab active:cursor-grabbing"><div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">05 / MOTION</div><div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white mt-0.5">Scroll Choreography</div></button>
+<button type="button" data-pipe-idx="5" class="pipe-node absolute px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-900/10 dark:border-white/10 shadow-md text-left transition-shadow cursor-grab active:cursor-grabbing"><div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">06 / TYPE</div><div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white mt-0.5">Spring Typography</div></button>
+<button type="button" data-pipe-idx="6" class="pipe-node absolute px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-zinc-900/95 border border-zinc-900/10 dark:border-white/10 shadow-md text-left transition-shadow cursor-grab active:cursor-grabbing"><div class="text-[10px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">07 / OUTPUT</div><div class="text-xs sm:text-sm font-display font-bold text-zinc-900 dark:text-white mt-0.5">Canvas Compositor</div></button>
+</div>
 
                 <!-- Live Module Inspector Card -->
                 <aside class="lg:col-span-4 rounded-3xl editorial-card scroll-scrub-card p-7 sm:p-8 flex flex-col justify-between">
@@ -874,10 +855,10 @@ uniform int   u_mode   = 0;</pre>
                             Module Inspector
                         </p>
                         <h3 id="inspector-title" class="font-display text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">
-                            WebGL2 SDF Pipeline
+                            WebGL2 Shader Pipeline
                         </h3>
                         <p id="inspector-desc" class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
-                            Evaluates smooth-minimum Signed Distance Functions and optical Gaussian wave fields across each fragment, computing analytical lensing and chromatic dispersion.
+                            Draws Gaussian light fields on every pixel, with pointer lensing and colour dispersion.
                         </p>
                     </div>
 
@@ -938,7 +919,6 @@ uniform int   u_mode   = 0;</pre>
             </div>
             <div class="flex items-center gap-6">
                 <a href="#work" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Work</a>
-                <a href="#shader-lab" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Shader</a>
                 <a href="#kinetic-lab" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Physics</a>
                 <a href="#architecture-lab" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Pipeline</a>
                 <a href="https://github.com/anuhas-induwara" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors">GitHub</a>
@@ -981,40 +961,52 @@ uniform int   u_mode   = 0;</pre>
             // 1. WEB AUDIO API HARMONIC SYNTHESIZER
             // -----------------------------------------------------------------
             let audioCtx = null;
-            let audioEnabled = false;
+            let audioEnabled = true;
+            let masterGain = null;
+            let volume = 0.2; // 20% by default, 2.0 = 200%
+            function setVolume(v) {
+                volume = v;
+                if (masterGain) masterGain.gain.value = v * 5;
+            }
+            if (/Mac|iPhone|iPad/.test(navigator.userAgent)) document.getElementById('cmd-key-label').textContent = '⌘ K';
+            document.getElementById('audio-icon').className = 'fas fa-volume-high text-xs text-indigo-500 dark:text-indigo-400';
             const pentatonicHz = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
 
             function initAudioContext() {
                 if (!audioCtx) {
                     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                    if (AudioContextClass) {
+                        audioCtx = new AudioContextClass();
+                        masterGain = audioCtx.createGain();
+                        const limiter = audioCtx.createDynamicsCompressor(); // stops distortion at high volume
+                        masterGain.connect(limiter);
+                        limiter.connect(audioCtx.destination);
+                        setVolume(volume);
+                    }
                 }
                 if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
             }
 
-            function triggerHarmonicNote(normIndex = 0.5, gainLevel = 0.04) {
+            function triggerHarmonicNote(normIndex = 0.5, gainLevel = 0.04, length = 0.06) {
                 if (!audioEnabled) return;
                 initAudioContext();
                 if (!audioCtx) return;
 
+                // Soft bubble pop: low sine tone with a quick upward bend
                 const now = audioCtx.currentTime;
-                const idx = Math.max(0, Math.min(pentatonicHz.length - 1, Math.floor(normIndex * pentatonicHz.length)));
-                const freq = pentatonicHz[idx];
-
+                const freq = 320 + Math.max(0, Math.min(1, normIndex)) * 220;
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(freq, now);
-                osc.frequency.exponentialRampToValueAtTime(freq * 1.004, now + 0.35);
-
+                osc.frequency.exponentialRampToValueAtTime(freq * 2.2, now + length);
                 gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.linearRampToValueAtTime(gainLevel, now + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
-
+                gain.gain.exponentialRampToValueAtTime(gainLevel * 2, now + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + length);
                 osc.connect(gain);
-                gain.connect(audioCtx.destination);
+                gain.connect(masterGain);
                 osc.start(now);
-                osc.stop(now + 0.45);
+                osc.stop(now + length + 0.02);
             }
 
             const audioToggleBtn = document.getElementById('audio-toggle-btn');
@@ -1110,15 +1102,22 @@ uniform int   u_mode   = 0;</pre>
             document.querySelectorAll('.spring-phrase').forEach(phraseEl => {
                 const rawText = phraseEl.getAttribute('data-phrase') || phraseEl.textContent || '';
                 phraseEl.innerHTML = '';
+                let word = null;
                 Array.from(rawText).forEach((ch, idx) => {
                     if (ch === ' ') {
                         phraseEl.appendChild(document.createTextNode(' '));
+                        word = null;
                         return;
+                    }
+                    if (!word) {
+                        word = document.createElement('span');
+                        word.style.whiteSpace = 'nowrap';
+                        phraseEl.appendChild(word);
                     }
                     const span = document.createElement('span');
                     span.className = 'spring-glyph';
                     span.textContent = ch;
-                    phraseEl.appendChild(span);
+                    word.appendChild(span);
                     springGlyphNodes.push({
                         el: span,
                         idx,
@@ -1178,7 +1177,7 @@ uniform int   u_mode   = 0;</pre>
 
             function resizeSpatialCanvas() {
                 if (!spatialCanvas || !sCtx) return;
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const dpr = Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
                 spatialW = window.innerWidth;
                 spatialH = window.innerHeight;
                 spatialCanvas.width = Math.floor(spatialW * dpr);
@@ -1189,16 +1188,13 @@ uniform int   u_mode   = 0;</pre>
 
             const manifolds = [
                 {
-                    name: 'Elliptic Trefoil',
+                    name: 'Twin Loop',
                     dt: 0.008,
-                    steps: 2400,
-                    scale: 128,
-                    init: [1.15, 0.0, 0.25],
-                    deriv: ([x, y, z]) => [
-                        -y - 0.14 * z + 0.18 * Math.sin(1.5 * y),
-                        x + 0.14 * y,
-                        0.32 + z * (x - 1.48)
-                    ]
+                    skip: 60000, // let the orbit settle first
+                    steps: 60001 + 1443, // then record exactly one period
+                    scale: 34,
+                    init: [1.0000, 1.0000, 0.0000],
+                    deriv: ([x, y, z]) => [-y - z, x + 0.2 * y, 0.2 + z * (x - 3.5)]
                 },
                 {
                     name: 'Aizawa Manifold',
@@ -1265,7 +1261,7 @@ uniform int   u_mode   = 0;</pre>
                         state[1] + (h / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]),
                         state[2] + (h / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2])
                     ];
-                    if (i > 120) {
+                    if (i > (m.skip || 120)) {
                         raw.push([...state]);
                         cx += state[0];
                         cy += state[1];
@@ -1344,7 +1340,7 @@ uniform int   u_mode   = 0;</pre>
                 const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
                 const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
                 const cosZ = Math.cos(rotZ), sinZ = Math.sin(rotZ);
-                const scaleMod = (spatialW < 640 ? 0.65 : 1.0) * (1 + Math.sin(scrollNorm * Math.PI) * 0.14);
+                const scaleMod = (spatialW < 640 ? 0.5 : 0.75) * (1 + Math.sin(scrollNorm * Math.PI) * 0.14);
 
                 const projected = new Array(trajectoryPts.length);
                 sCtx.beginPath();
@@ -1443,7 +1439,7 @@ uniform int   u_mode   = 0;</pre>
             // 5. REBUILT CLEAN OPTICAL GLSL AMBIENT FIELD (WEBGL2)
             // -----------------------------------------------------------------
             const glslCanvas = document.getElementById('glsl-ambient-canvas');
-            const gl = glslCanvas ? glslCanvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true }) : null;
+            const gl = glslCanvas ? glslCanvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true }) : null;
             const shaderUniforms = { warp: 1.15, chroma: 0.65, speed: 0.75, mode: 0 };
             let glProgram = null;
             let uLocs = {};
@@ -1495,9 +1491,9 @@ uniform int   u_mode   = 0;</pre>
                         float g2 = exp(-curve2 * curve2 * 14.0);
                         float g3 = exp(-curve3 * curve3 * 10.0);
 
-                        vec3 cIndigo = mix(vec3(0.38, 0.46, 0.98), vec3(0.48, 0.56, 1.00), u_dark);
-                        vec3 cCyan   = mix(vec3(0.12, 0.78, 0.72), vec3(0.28, 0.92, 0.86), u_dark);
-                        vec3 cRose   = mix(vec3(0.88, 0.42, 0.74), vec3(0.96, 0.55, 0.84), u_dark);
+                        vec3 cIndigo = mix(vec3(0.45, 0.62, 0.95), vec3(0.58, 0.72, 0.98), u_dark);
+                        vec3 cCyan   = mix(vec3(0.38, 0.76, 0.82), vec3(0.55, 0.86, 0.90), u_dark);
+                        vec3 cRose   = mix(vec3(0.68, 0.62, 0.92), vec3(0.76, 0.72, 0.98), u_dark);
 
                         color = cIndigo * g1 + cCyan * g2 + cRose * g3 * (0.45 + u_chroma * 0.55);
                         alpha = clamp((g1 * 0.11 + g2 * 0.10 + g3 * 0.08), 0.0, 0.15);
@@ -1580,7 +1576,7 @@ uniform int   u_mode   = 0;</pre>
 
             function resizeGlslCanvas() {
                 if (!glslCanvas || !gl) return;
-                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                const dpr = matchMedia('(pointer: coarse)').matches ? 0.6 : 1;
                 glslCanvas.width = Math.floor(window.innerWidth * dpr);
                 glslCanvas.height = Math.floor(window.innerHeight * dpr);
                 gl.viewport(0, 0, glslCanvas.width, glslCanvas.height);
@@ -1638,9 +1634,9 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
                     const m = parseInt(btn.getAttribute('data-shader-mode') || '0', 10);
                     shaderUniforms.mode = m;
                     document.querySelectorAll('.shader-preset-btn').forEach(b => {
-                        b.className = 'shader-preset-btn px-3 py-1.5 rounded-full editorial-card text-zinc-600 dark:text-zinc-300 text-xs font-medium transition-all';
+                        b.className = 'shader-preset-btn px-3.5 py-1.5 rounded-full editorial-card text-zinc-600 dark:text-zinc-300 text-xs font-medium transition-all';
                     });
-                    btn.className = 'shader-preset-btn px-3 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-medium transition-all';
+                    btn.className = 'shader-preset-btn px-3.5 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-medium transition-all';
                     refreshGlslReadout();
                     triggerHarmonicNote(0.3 + m * 0.25, 0.03);
                 });
@@ -1853,11 +1849,11 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
                     title: 'RK4 ODE Integrator',
                     desc: 'Solves 4th-order Runge-Kutta differential equations across thousands of steps with smooth cosine loop closure and real-time 3D perspective projection.',
                     complexity: 'O(N) / Precompute',
-                    exec: 'Main-Thread Typed Array'
+                    exec: 'Main-Thread JavaScript'
                 },
                 {
-                    title: 'WebGL2 SDF Pipeline',
-                    desc: 'Evaluates smooth-minimum Signed Distance Functions and optical Gaussian wave fields across each fragment, computing analytical lensing and chromatic dispersion.',
+                    title: 'WebGL2 Shader Pipeline',
+                    desc: 'Draws Gaussian light fields on every pixel, with pointer lensing and colour dispersion.',
                     complexity: 'O(1) / Fragment',
                     exec: 'SIMD GPU Shader'
                 },
@@ -1866,7 +1862,10 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
                     desc: 'Synthesizes zero-dependency pentatonic sine harmonics with exponential gain envelopes triggered by user gestures, manifold switches, and spatial pulses.',
                     complexity: 'O(1) / Voice',
                     exec: 'WebAudio DSP Graph'
-                }
+                },
+                { title: 'Scroll Choreography', desc: 'Smooths the scroll position each frame and drives hero parallax, heading glide and card tilt.', complexity: 'O(cards) / Frame', exec: 'requestAnimationFrame' },
+                { title: 'Spring Typography', desc: 'Gives each headline letter its own damped spring that reacts to the pointer and scroll speed.', complexity: 'O(letters) / Frame', exec: 'CSS Transforms' },
+                { title: 'Canvas Compositor', desc: 'Projects the RK4 path into 3D and draws the orbit, comet tail and pulse rings.', complexity: 'O(N) / Frame', exec: 'Canvas 2D' }
             ];
 
             const pipeNodes = pipeNodeEls.map((el, idx) => ({
@@ -1881,12 +1880,7 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
                 offsetY: 0
             }));
 
-            const pipeEdges = [
-                [0, 2],
-                [0, 1],
-                [2, 3],
-                [1, 3]
-            ];
+            const pipeEdges = [[0,1],[0,2],[0,4],[1,6],[2,6],[4,5],[0,3],[4,6]];
             const pipePaths = [];
 
             if (pipelineSvg) {
@@ -1894,6 +1888,7 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
                     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
                     path.setAttribute('fill', 'none');
                     path.setAttribute('stroke-width', '1.6');
+                    path.setAttribute('class', 'flow');
                     pipelineSvg.appendChild(path);
                     pipePaths.push({ a, b, path });
                 });
@@ -1943,20 +1938,10 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
             function layoutPipelineNodes() {
                 if (!pipelineArena || pipeNodes.length === 0) return;
                 const rect = pipelineArena.getBoundingClientRect();
-                const isMobile = rect.width < 520;
+                const isMobile = rect.width < 640;
                 const layout = isMobile
-                    ? [
-                        [0.06, 0.72],
-                        [0.52, 0.72],
-                        [0.06, 0.16],
-                        [0.52, 0.16]
-                      ]
-                    : [
-                        [0.08, 0.72],
-                        [0.64, 0.72],
-                        [0.08, 0.24],
-                        [0.64, 0.12]
-                      ];
+                    ? [[0.04,0.03],[0.52,0.14],[0.04,0.28],[0.52,0.40],[0.04,0.54],[0.52,0.67],[0.04,0.82]]
+                    : [[0.04,0.44],[0.37,0.08],[0.37,0.30],[0.37,0.86],[0.37,0.58],[0.70,0.68],[0.70,0.22]];
                 pipeNodes.forEach((n, i) => {
                     n.w = n.el.offsetWidth || (isMobile ? 148 : 185);
                     n.h = n.el.offsetHeight || 58;
@@ -2072,7 +2057,6 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
                 { label: 'Switch 3D RK4 Manifold', tag: 'Math', action: () => cycleManifold() },
                 { label: 'Toggle Dark / Light Theme', tag: 'System', action: () => themeToggleBtn && themeToggleBtn.click() },
                 { label: 'Toggle Ambient Harmonic Audio', tag: 'Audio', action: () => audioToggleBtn && audioToggleBtn.click() },
-                { label: 'Jump to GLSL Optical Shader', tag: 'Section', action: () => document.getElementById('shader-lab')?.scrollIntoView({ behavior: 'smooth' }) },
                 { label: 'Jump to Spring-Coupled Physics', tag: 'Section', action: () => document.getElementById('kinetic-lab')?.scrollIntoView({ behavior: 'smooth' }) },
                 { label: 'Jump to Runtime Pipeline', tag: 'Section', action: () => document.getElementById('architecture-lab')?.scrollIntoView({ behavior: 'smooth' }) }
             ];
@@ -2118,6 +2102,9 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
             }
             if (cmdInput) {
                 cmdInput.addEventListener('input', () => renderCommandItems(cmdInput.value));
+                cmdInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') cmdList?.querySelector('button')?.click();
+                });
             }
 
             const copyHandleBtn = document.getElementById('copy-handle-btn');
@@ -2150,6 +2137,12 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
                 if (Math.abs(rawScrollY - smoothScrollY) < 0.05) smoothScrollY = rawScrollY;
                 scrollVelocity = (smoothScrollY - prevSmoothScrollY);
                 prevSmoothScrollY = smoothScrollY;
+
+                if (spatialCanvas) {
+                    // RK4 stays until the first (hero) view has been scrolled past
+                    const heroEnd = document.getElementById('hero-section').offsetHeight;
+                    spatialCanvas.style.opacity = rawScrollY < heroEnd ? 1 : 0;
+                }
 
                 // Hero scroll parallax & depth scale
                 if (heroSection && smoothScrollY < vh * 1.1) {
@@ -2213,23 +2206,71 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
                 }
             }, { passive: true });
 
-            // Prevent pinch-zoom & Ctrl/Cmd + wheel/keyboard zoom
-            document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
-            document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
-            window.addEventListener('wheel', (e) => {
-                if (e.ctrlKey) e.preventDefault();
-            }, { passive: false });
+            const egg = document.getElementById('egg');
+            egg.addEventListener('click', () => { egg.classList.remove('show'); setVolume(0.2); });
+
+            function deviceName() {
+                const ua = navigator.userAgent;
+                if (/iPhone/.test(ua)) return 'an iPhone';
+                if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'an iPad';
+                if (/Android/.test(ua)) return /Mobile/.test(ua) ? 'an Android phone' : 'an Android tablet';
+                if (/Windows/.test(ua)) return 'a Windows PC';
+                if (/Macintosh/.test(ua)) return 'a Mac';
+                if (/CrOS/.test(ua)) return 'a Chromebook';
+                if (/Linux/.test(ua)) return 'a Linux computer';
+                return 'a mystery device';
+            }
+
+            async function showDevice() {
+                const out = document.getElementById('egg-device');
+                const ua = navigator.userAgent;
+                out.textContent = `Your device is ${deviceName()}`;
+                try {
+                    if (/Android|iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+                        const ios = ua.match(/OS (\d+)[_.](\d+)/);
+                        const info = await navigator.userAgentData?.getHighEntropyValues(['model', 'platformVersion']);
+                        if (info?.model) out.textContent = `Your phone is ${info.model}, Android ${info.platformVersion}`;
+                        else if (ios) out.textContent += `, iOS ${ios[1]}.${ios[2]}`;
+                    } else {
+                        const res = await fetch('https://api.ipify.org?format=json');
+                        const { ip } = await res.json();
+                        out.textContent += `. Your IP is ${ip}`;
+                    }
+                } catch (err) { /* keep the basic device name */ }
+            }
+
+            function openAllProjects() {
+                audioEnabled = true;
+                document.getElementById('audio-icon').className = 'fas fa-volume-high text-xs text-indigo-500 dark:text-indigo-400';
+                initAudioContext();
+                setVolume(2);
+                [0.1, 0.4, 0.7, 0.95].forEach((n, i) => setTimeout(() => triggerHarmonicNote(n, 0.06, 0.3), i * 120));
+                showDevice();
+                egg.classList.add('show');
+                let blocked = 0;
+                ['nmv', 'dino', 'pascal', 'clzrecording'].forEach(name => {
+                    const tab = window.open(`https://anuhas-induwara.github.io/projects/${name}`, '_blank');
+                    if (tab) tab.opener = null;
+                    else blocked++;
+                });
+                showToast(blocked ? 'Allow pop-ups for this site, then try again' : 'Opened all projects');
+            }
+
             window.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.altKey) && e.shiftKey && e.code === 'KeyC') {
+                    e.preventDefault();
+                    if (!e.repeat) openAllProjects();
+                    return;
+                }
                 if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                     e.preventDefault();
                     if (cmdBackdrop && cmdBackdrop.classList.contains('hidden')) openCmdPalette();
                     else closeCmdPalette();
                 }
                 if (e.key === 'Escape') {
+                    egg.classList.remove('show');
+                    setVolume(0.2);
                     closeCmdPalette();
-                }
-                if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) {
-                    e.preventDefault();
                 }
             });
 
@@ -2248,10 +2289,11 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
                 if (!document.hidden) {
                     const timeSec = now * 0.001;
                     renderGlslAmbient(timeSec);
-                    renderSpatialAtmosphere(timeSec);
+                    if (spatialCanvas.style.opacity !== '0') renderSpatialAtmosphere(timeSec);
                     updateScrollChoreography();
                     updateSpringTypography(scrollVelocity, timeSec);
-                    stepSpringArena();
+                    const arenaBox = springArena.getBoundingClientRect();
+                    if (arenaBox.bottom > 0 && arenaBox.top < window.innerHeight) stepSpringArena();
 
                     pointer.vx *= 0.85;
                     pointer.vy *= 0.85;
