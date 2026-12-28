@@ -579,7 +579,7 @@
                 <!-- Signature Craft Metrics Strip -->
                 <div class="pt-5 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg border-t border-zinc-900/[0.07] dark:border-white/[0.07]">
                     <div>
-                        <div class="font-display font-bold text-lg sm:text-2xl text-zinc-900 dark:text-white">04+</div>
+                        <div class="font-display font-bold text-lg sm:text-2xl text-zinc-900 dark:text-white">05+</div>
                         <div class="text-[11px] font-mono text-zinc-500">Live Platforms</div>
                     </div>
                     <div>
@@ -730,7 +730,35 @@
                     </div>
                 </article>
 
-                <!-- 5. 3D RK4 Strange-Attractor Manifold -->
+                <!-- 5. Free Movie Vault -->
+                <article draggable="true" data-project-url="https://anuhas-induwara.github.io/projects/movievault" data-project-title="Free Movie Vault"
+                         class="bento-card project-launch-card editorial-card scroll-scrub-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-pointer md:col-span-2 lg:col-span-1">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-400 text-[10px] font-mono uppercase tracking-wider font-medium">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                                Movie Library
+                            </span>
+                            <i class="fas fa-grip-lines text-zinc-400 dark:text-zinc-600 text-[11px] opacity-60 group-hover:opacity-100"></i>
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">
+                            Free Movie Vault
+                        </h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2.5 leading-relaxed">
+                            A simple vault for browsing and discovering movies, free to use.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-900/[0.06] dark:border-white/[0.06] flex items-center justify-between text-xs">
+                        <span class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">projects/movievault</span>
+                        <a href="https://anuhas-induwara.github.io/projects/movievault" data-project-title="Free Movie Vault"
+                           class="same-page-project-link inline-flex items-center gap-1.5 text-sky-600 dark:text-sky-400 font-medium hover:underline">
+                            <span>Browse</span>
+                            <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 6. 3D RK4 Strange-Attractor Manifold -->
                 <article id="rk4-card" draggable="true" class="bento-card editorial-card scroll-scrub-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-grab active:cursor-grabbing">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-5">
@@ -2071,6 +2099,7 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
                 { label: 'Play 2.5D / 3D New Dino Game', tag: 'Project', action: () => { window.location.href = 'https://anuhas-induwara.github.io/projects/dino'; } },
                 { label: 'Launch Pascal Pro Studio IDE', tag: 'Project', action: () => { window.location.href = 'https://anuhas-induwara.github.io/projects/pascal'; } },
                 { label: 'Open CLZ Recording Hub', tag: 'Project', action: () => { window.location.href = 'https://anuhas-induwara.github.io/projects/clzrecording'; } },
+                { label: 'Open Free Movie Vault', tag: 'Project', action: () => { window.location.href = 'https://anuhas-induwara.github.io/projects/movievault'; } },
                 { label: 'Switch 3D RK4 Manifold', tag: 'Math', action: () => cycleManifold() },
                 { label: 'Toggle Dark / Light Theme', tag: 'System', action: () => themeToggleBtn && themeToggleBtn.click() },
                 { label: 'Toggle Ambient Harmonic Audio', tag: 'Audio', action: () => audioToggleBtn && audioToggleBtn.click() },
@@ -2267,7 +2296,7 @@ uniform int   u_mode   = ${shaderUniforms.mode};`;
                 let blocked = 0;
                 const links = document.getElementById('egg-links');
                 links.textContent = '';
-                ['nmv', 'dino', 'pascal', 'clzrecording'].forEach(name => {
+                ['nmv', 'dino', 'pascal', 'clzrecording', 'movievault'].forEach(name => {
                     const tab = window.open(`https://anuhas-induwara.github.io/projects/${name}`, '_blank');
                     if (tab) tab.opener = null;
                     else {
