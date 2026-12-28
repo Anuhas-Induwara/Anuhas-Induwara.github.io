@@ -608,6 +608,8 @@
       .controls-wrap { grid-template-columns: 1fr; }
       .film-grid, .skeleton-grid { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; }
     }
+    .pager { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 16px; }
+    .pager button:disabled { opacity: 0.4; cursor: default; }
   </style>
 </head>
 <body>
@@ -943,6 +945,8 @@
     const dbTableBody = document.getElementById("dbTableBody");
     const toastStack = document.getElementById("toastStack");
 
+    const filterSection = document.getElementById("filterSection");
+
     // State
     let currentUser = null;
     let allFilms = [];
@@ -951,7 +955,10 @@
     let authMode = "signin";
     let searchTimer = null;
     let currentFilteredFilms = [];
-    let visibleGridLimit = 120;
+    const PAGE_SIZE = 24; // films per page
+    let currentPage = 1;
+    let pageKey = "";
+    let pageLoading = false;
     let visibleDbLimit = 100;
 
     async function apiCall(payload) {
@@ -959,7 +966,7 @@
       const tries = ["latest", "top", "search", "wishlist"].includes(payload.action) ? 3 : 1;
       for (let attempt = 1; ; attempt++) {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), payload.items ? 90000 : 20000);
+        const timer = setTimeout(() => controller.abort(), payload.items ? 90000 : 60000);
         let data;
         try {
           const res = await fetch(API_URL, {
@@ -1422,31 +1429,100 @@
         !genreFilter.value &&
         !yearFilter.value &&
         !qualityFilter.value;
-      const limit = isHomepageDefault ? 10 : visibleGridLimit;
-      const slice = films.slice(0, limit);
+      const q = searchInput.value.trim();
+      // The server knows the full match count, even before every batch is downloaded.
+      const hits = serverHits;
+      const moreOnServer = activeView !== "mylist" && q && hits.query === q && hits.offset < hits.total;
+      const filtering = activeView !== "all" || genreFilter.value || yearFilter.value || qualityFilter.value;
+      const total = moreOnServer && !filtering ? films.length + (hits.total - hits.offset) : films.length;
+      if (moreOnServer) filmCount.textContent = filtering ? films.length + "+" : String(total);
+      const pages = isHomepageDefault ? 1 : Math.max(1, Math.ceil(total / PAGE_SIZE));
+      currentPage = Math.min(currentPage, pages);
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const slice = isHomepageDefault ? films.slice(0, 10) : films.slice(start, start + PAGE_SIZE);
       slice.forEach((f, i) => frag.appendChild(createFilmCard(f, i)));
-      if (!isHomepageDefault && films.length > visibleGridLimit) {
-        const moreBtn = document.createElement("button");
-        moreBtn.type = "button";
-        moreBtn.className = "btn btn-violet";
-        moreBtn.style.gridColumn = "1 / -1";
-        moreBtn.style.justifySelf = "center";
-        moreBtn.style.marginTop = "12px";
-        moreBtn.textContent = "Load More (" + (films.length - visibleGridLimit) + " remaining)";
-        moreBtn.addEventListener("click", () => {
-          visibleGridLimit += 120;
-          renderFilms(currentFilteredFilms);
-        });
-        frag.appendChild(moreBtn);
-      }
+      if (!isHomepageDefault && (pages > 1 || moreOnServer)) frag.appendChild(createPager(pages, moreOnServer && filtering));
       filmGrid.appendChild(frag);
       setViewState("grid");
     }
 
+    // Page buttons: Previous, 1 ... 4 5 6 ... 20, Next
+    function createPager(pages, openEnded) {
+      const nav = document.createElement("nav");
+      nav.className = "pager";
+      nav.setAttribute("aria-label", "Result pages");
+      const add = (label, page, disabled) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn " + (page === currentPage && label === String(page) ? "btn-violet" : "btn-ghost");
+        b.textContent = label;
+        b.disabled = disabled || pageLoading;
+        if (page === currentPage && label === String(page)) b.setAttribute("aria-current", "page");
+        b.addEventListener("click", () => goToPage(page));
+        nav.appendChild(b);
+      };
+      add("Previous", currentPage - 1, currentPage === 1);
+      let last = 0;
+      for (let p = 1; p <= pages; p++) {
+        if (p !== 1 && p !== pages && Math.abs(p - currentPage) > 1) continue;
+        if (p === pages && p * PAGE_SIZE > currentFilteredFilms.length + 100) { nav.appendChild(document.createTextNode("\u2026 of " + pages)); continue; }
+        if (p - last > 1) nav.appendChild(document.createTextNode("\u2026"));
+        add(String(p), p, false);
+        last = p;
+      }
+      add("Next", currentPage + 1, currentPage >= pages && !openEnded);
+      return nav;
+    }
+
+    // Shows a page, downloading more matches from the database first if needed.
+    async function goToPage(page) {
+      if (pageLoading || page < 1) return;
+      const hits = serverHits, seq = searchSeq, key = pageKey;
+      const q = searchInput.value.trim();
+      const needsMore = () => activeView !== "mylist" && q && hits.query === q &&
+        hits.offset < hits.total && currentFilteredFilms.length < page * PAGE_SIZE;
+      if (needsMore()) {
+        pageLoading = true;
+        renderFilms(currentFilteredFilms);
+        showToast("Loading page " + page + "...");
+        try {
+          while (needsMore()) {
+            const payload = { action: "search", query: q, offset: hits.offset };
+            if (currentUser && currentUser.token && currentUser.token !== "local-admin") payload.token = currentUser.token;
+            const data = await apiCall(payload);
+            if (seq !== searchSeq || key !== pageKey) break; // the search or filters changed
+            addHits(hits, data.films);
+            hits.offset += data.films.length;
+            hits.total = data.films.length ? data.total : hits.offset;
+            mergeFilms(data.films);
+          }
+        } catch (err) {
+          showToast(err.message);
+        }
+        pageLoading = false;
+        if (seq !== searchSeq || key !== pageKey) { applyFilters(); return; }
+      }
+      currentPage = Math.max(1, Math.min(page, Math.ceil(currentFilteredFilms.length / PAGE_SIZE)));
+      renderFilms(currentFilteredFilms);
+      filterSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Keeps matches in a fixed order so films do not jump between pages.
+    function addHits(hits, films) {
+      const q = hits.query;
+      films.slice().sort((a, b) => getSearchScore(b, q) - getSearchScore(a, q)).forEach((f) => {
+        if (hits.links.has(linkOf(f))) return;
+        hits.links.add(linkOf(f));
+        hits.order.push(linkOf(f));
+      });
+    }
+
     function applyFilters() {
-      visibleGridLimit = 120;
       const q = searchInput.value.trim();
       const sg = genreFilter.value, sy = yearFilter.value, sq = qualityFilter.value;
+      // A new search, filter or tab starts again at page 1.
+      const key = JSON.stringify([activeView, q, sg, sy, sq]);
+      if (key !== pageKey) { pageKey = key; currentPage = 1; }
       let filtered = allFilms.filter((f) => {
         const y = f.year !== undefined && f.year !== null ? String(f.year).trim() : "";
         const yn = parseInt(y, 10);
@@ -1457,7 +1533,13 @@
         const qu = f.quality ? String(f.quality).trim() : "";
         return (!q || matchesSmartSearch(f, q) || (serverHits.query === q && serverHits.links.has(String(f.link || "").trim()))) && (!sg || g === sg) && (!sy || y === sy) && (!sq || qu === sq);
       });
-      if (q) {
+      if (q && serverHits.query === q && activeView !== "mylist") {
+        const place = new Map(serverHits.order.map((link, i) => [link, i]));
+        // Films only saved in this browser go last, once all database matches are in.
+        if (serverHits.offset < serverHits.total) filtered = filtered.filter((f) => place.has(linkOf(f)));
+        const at = (f) => place.has(linkOf(f)) ? place.get(linkOf(f)) : place.size;
+        filtered.sort((a, b) => at(a) - at(b));
+      } else if (q) {
         filtered = filtered.sort((a, b) => {
           const scoreDiff = getSearchScore(b, q) - getSearchScore(a, q);
           if (scoreDiff !== 0) return scoreDiff;
@@ -1530,7 +1612,7 @@
     }
 
     let searchSeq = 0;
-    let serverHits = { query: "", links: new Set() };
+    let serverHits = { query: "", links: new Set(), order: [] };
     const linkOf = (f) => String(f.link || "").trim();
 
     // Add or update films without ever throwing away the rest of the library.
@@ -1552,7 +1634,8 @@
         const data = await apiCall(payload);
         if (seq !== searchSeq) return; // a newer search has started
         const films = Array.isArray(data.films) ? data.films : [];
-        serverHits = { query: q, links: new Set(films.map(linkOf)) };
+        serverHits = { query: q, links: new Set(), order: [], offset: films.length, total: data.total || films.length };
+        addHits(serverHits, films);
         mergeFilms(films);
       } catch (err) {
         if (seq !== searchSeq) return;
