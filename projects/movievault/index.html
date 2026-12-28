@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://accounts.google.com/gsi/client" async></script>
   <style>
     :root {
       --bg-base: #07070f;
@@ -361,6 +362,8 @@
     }
 
     .spotlight-card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
+    .top-card { flex: 0 0 250px; scroll-snap-align: start; }
+    .top-rank { position: absolute; right: 12px; bottom: 6px; font-size: 3rem; font-weight: 800; line-height: 1; color: var(--violet-300); opacity: 0.35; pointer-events: none; }
     .spot-top { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; }
     .spot-rank { color: var(--violet-300); }
     .spot-rating { color: var(--amber); }
@@ -629,7 +632,7 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <button type="button" class="nav-link is-active" data-nav="all">All Films</button>
-        <button type="button" class="nav-link" data-nav="top2026">Top 2026</button>
+        <button type="button" class="nav-link" data-nav="top2026">2026 Films</button>
         <button type="button" class="nav-link" data-nav="classics">Free Classics</button>
         <button type="button" class="nav-link" data-nav="mylist">
           My Watchlist
@@ -682,7 +685,7 @@
 
     <section id="spotlightSection" class="spotlight-section">
       <div class="spotlight-header">
-        <h2 class="spotlight-title">Top Movies 2026 <span class="spotlight-badge">Trending</span></h2>
+        <h2 class="spotlight-title"><span id="topHeading">Top 10</span> <span class="spotlight-badge" id="topBadge">Newest</span></h2>
       </div>
       <div id="spotlightTrack" class="spotlight-track"></div>
     </section>
@@ -749,6 +752,11 @@
           <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">Create Free Account</button>
         </div>
 
+        <div id="googleSection" hidden>
+          <div id="googleBtn" style="display:flex;justify-content:center;min-height:40px;"></div>
+          <p class="auth-note" style="margin:12px 0;">or use a username</p>
+        </div>
+
         <form id="authForm" class="auth-form" novalidate>
           <div class="form-group">
             <label for="authEmail" class="form-label">Username</label>
@@ -764,7 +772,6 @@
 
           <button type="submit" id="authSubmitBtn" class="btn btn-violet auth-submit">Sign In Free</button>
         </form>
-        <p class="auth-note">Admin login: <strong>admin</strong> / <strong>vault keeper</strong></p>
       </div>
     </div>
   </div>
@@ -795,7 +802,7 @@
 
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:10px 14px;">
           <label for="dbSecretKeyInput" style="font-size:0.8rem;font-weight:600;color:var(--text-secondary);white-space:nowrap;">Code.gs Secret Key:</label>
-          <input type="password" id="dbSecretKeyInput" class="auth-input" placeholder="Pre-filled automatically" style="flex:1;min-width:220px;height:36px;" autocomplete="off" />
+          <input type="password" id="dbSecretKeyInput" class="auth-input" placeholder="Paste your secret key" style="flex:1;min-width:220px;height:36px;" autocomplete="off" />
           <span id="dbSyncStatus" style="font-size:0.8rem;color:var(--violet-300);font-weight:500;"></span>
         </div>
 
@@ -848,18 +855,10 @@
   <script>
     // Hardcoded Google Apps Script Web App URL & Secret Key
     const API_URL = "https://script.google.com/macros/s/AKfycbxYcClGkiSBqjLxwsqspjC7Av4hUpHHS52LdBXJW2kIW6TTEBDuQsFJOXr5solsZehk/exec";
-    const DEFAULT_SECRET_KEY = "nixD4p3rG6cyfn3nCIYyXmbnUbTU7I_z";
+        // Paste your OAuth Web client ID here to show the Google button.
+    const GOOGLE_CLIENT_ID = "813779089426-o9534k11ol8e512g0sj1nrm1vvbv85dd.apps.googleusercontent.com";
     const STORAGE_SESSION_KEY = "reelvault_gs_session_v1";
     const STORAGE_LOCAL_DB_KEY = "reelvault_local_db_v1";
-
-    const TOP_2026_MOVIES = [
-      { rank: "#1", title: "Project Hail Mary", year: "2026", genre: "Sci-Fi", rating: "8.9" },
-      { rank: "#2", title: "The Odyssey", year: "2026", genre: "Epic", rating: "8.8" },
-      { rank: "#3", title: "You Can See Everything", year: "2026", genre: "Thriller", rating: "8.4" },
-      { rank: "#4", title: "Backrooms", year: "2026", genre: "Horror", rating: "8.1" },
-      { rank: "#5", title: "Obsession", year: "2026", genre: "Drama", rating: "8.0" },
-      { rank: "#6", title: "Michael", year: "2026", genre: "Biography", rating: "8.3" }
-    ];
 
     // DOM refs
     const brandLogoImg = document.getElementById("brandLogoImg");
@@ -955,68 +954,31 @@
     let visibleGridLimit = 120;
     let visibleDbLimit = 100;
 
-    async function detectCsvColumnsWithGemini(headers, sampleRows) {
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const prompt =
-        "Inspect this CSV header and sample rows. Map each field to its 0-based column index (-1 if not present).\n" +
-        "Specifically make sure 'link' points to the column containing YouTube or Google Drive video URLs (NOT source website pages like watch.php).\n" +
-        "Make sure 'year' is a 4-digit year column (NOT a URL or ID).\n" +
-        "Make sure 'genre' is a category/genre column (NOT a URL).\n\n" +
-        "Headers: " + JSON.stringify(headers) + "\n" +
-        "Sample rows: " + JSON.stringify(sampleRows.slice(0, 5));
-
-      const payload = {
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: "OBJECT",
-            properties: {
-              added: { type: "INTEGER" },
-              title: { type: "INTEGER" },
-              link: { type: "INTEGER" },
-              year: { type: "INTEGER" },
-              genre: { type: "INTEGER" },
-              quality: { type: "INTEGER" },
-              hasHeader: { type: "BOOLEAN" },
-              note: { type: "STRING" }
-            },
-            required: ["added", "title", "link", "year", "genre", "quality", "hasHeader"]
-          }
-        }
-      };
-
-      let delay = 1000;
-      for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-          const res = await fetch(apiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error("Gemini API returned status " + res.status);
-          const data = await res.json();
-          const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!text) throw new Error("Empty mapping response from Gemini.");
-          return JSON.parse(text);
-        } catch (err) {
-          if (attempt === 2) throw err;
-          await new Promise((r) => setTimeout(r, delay));
-          delay *= 2;
-        }
-      }
-    }
-
     async function apiCall(payload) {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.error || "Request failed.");
-      return data;
+      // Only read-only actions are safe to retry.
+      const tries = ["latest", "top", "search", "wishlist"].includes(payload.action) ? 3 : 1;
+      for (let attempt = 1; ; attempt++) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), payload.items ? 90000 : 20000);
+        let data;
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          data = await res.json();
+        } catch {
+          if (attempt >= tries) throw new Error("Could not reach the film library. Check your connection and retry.");
+          await new Promise((r) => setTimeout(r, 800 * attempt));
+          continue;
+        } finally {
+          clearTimeout(timer);
+        }
+        if (!data.success) throw new Error(data.error || "Request failed.");
+        return data;
+      }
     }
 
     function showToast(message) {
@@ -1049,25 +1011,29 @@
       brandLogoImg.replaceWith(svg);
     });
 
+    function popularity(f) {
+      return (Number(f.views) || 0) + 3 * (Number(f.hearts) || 0);
+    }
+
+    let topLinks = [];
+
+    // Top 10 uses the server ranking, then fills any gaps with the newest films.
     function renderSpotlight() {
-      while (spotlightTrack.firstChild) spotlightTrack.removeChild(spotlightTrack.firstChild);
-      TOP_2026_MOVIES.forEach((movie) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "spotlight-card";
-        const top = document.createElement("div");
-        top.className = "spot-top";
-        const rank = document.createElement("span"); rank.className = "spot-rank"; rank.textContent = movie.rank;
-        const rating = document.createElement("span"); rating.className = "spot-rating"; rating.textContent = "★ " + movie.rating;
-        top.appendChild(rank); top.appendChild(rating);
-        const name = document.createElement("div"); name.className = "spot-name"; name.textContent = movie.title;
-        const meta = document.createElement("div"); meta.className = "spot-meta"; meta.textContent = movie.year + " • " + movie.genre;
-        card.appendChild(top); card.appendChild(name); card.appendChild(meta);
-        card.addEventListener("click", () => {
-          searchInput.value = movie.title;
-          setActiveNav("all");
-          searchBackend(movie.title);
-        });
+      const rankOf = (f) => { const i = topLinks.indexOf(String(f.link || "").trim()); return i < 0 ? 99 : i; };
+      const top = allFilms.slice().sort((a, b) =>
+        rankOf(a) - rankOf(b) || popularity(b) - popularity(a) || getAddedTimestamp(b.added) - getAddedTimestamp(a.added)
+      ).slice(0, 10);
+      document.getElementById("topBadge").textContent = topLinks.length || top.some((f) => popularity(f) > 0) ? "Most popular" : "Newest";
+      document.getElementById("topHeading").textContent = "Top " + (top.length || 10);
+      spotlightSection.hidden = activeView === "mylist" || top.length === 0 || searchInput.value.trim() !== "";
+      spotlightTrack.textContent = "";
+      top.forEach((film, i) => {
+        const card = createFilmCard(film, i);
+        card.classList.add("top-card");
+        const rank = document.createElement("span");
+        rank.className = "top-rank";
+        rank.textContent = i + 1;
+        card.appendChild(rank);
         spotlightTrack.appendChild(card);
       });
     }
@@ -1108,7 +1074,35 @@
       authError.hidden = true;
     }
 
+    let googleReady = false;
+    function showGoogleButton() {
+      if (googleReady || !GOOGLE_CLIENT_ID || !window.google) return;
+      google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleSignIn });
+      document.getElementById("googleSection").hidden = false;
+      google.accounts.id.renderButton(document.getElementById("googleBtn"),
+        { theme: "filled_black", size: "large", shape: "pill", text: "continue_with", width: 280 });
+      googleReady = true;
+    }
+
+    async function handleGoogleSignIn(response) {
+      authError.hidden = true;
+      try {
+        // Code.gs must verify this credential before creating a session.
+        const data = await apiCall({ action: "google", credential: response.credential });
+        currentUser = { token: data.token, name: data.name, admin: Boolean(data.admin) };
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(currentUser));
+        renderAuthUI();
+        closeAuthModal();
+        refreshWishlistFromServer();
+        showToast("Welcome, " + currentUser.name + "!");
+      } catch (err) {
+        authError.textContent = err.message || "Google sign-in failed.";
+        authError.hidden = false;
+      }
+    }
+
     function openAuthModal(mode = "signin") {
+      showGoogleButton();
       setAuthMode(mode);
       authModal.classList.add("is-open");
       authModal.setAttribute("aria-hidden", "false");
@@ -1143,8 +1137,7 @@
         const films = Array.isArray(data.films) ? data.films : [];
         watchlistLinks = new Set(films.map((f) => String(f.link || "").trim()));
         updateNavSavedCount();
-        if (activeView === "mylist") loadFilmArray(films);
-        else applyFilters();
+        mergeFilms(films);
       } catch (err) {
         if (String(err.message).toLowerCase().includes("log in")) {
           localStorage.removeItem(STORAGE_SESSION_KEY);
@@ -1200,57 +1193,41 @@
         .trim();
     }
 
+    // Edit distance that counts two swapped letters as one typo.
     function editDistance(a, b) {
-      if (a === b) return 0;
-      if (!a.length) return b.length;
-      if (!b.length) return a.length;
-      const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
-      for (let i = 0; i <= a.length; i++) dp[i][0] = i;
-      for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) dp[0][j] = j;
       for (let i = 1; i <= a.length; i++) {
         for (let j = 1; j <= b.length; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
         }
       }
       return dp[a.length][b.length];
     }
 
-    function tokenMatchesFuzzy(qToken, tTokens) {
-      for (let i = 0; i < tTokens.length; i++) {
-        const word = tTokens[i];
-        if (word === qToken || word.includes(qToken) || (qToken.length >= 3 && qToken.includes(word))) {
-          return true;
-        }
-        const maxDist = qToken.length >= 7 ? 2 : (qToken.length >= 3 ? 1 : 0);
-        if (maxDist > 0 && Math.abs(word.length - qToken.length) <= maxDist && editDistance(qToken, word) <= maxDist) {
-          return true;
-        }
-      }
-      return false;
+    // How well one typed word matches: 3 exact, 2 prefix/inside, 1 typo, 0 none.
+    function tokenScore(q, words) {
+      if (words.includes(q)) return 3;
+      if (/^\d+$/.test(q)) return 0; // numbers must be exact
+      if (words.some((w) => w.startsWith(q) || (q.length >= 3 && w.includes(q)))) return 2;
+      const max = q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0;
+      return max && words.some((w) => Math.abs(w.length - q.length) <= max && editDistance(q, w) <= max) ? 1 : 0;
     }
 
     function getSearchScore(film, rawQuery) {
-      const qNorm = normalizeSearchText(rawQuery);
-      if (!qNorm) return 1;
-      const titleNorm = normalizeSearchText(film.title || "");
-      const haystack = normalizeSearchText([film.title, film.category, film.genre, film.year].filter(Boolean).join(" "));
-      if (titleNorm === qNorm) return 100;
-      if (titleNorm.startsWith(qNorm)) return 90;
-      if (titleNorm.includes(qNorm)) return 80;
-      const qCompact = qNorm.replace(/\s+/g, "");
-      const tCompact = titleNorm.replace(/\s+/g, "");
-      if (qCompact.length >= 3 && tCompact.includes(qCompact)) return 75;
-      if (haystack.includes(qNorm)) return 65;
-
-      const qTokens = qNorm.split(" ").filter(Boolean);
-      const tTokens = haystack.split(" ").filter(Boolean);
-      let matched = 0;
-      for (let i = 0; i < qTokens.length; i++) {
-        if (tokenMatchesFuzzy(qTokens[i], tTokens)) matched++;
-      }
-      if (matched === qTokens.length) return 50;
-      return 0;
+      const q = normalizeSearchText(rawQuery);
+      if (!q) return 1;
+      const title = normalizeSearchText(film.title);
+      if (title === q) return 100;
+      if (title.startsWith(q)) return 90;
+      if ((" " + title).includes(" " + q)) return 80;
+      const compact = q.replace(/ /g, "");
+      if (compact.length >= 3 && title.replace(/ /g, "").includes(compact)) return 75;
+      const words = normalizeSearchText([film.title, film.category || film.genre, film.year].filter(Boolean).join(" ")).split(" ");
+      const scores = q.split(" ").map((t) => tokenScore(t, words));
+      if (scores.includes(0)) return 0;
+      return 40 + 10 * scores.reduce((a, b) => a + b, 0) / scores.length;
     }
 
     function matchesSmartSearch(film, rawQuery) {
@@ -1375,7 +1352,7 @@
       const actionEl = isExternal ? document.createElement("a") : document.createElement("button");
       actionEl.className = "card-action-link";
       if (isExternal) {
-        if (link) actionEl.href = link;
+        if (/^https?:\/\//i.test(link)) actionEl.href = link;
         actionEl.target = "_blank"; actionEl.rel = "noopener noreferrer";
       } else {
         actionEl.type = "button";
@@ -1478,7 +1455,7 @@
         if (activeView === "classics" && (Number.isNaN(yn) || yn >= 1980)) return false;
         const g = (f.category || f.genre) ? String(f.category || f.genre).trim() : "";
         const qu = f.quality ? String(f.quality).trim() : "";
-        return (!q || matchesSmartSearch(f, q)) && (!sg || g === sg) && (!sy || y === sy) && (!sq || qu === sq);
+        return (!q || matchesSmartSearch(f, q) || (serverHits.query === q && serverHits.links.has(String(f.link || "").trim()))) && (!sg || g === sg) && (!sy || y === sy) && (!sq || qu === sq);
       });
       if (q) {
         filtered = filtered.sort((a, b) => {
@@ -1496,19 +1473,20 @@
         });
       }
       renderFilms(filtered);
+      if (q) spotlightSection.hidden = true;
+      else spotlightSection.hidden = activeView === "mylist" || !spotlightTrack.childElementCount;
     }
 
     function setActiveNav(view) {
       activeView = view;
       navLinks.forEach((l) => l.classList.toggle("is-active", l.dataset.nav === view));
-      spotlightSection.hidden = view === "mylist";
       if (view === "mylist") {
         heroTitle.textContent = "My Watchlist";
         heroSubtitle.textContent = currentUser ? "Films you saved for later." : "Sign in free to view your watchlist.";
         if (!currentUser) openAuthModal("signin");
         else refreshWishlistFromServer();
       } else {
-        heroTitle.textContent = view === "top2026" ? "Top 2026 Releases" : view === "classics" ? "Free Public-Domain Classics" : "Stream Curated Cinema";
+        heroTitle.textContent = view === "top2026" ? "2026 Releases" : view === "classics" ? "Free Public-Domain Classics" : "Stream Curated Cinema";
         heroSubtitle.textContent = "Search your connected Google Sheet catalog or manage entries as Admin.";
       }
       applyFilters();
@@ -1551,26 +1529,50 @@
       document.body.style.overflow = "";
     }
 
+    let searchSeq = 0;
+    let serverHits = { query: "", links: new Set() };
+    const linkOf = (f) => String(f.link || "").trim();
+
+    // Add or update films without ever throwing away the rest of the library.
+    function mergeFilms(films) {
+      const byLink = new Map(allFilms.map((f) => [linkOf(f), f]));
+      films.forEach((f) => byLink.set(linkOf(f), Object.assign({}, byLink.get(linkOf(f)), f)));
+      loadFilmArray(Array.from(byLink.values()));
+      try { localStorage.setItem(STORAGE_LOCAL_DB_KEY, JSON.stringify(allFilms)); } catch {}
+    }
+
     async function searchBackend(query) {
       const q = String(query || "").trim();
+      const seq = ++searchSeq;
       if (q.length < 2) { applyFilters(); return; }
-      setViewState("loading");
+      if (filmGrid.hidden) setViewState("loading");
       try {
         const payload = { action: "search", query: q };
         if (currentUser && currentUser.token && currentUser.token !== "local-admin") payload.token = currentUser.token;
         const data = await apiCall(payload);
-        loadFilmArray(Array.isArray(data.films) ? data.films : []);
+        if (seq !== searchSeq) return; // a newer search has started
+        const films = Array.isArray(data.films) ? data.films : [];
+        serverHits = { query: q, links: new Set(films.map(linkOf)) };
+        mergeFilms(films);
       } catch (err) {
+        if (seq !== searchSeq) return;
+        if (currentFilteredFilms.length) { applyFilters(); showToast("Showing saved results. " + err.message); return; }
         errorTitle.textContent = "Search failed";
-        errorMessage.textContent = err.message || "Could not search the film library.";
+        errorMessage.textContent = err.message;
         setViewState("error");
       }
     }
 
     function loadFilmArray(films) {
       allFilms = films.slice().sort((a, b) => getAddedTimestamp(b.added) - getAddedTimestamp(a.added));
+      const chosen = [genreFilter.value, yearFilter.value, qualityFilter.value];
       populateFilters(allFilms);
+      [genreFilter, yearFilter, qualityFilter].forEach((el, i) => {
+        el.value = chosen[i];
+        if (el.selectedIndex < 0) el.value = "";
+      });
       applyFilters();
+      renderSpotlight();
     }
 
     function saveLocalDb(films) {
@@ -1601,32 +1603,30 @@
         return;
       }
 
-      // 2. Pull the latest 10 Google Drive-first movies from the Google Sheet in the background
+      // 2. Pull recent films from the Google Sheet and merge them in
       try {
-        const payload = { action: "latest", limit: 10 };
+        const payload = { action: "latest", limit: 100 };
         if (currentUser && currentUser.token && currentUser.token !== "local-admin") {
           payload.token = currentUser.token;
         }
+        if (!allFilms.length) setViewState("loading");
         const data = await apiCall(payload);
-        if (Array.isArray(data.films) && data.films.length > 0) {
-          if (allFilms.length === 0) {
-            saveLocalDb(data.films);
-            loadFilmArray(data.films);
-          } else {
-            const known = new Set(allFilms.map((f) => String(f.link || "").trim()));
-            const fresh = data.films.filter((f) => !known.has(String(f.link || "").trim()));
-            if (fresh.length > 0) {
-              const merged = fresh.concat(allFilms);
-              loadFilmArray(merged);
-            }
-          }
-          showToast("Synced " + data.films.length + " latest movies.");
-        }
+        mergeFilms(Array.isArray(data.films) ? data.films : []);
       } catch (err) {
         if (allFilms.length > 0) {
-          showToast("Offline mode: showing " + allFilms.length + " local films.");
+          showToast("Offline mode: showing " + allFilms.length + " saved films.");
+        } else {
+          errorTitle.textContent = "Unable to load films";
+          errorMessage.textContent = err.message;
+          setViewState("error");
         }
       }
+
+      try {
+        const data = await apiCall({ action: "top" });
+        topLinks = data.films.map((f) => String(f.link || "").trim());
+        mergeFilms(data.films);
+      } catch {} // the newest films stay in the Top 10
 
       // 3. If a user is signed in to Apps Script, refresh their synced watchlist
       if (currentUser && currentUser.token && currentUser.token !== "local-admin") {
@@ -1823,8 +1823,7 @@
       visibleDbLimit = 100;
       userDropdown.classList.remove("is-open");
       dbEditForm.hidden = true;
-      if (!dbSecretKeyInput.value) dbSecretKeyInput.value = DEFAULT_SECRET_KEY;
-      renderDbTable();
+            renderDbTable();
       dbModal.classList.add("is-open");
       dbModal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
@@ -1905,7 +1904,7 @@
     const doReset = () => { searchInput.value = ""; genreFilter.value = ""; yearFilter.value = ""; qualityFilter.value = ""; setActiveNav("all"); };
     resetBtn.addEventListener("click", doReset);
     emptyResetBtn.addEventListener("click", doReset);
-    retryBtn.addEventListener("click", () => searchBackend(searchInput.value));
+    retryBtn.addEventListener("click", () => searchInput.value.trim().length >= 2 ? searchBackend(searchInput.value) : syncDatabaseOnLoad());
 
     playerCloseBtn.addEventListener("click", closePlayerModal);
     playerModal.addEventListener("click", (e) => { if (e.target === playerModal) closePlayerModal(); });
@@ -1928,28 +1927,7 @@
         const headerRow = splitCsvLine(lines[0]);
         const sampleRows = lines.slice(1, 6).map(splitCsvLine);
 
-        dbGeminiBox.hidden = false;
-        dbGeminiStatus.textContent = "Checking CSV columns with Gemini to place links, titles, and years in the right fields...";
-        dbGeminiOutput.textContent = "";
-
-        let columnMap = null;
-        try {
-          columnMap = await detectCsvColumnsWithGemini(headerRow, sampleRows);
-          const colLabel = (i) => (i >= 0 ? "col " + (i + 1) + (headerRow[i] ? " (" + headerRow[i] + ")" : "") : "not found");
-          dbGeminiStatus.textContent = "AI column mapping applied:";
-          dbGeminiOutput.textContent =
-            "Title → " + colLabel(columnMap.title) + "\n" +
-            "Link (YT/Drive) → " + colLabel(columnMap.link) + "\n" +
-            "Year → " + colLabel(columnMap.year) + "\n" +
-            "Genre → " + colLabel(columnMap.genre) + "\n" +
-            "Quality → " + colLabel(columnMap.quality) +
-            (columnMap.note ? "\n\nNote: " + columnMap.note : "");
-        } catch (err) {
-          dbGeminiStatus.textContent = "Gemini unavailable — used standard column detection.";
-          dbGeminiOutput.textContent = err.message || "";
-        }
-
-        const { films: imported, skipped } = parseCsvText(rawText, columnMap);
+        const { films: imported, skipped } = parseCsvText(rawText);
         if (!imported.length) {
           showToast("No YouTube or Google Drive links found in CSV (" + skipped + " skipped).");
           return;
@@ -1970,7 +1948,7 @@
         showToast("No films to sync. Upload a CSV or add films first.");
         return;
       }
-      const key = (dbSecretKeyInput.value || DEFAULT_SECRET_KEY).trim();
+      const key = dbSecretKeyInput.value.trim();
       if (!key) {
         dbSyncStatus.textContent = "Enter your SECRET_KEY first.";
         dbSecretKeyInput.focus();
@@ -2037,13 +2015,13 @@
       const url = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" }));
       const a = document.createElement("a"); a.href = url; a.download = "reelvault-database.csv"; a.click(); URL.revokeObjectURL(url);
     });
-    dbClearAllBtn.addEventListener("click", () => { saveLocalDb([]); loadFilmArray([]); renderDbTable(); showToast("Cleared database."); });
+    dbClearAllBtn.addEventListener("click", () => { if (!confirm("Delete every film saved in this browser?")) return; saveLocalDb([]); loadFilmArray([]); renderDbTable(); showToast("Cleared database."); });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { closePlayerModal(); closeAuthModal(); closeDbModal(); userDropdown.classList.remove("is-open"); }
     });
 
-    renderSpotlight();
+    window.addEventListener("load", () => { if (authModal.classList.contains("is-open")) showGoogleButton(); });
     restoreSession();
     loadFilms();
     syncDatabaseOnLoad();
