@@ -678,7 +678,7 @@
       <div>
         <div class="hero-eyebrow"><span class="hero-dot"></span><span>No Subscriptions &bull; Always Free</span></div>
         <h1 class="hero-title" id="heroTitle">Stream Curated <span>Cinema</span></h1>
-        <p class="hero-subtitle" id="heroSubtitle">Search your connected Google Sheet catalog or manage entries as Admin.</p>
+        <p class="hero-subtitle" id="heroSubtitle">Search your connected Google Sheet catalog.</p>
       </div>
       <div class="result-pill"><strong id="filmCount">0</strong><span id="filmCountLabel">films</span></div>
     </section>
@@ -1487,7 +1487,7 @@
         else refreshWishlistFromServer();
       } else {
         heroTitle.textContent = view === "top2026" ? "2026 Releases" : view === "classics" ? "Free Public-Domain Classics" : "Stream Curated Cinema";
-        heroSubtitle.textContent = "Search your connected Google Sheet catalog or manage entries as Admin.";
+        heroSubtitle.textContent = "Search your connected Google Sheet catalog.";
       }
       applyFilters();
     }
@@ -1848,15 +1848,6 @@
       const password = authPassword.value;
       authError.hidden = true;
 
-      if (authMode === "signin" && username === "admin" && password === "vault keeper") {
-        currentUser = { token: "local-admin", name: "admin", admin: true };
-        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(currentUser));
-        renderAuthUI();
-        closeAuthModal();
-        showToast("Welcome, Admin!");
-        return;
-      }
-
       authSubmitBtn.disabled = true;
       try {
         const data = await apiCall({ action: authMode === "signup" ? "register" : "login", username, password });
@@ -2026,5 +2017,39 @@
     loadFilms();
     syncDatabaseOnLoad();
   </script>
+<script>
+(function addon() {
+  if (currentUser && currentUser.token === "local-admin") {
+    localStorage.removeItem(STORAGE_SESSION_KEY);
+    currentUser = null;
+    renderAuthUI();
+  }
+  const box = document.createElement("div");
+  box.style.cssText = "overflow-x:auto;flex-shrink:0;font-size:0.84rem";
+  dbModal.querySelector(".auth-body").prepend(box);
+  dropdownAdminDbBtn.addEventListener("click", async () => {
+    box.textContent = "Loading members...";
+    try {
+      const { users } = await apiCall({ action: "users", token: currentUser.token });
+      const table = document.createElement("table");
+      table.style.cssText = "width:100%;text-align:left;border-spacing:12px 6px";
+      const addRow = (cells, tag) => {
+        const tr = table.insertRow();
+        cells.forEach((text) => {
+          const cell = document.createElement(tag);
+          cell.textContent = text;
+          tr.appendChild(cell);
+        });
+      };
+      const day = (v) => v ? new Date(v).toLocaleDateString() : "-";
+      addRow(["User (" + users.length + ")", "Sign-in", "Role", "Joined", "Last login"], "th");
+      users.forEach((u) => addRow([u.name, u.type, u.role, day(u.joined), day(u.lastLogin)], "td"));
+      box.replaceChildren(table);
+    } catch (err) {
+      box.textContent = err.message;
+    }
+  });
+})();
+</script>
 </body>
 </html>
