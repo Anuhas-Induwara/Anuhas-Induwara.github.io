@@ -895,6 +895,7 @@ button,a{touch-action:manipulation}
           <div id="edResults"></div>
           <input type="text" id="edTitle" class="auth-input" placeholder="Title" aria-label="Title">
           <input type="url" id="edThumb" class="auth-input" placeholder="Thumbnail image link (https://...)" aria-label="Thumbnail link">
+          <label class="form-label">Or upload an image <input type="file" id="edFile" accept="image/*"></label>
           <input type="number" id="edViews" class="auth-input" placeholder="Views" min="0" aria-label="Views">
           <div><button type="button" id="edSave">Save changes</button><button type="button" id="edRemove">Remove film</button></div>
           <span id="edStatus" role="status"></span>
@@ -1152,7 +1153,7 @@ button,a{touch-action:manipulation}
     // Top 10 uses the server ranking, then fills any gaps with the newest films.
     function renderSpotlight() {
       const rankOf = (f) => { const i = topLinks.indexOf(String(f.link || "").trim()); return i < 0 ? 99 : i; };
-      const top = allFilms.slice().sort((a, b) =>
+      const top = uniqueFilms(allFilms).sort((a, b) =>
         rankOf(a) - rankOf(b) || popularity(b) - popularity(a) || getAddedTimestamp(b.added) - getAddedTimestamp(a.added)
       ).slice(0, 10);
       document.getElementById("topBadge").textContent = topPicked ? "Our picks" : topLinks.length || top.some((f) => popularity(f) > 0) ? "Most popular" : "Newest";
@@ -1551,7 +1552,25 @@ button,a{touch-action:manipulation}
       return card;
     }
 
+    // Same title, year, category and source count as one movie. Keeps the copy with a thumbnail or most qualities.
+    function uniqueFilms(list) {
+      const best = new Map();
+      const worth = (f) => (watchlistLinks.has(linkOf(f)) ? 100 : 0) + (f.thumb ? 10 : 0) + (f.qualities || []).length;
+      list.forEach((f) => {
+        const name = String(f.title || "").toLowerCase()
+          .replace(/\.(mp4|mkv|avi|mov|webm|m4v)\b|\b(360|480|540|720|1080|2160)\s*[pi]\b|\b(full\s*hd|fhd|uhd|hd|sd|4k)\b/g, " ")
+          .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+        // Titles such as "Episode 5" are too general to merge.
+        const real = /\p{L}{2}/u.test(name.replace(/\b(episode|ep|part|video|untitled)\b/g, ""));
+        const key = real ? [name, f.year || "", f.mediaCategory || "", parseFilmLink(f.link).type].join("|") : linkOf(f);
+        const old = best.get(key);
+        if (!old || worth(f) > worth(old)) best.set(key, f);
+      });
+      return [...best.values()];
+    }
+
     function renderFilms(films) {
+      films = uniqueFilms(films);
       currentFilteredFilms = films;
       while (filmGrid.firstChild) filmGrid.removeChild(filmGrid.firstChild);
       filmCount.textContent = String(films.length);
@@ -2596,7 +2615,7 @@ button,a{touch-action:manipulation}
       if (currentUser && currentUser.token !== "local-admin") payload.token = currentUser.token;
       const data = await apiCall(payload);
       if (mine !== run) return;
-      data.films.forEach((f, i) => grid.appendChild(createFilmCard(f, i)));
+      uniqueFilms(data.films).forEach((f, i) => grid.appendChild(createFilmCard(f, i)));
       offset += data.films.length;
       status.textContent = offset ? "Showing " + offset + " of " + data.total : "No films in this category yet.";
       more.textContent = "Load more";
@@ -2802,6 +2821,26 @@ function showLoading(film) {
     const values = { title: $("edTitle").value.trim(), thumb: $("edThumb").value.trim(), views: $("edViews").value };
     change(Object.assign({ action: "editFilm" }, values), "Saved.", () => mergeFilms([Object.assign(film, values)]));
   });
+  // Shrinks the picture, stores it in Drive and fills in the thumbnail link.
+  $("edFile").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    $("edSave").disabled = true;
+    $("edStatus").textContent = "Uploading image...";
+    try {
+      const picture = await createImageBitmap(file);
+      const scale = Math.min(1, 640 / picture.width);
+      const canvas = Object.assign(document.createElement("canvas"), { width: Math.round(picture.width * scale), height: Math.round(picture.height * scale) });
+      canvas.getContext("2d").drawImage(picture, 0, 0, canvas.width, canvas.height);
+      const { url } = await apiCall({ action: "uploadThumb", token: currentUser.token, image: canvas.toDataURL("image/jpeg", 0.82) });
+      $("edThumb").value = url;
+      $("edStatus").textContent = "Image uploaded. Press Save changes.";
+    } catch (err) {
+      $("edStatus").textContent = "Upload failed. " + err.message;
+    }
+    $("edSave").disabled = false;
+    e.target.value = "";
+  });
   $("edRemove").addEventListener("click", () => {
     if (!film || !confirm("Remove “" + film.title + "” from the site?")) return;
     change({ action: "remove" }, "Removed.", () => {
@@ -2963,7 +3002,7 @@ body:has(#featured:not([hidden])) .hero{display:none}
       const { films } = await apiCall(payload);
       if (!films.length) return section.remove();
       const track = section.querySelector(".shelf-track");
-      films.slice(0, 14).forEach((f, i) => track.appendChild(createFilmCard(f, i)));
+      uniqueFilms(films).slice(0, 14).forEach((f, i) => track.appendChild(createFilmCard(f, i)));
     } catch {
       section.remove();
     }
