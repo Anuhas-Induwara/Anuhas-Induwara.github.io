@@ -904,8 +904,6 @@ main.in-cat>:not(#catBar):not(#catSection), .in-cat>.hero,.in-cat>#spotlightSect
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:10px 14px;">
-          <label for="dbSecretKeyInput" style="font-size:0.8rem;font-weight:600;color:var(--text-secondary);white-space:nowrap;">Code.gs Secret Key:</label>
-          <input type="password" id="dbSecretKeyInput" class="auth-input" placeholder="Paste your secret key" style="flex:1;min-width:220px;height:36px;" autocomplete="off" />
           <span id="dbSyncStatus" style="font-size:0.8rem;color:var(--violet-300);font-weight:500;"></span>
         </div>
 
@@ -1030,7 +1028,6 @@ main.in-cat>:not(#catBar):not(#catSection), .in-cat>.hero,.in-cat>#spotlightSect
     const dbGeminiOutput = document.getElementById("dbGeminiOutput");
     const dbAddFilmBtn = document.getElementById("dbAddFilmBtn");
     const dbSyncSheetBtn = document.getElementById("dbSyncSheetBtn");
-    const dbSecretKeyInput = document.getElementById("dbSecretKeyInput");
     const dbSyncStatus = document.getElementById("dbSyncStatus");
     const dbExportCsvBtn = document.getElementById("dbExportCsvBtn");
     const dbClearAllBtn = document.getElementById("dbClearAllBtn");
@@ -2139,11 +2136,8 @@ main.in-cat>:not(#catBar):not(#catSection), .in-cat>.hero,.in-cat>#spotlightSect
         showToast("No films to sync. Upload a CSV or add films first.");
         return;
       }
-      const key = dbSecretKeyInput.value.trim();
-      if (!key) {
-        dbSyncStatus.textContent = "Enter your SECRET_KEY first.";
-        dbSecretKeyInput.focus();
-        showToast("Paste your Code.gs SECRET_KEY into the box above.");
+      if (!currentUser || !currentUser.admin) {
+        dbSyncStatus.textContent = "Sign in as admin to sync.";
         return;
       }
 
@@ -2170,7 +2164,7 @@ main.in-cat>:not(#catBar):not(#catSection), .in-cat>.hero,.in-cat>#spotlightSect
           const progressText = "Syncing " + done + " / " + allFilms.length + "...";
           dbSyncSheetBtn.textContent = progressText;
           dbSyncStatus.textContent = progressText;
-          const res = await apiCall({ key, items: chunk });
+          const res = await apiCall({ token: currentUser.token, items: chunk });
           totalSaved += res.saved || 0;
           totalDupes += res.duplicates || 0;
         }
