@@ -2,47 +2,48 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    let theme; try { theme = localStorage.getItem("rv-theme"); } catch {}
+    document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ReelVault — Free Film Catalog</title>
-  <link rel="icon" type="image/png" sizes="16x16" href="icon16.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="icon32.png" />
-  <link rel="icon" type="image/png" sizes="48x48" href="icon48.png" />
-  <link rel="apple-touch-icon" sizes="128x128" href="icon128.png" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://accounts.google.com/gsi/client" async></script>
   <style>
     :root {
-      --bg-base: #07070f;
-      --bg-surface: #11111f;
-      --bg-elevated: #19192e;
-      --bg-elevated-hover: #21213d;
+      --bg-base: #f5efff;
+      --bg-surface: #ffffff;
+      --bg-elevated: #ffffff;
+      --bg-elevated-hover: #f0e7ff;
 
-      --violet-500: #8b5cf6;
-      --violet-400: #a855f7;
-      --violet-300: #c084fc;
-      --violet-glow: rgba(139, 92, 246, 0.35);
+      --violet-500: #7c3aed;
+      --violet-400: #9333ea;
+      --violet-300: #6d28d9;
+      --violet-glow: rgba(124,58,237,.25);
 
-      --text-primary: #f5f3ff;
-      --text-secondary: #a1a1c2;
-      --text-muted: #6e6e91;
+      --text-primary: #24123f;
+      --text-secondary: #55427a;
+      --text-muted: #76669a;
 
-      --border-subtle: rgba(192, 132, 252, 0.12);
+      --border-subtle: rgba(124,58,237,.18);
       --border-hover: rgba(168, 85, 247, 0.5);
 
-      --amber: #fbbf24;
-      --emerald: #34d399;
-      --rose: #fb7185;
+      --amber: #a14b06;
+      --emerald: #047857;
+      --rose: #d11243;
 
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
       --radius-pill: 999px;
 
-      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(168, 85, 247, 0.15);
-      --shadow-card-hover: 0 22px 48px rgba(0, 0, 0, 0.65), 0 0 28px rgba(139, 92, 246, 0.28);
-      --shadow-modal: 0 32px 80px rgba(0, 0, 0, 0.88), 0 0 40px rgba(139, 92, 246, 0.18);
+      --shadow-card: 0 8px 22px rgba(76,29,149,.12), 0 0 0 1px rgba(124,58,237,.14);
+      --shadow-card-hover: 0 14px 32px rgba(76,29,149,.22);
+      --shadow-modal: 0 28px 70px rgba(46,16,101,.35);
 
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --transition-fast: 0.2s var(--ease-out);
@@ -164,7 +165,7 @@
       width: 40px; height: 40px;
       border-radius: 12px;
       overflow: hidden;
-      background: #0d0d1d;
+      background: #ffffff;
       border: 1px solid rgba(192, 132, 252, 0.35);
       box-shadow: 0 0 18px rgba(139, 92, 246, 0.38);
       display: flex; align-items: center; justify-content: center;
@@ -383,7 +384,7 @@
       border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem;
       padding: 0 34px 0 12px; cursor: pointer; outline: none;
       appearance: none; -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1c2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2355427a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat; background-position: right 10px center;
     }
 
@@ -417,14 +418,14 @@
       color: inherit; background: transparent; border: none; padding: 0; text-align: left; cursor: pointer; width: 100%;
     }
 
-    .poster-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0d0d1a; overflow: hidden; }
+    .poster-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--p4,#f7f2ff); overflow: hidden; }
     .poster-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s var(--ease-out); }
     .film-card:hover .poster-img { transform: scale(1.07); }
 
     .poster-placeholder {
       width: 100%; height: 100%; padding: 20px; display: flex; flex-direction: column;
       align-items: center; justify-content: center; text-align: center;
-      background: radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.36), transparent 55%), linear-gradient(145deg, #1b1735 0%, #0e0e1e 100%);
+      background: radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.36), transparent 55%), linear-gradient(145deg, var(--p3,#e6d9ff) 0%, var(--p4,#f7f2ff) 100%);
     }
 
     .placeholder-chip {
@@ -487,7 +488,7 @@
     /* Skeleton & States */
     @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
     .skeleton-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; }
-    .shimmer { background: linear-gradient(90deg, #16162a 25%, #232342 50%, #16162a 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+    .shimmer { background: linear-gradient(90deg, var(--p1,#ede4ff) 25%, var(--p2,#ddcdfb) 50%, var(--p1,#ede4ff) 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
     .skel-poster { width: 100%; aspect-ratio: 16 / 9; }
     .skel-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .skel-line { height: 14px; border-radius: 6px; }
@@ -611,20 +612,84 @@
     .pager { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 16px; }
     .pager button:disabled { opacity: 0.4; cursor: default; }
   </style>
+<style>
+:root{--red:#e11d48;--display:"Bricolage Grotesque",Georgia,serif}
+html{color-scheme:light}
+body{font-family:Manrope,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,#ebe0ff,#f8f4ff 420px,#fff5f7)}
+.brand-name,.hero-title,.spotlight-title,.card-title,.modal-title,.state-title,.top-rank{font-family:var(--display)}
+.navbar{background:rgba(255,255,255,.95);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:rgba(124,58,237,.22);box-shadow:0 8px 24px rgba(76,29,149,.14)}
+.brand-name{background:linear-gradient(90deg,#6d28d9,#e11d48);-webkit-background-clip:text;background-clip:text}
+.brand-logo-wrap{box-shadow:0 4px 12px rgba(124,58,237,.3)}
+.nav-link.is-active{background:#7c3aed;color:#fff;box-shadow:none}
+.btn-violet,.pager .btn-violet{background:linear-gradient(135deg,#7c3aed,#e11d48);color:#fff}
+.hero-title{font-size:clamp(2.2rem,1.2rem + 4.5vw,4.2rem)}
+.hero-title span{background:linear-gradient(90deg,#7c3aed,#e11d48);-webkit-background-clip:text;background-clip:text}
+.hero-dot,.nav-badge-count{background:#e11d48;box-shadow:none;color:#fff}
+.nav-search{max-width:340px}
+.nav-search-input{background:#f4eeff;border-color:rgba(124,58,237,.35)}
+.nav-search-input:focus{background:#fff;border-color:#e11d48;box-shadow:0 0 0 3px rgba(225,29,72,.18)}
+.bookmark-btn{color:#fff}.bookmark-btn.is-saved{background:#e11d48;color:#fff}
+.film-card [class*="badge"]{color:#fbbf24}
+.spotlight-track{padding:14px 4px}
+.top-card{flex-basis:min(270px,76vw)}
+.top-rank{font-size:4.5rem;color:#fff;-webkit-text-stroke:2px #e11d48;z-index:2}
+.suggest{position:absolute;top:calc(100% + 8px);right:0;width:max(100%,min(340px,86vw));background:#fff;border:1px solid rgba(124,58,237,.3);border-radius:14px;box-shadow:var(--shadow-modal);padding:6px;z-index:70}
+.suggest button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;color:var(--text-primary);padding:9px 10px;border-radius:9px;cursor:pointer}
+.suggest button small{display:block;color:var(--text-muted)}
+.suggest button:hover,.suggest button[aria-selected="true"]{background:#f0e7ff}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #e11d48;outline-offset:2px}
+@media (max-width:1024px){
+ .nav-links{display:flex;position:fixed;z-index:60;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;gap:4px;background:#fff;border:1px solid rgba(124,58,237,.25);border-radius:22px;box-shadow:0 8px 24px rgba(76,29,149,.2)}
+ .nav-link{flex:1;justify-content:center;min-height:48px;padding:4px;font-size:.72rem;white-space:normal;line-height:1.2}
+ .site-footer{padding-bottom:110px}.toast-stack{bottom:92px}
+}
+@media (max-width:600px){.brand-name,#userDisplayName{display:none}.suggest{position:fixed;top:86px;left:14px;right:14px;width:auto}}
+/* dark mode; also fixes [hidden] being overridden by inline display:flex */
+[hidden]{display:none!important}
+:root[data-theme="dark"]{color-scheme:dark;--bg-base:#0d0918;--bg-surface:#171028;--bg-elevated:#1f1635;--bg-elevated-hover:#2a1e47;--violet-300:#c4a5ff;--text-primary:#f5f0ff;--text-secondary:#bcb0d9;--text-muted:#9486b5;--border-subtle:rgba(167,139,250,.22);--amber:#fbbf24;--emerald:#34d399;--rose:#fb7185;--p1:#1d1533;--p2:#2c2149;--p3:#2a1a3f;--p4:#171028;}
+:root[data-theme="dark"] body{background:linear-gradient(180deg,#1c1038,#0d0918 420px,#140a14)}
+:root[data-theme="dark"] :is(.navbar,.suggest,.nav-links){background-color:rgba(23,16,40,.97)}
+@media (min-width:1025px){:root[data-theme="dark"] .nav-links{background:none}}
+:root[data-theme="dark"] .nav-search-input{background:#251a40}
+:root[data-theme="dark"] :is(.suggest button:hover,.suggest button[aria-selected="true"]){background:#2f2150}
+:root[data-theme="dark"] .brand-name{background-image:linear-gradient(90deg,#c4a5ff,#fb7185)}
+.theme-btn{width:38px;padding:0;flex-shrink:0;font-size:1.05rem}
+/* other films and Top 10 picker */
+#otherSection{margin:28px 0}#otherSection h2{margin-bottom:14px}
+.pick{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.pick ol{padding-left:24px}.pick li{margin:4px 0}
+.pick button:not(.btn){font:inherit;color:inherit;background:var(--bg-elevated-hover);border:1px solid var(--border-subtle);border-radius:8px;padding:4px 10px;margin:2px 6px 2px 0;cursor:pointer}
+/* category links */
+#catBar{display:flex;gap:8px;overflow-x:auto;padding:18px 2px 4px}
+#catBar a{flex-shrink:0;padding:8px 16px;border-radius:99px;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);text-decoration:none;font-weight:600;font-size:.86rem}
+#catBar a[aria-current]{background:linear-gradient(135deg,#7c3aed,#e11d48);color:#fff}
+#catSection{margin:18px 0 32px}#catSection h2{margin-bottom:14px}#catStatus{margin:12px 0}
+main.in-cat>:not(#catBar):not(#catSection), .in-cat>.hero,.in-cat>#spotlightSection,.in-cat>#filterSection,.in-cat>#filmGrid,.in-cat>#otherSection,.in-cat>#loadingState,.in-cat>#errorState,.in-cat>#emptyState{display:none!important}
+#recentSection{margin:0 0 24px}#recentSection h2{margin:0 12px 14px 0}#recentGrid{margin-top:12px}
+#searchInput:placeholder-shown{text-overflow:ellipsis}.in-cat>#recentSection{display:none!important}
+#toTop{position:fixed;right:18px;bottom:24px;z-index:55;width:46px;height:46px;padding:0;font-size:1.3rem}
+@media (max-width:1024px){#toTop{bottom:88px}}
+/* cleaner cards and header */
+.placeholder-chip,.source-badge{display:none}
+.poster-placeholder{display:flex;align-items:center;justify-content:center}
+.placeholder-title{font-family:var(--display);font-size:4.5rem;color:rgba(255,255,255,.85)}
+.poster-img{width:100%;height:100%;object-fit:cover}
+.hero{padding:30px 0 12px}
+.hero-title{font-size:clamp(2rem,1.2rem + 3vw,3.2rem)}
+.hero-subtitle{margin-top:6px}
+.top-rank{font-size:3.2rem;opacity:1;color:#e11d48;-webkit-text-stroke:0}
+.card-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
 
   <!-- Floating Liquid Glass Top Bar -->
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="#top" class="brand" id="brandHomeLink" aria-label="ReelVault Home">
         <div class="brand-logo-wrap">
-          <img src="icon128.png" alt="ReelVault Logo" class="brand-logo-img" id="brandLogoImg" />
+          <img src="data:image/png;base64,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" width="40" height="40" alt="ReelVault Logo" class="brand-logo-img" id="brandLogoImg" />
         </div>
         <div class="brand-info">
           <span class="brand-name">ReelVault</span>
@@ -651,6 +716,7 @@
       </div>
 
       <div class="nav-actions">
+        <button type="button" id="themeBtn" class="btn btn-ghost theme-btn"></button>
         <div id="authGuestActions" style="display:flex;align-items:center;gap:8px;">
           <button type="button" id="openSignInBtn" class="btn btn-ghost">Sign In</button>
           <button type="button" id="openJoinBtn" class="btn btn-violet btn-join-desktop">Join Free</button>
@@ -676,11 +742,18 @@
   </header>
 
   <main id="top" class="container">
+    <nav id="catBar" aria-label="Categories"></nav>
+    <section id="catSection" hidden>
+      <h2 class="spotlight-title" id="catTitle"></h2>
+      <div id="catGrid" class="film-grid"></div>
+      <p id="catStatus" role="status"></p>
+      <button type="button" id="catMore" class="btn btn-violet" hidden>Load more</button>
+    </section>
     <section class="hero">
       <div>
         <div class="hero-eyebrow"><span class="hero-dot"></span><span>No Subscriptions &bull; Always Free</span></div>
         <h1 class="hero-title" id="heroTitle">Stream Curated <span>Cinema</span></h1>
-        <p class="hero-subtitle" id="heroSubtitle">Search your connected Google Sheet catalog.</p>
+        <p class="hero-subtitle" id="heroSubtitle">Find a film and press play.</p>
       </div>
       <div class="result-pill"><strong id="filmCount">0</strong><span id="filmCountLabel">films</span></div>
     </section>
@@ -692,6 +765,7 @@
       <div id="spotlightTrack" class="spotlight-track"></div>
     </section>
 
+    <section id="recentSection" hidden><h2 class="spotlight-title">Recently watched</h2> <button type="button" id="recentClear" class="btn btn-ghost">Clear</button><div id="recentGrid" class="film-grid"></div></section>
     <section id="filterSection" class="controls-wrap" aria-label="Filter films">
       <select id="genreFilter" class="field-select"><option value="">All Genres</option></select>
       <select id="yearFilter" class="field-select"><option value="">All Years</option></select>
@@ -720,6 +794,7 @@
     </section>
 
     <section id="filmGrid" class="film-grid" hidden></section>
+    <section id="otherSection" hidden><h2 class="spotlight-title">Other films you may like</h2><div id="otherGrid" class="film-grid"></div></section>
   </main>
 
   <!-- Player Modal -->
@@ -789,6 +864,32 @@
         <button type="button" id="dbCloseBtn" class="modal-close" aria-label="Close database manager">&times;</button>
       </div>
       <div class="auth-body" style="overflow-y:auto;display:flex;flex-direction:column;gap:16px;">
+        <div class="pick">
+          <strong>Edit or remove a film</strong>
+          <input type="search" id="edSearch" class="nav-search-input" placeholder="Search, then press Enter" aria-label="Find a film to edit">
+          <div id="edResults"></div>
+          <input type="text" id="edTitle" class="auth-input" placeholder="Title" aria-label="Title">
+          <input type="url" id="edThumb" class="auth-input" placeholder="Thumbnail image link (https://...)" aria-label="Thumbnail link">
+          <input type="number" id="edViews" class="auth-input" placeholder="Views" min="0" aria-label="Views">
+          <div><button type="button" id="edSave">Save changes</button><button type="button" id="edRemove">Remove film</button></div>
+          <span id="edStatus" role="status"></span>
+        </div>
+        <div class="pick">
+          <strong>Home page films</strong>
+          <input type="search" id="homeSearch" class="nav-search-input" placeholder="Search, then press Enter" aria-label="Find a film for the home page">
+          <div id="homeResults"></div>
+          <ol id="homeList"></ol>
+          <button type="button" id="homeSave" class="btn btn-violet">Save home page</button>
+          <span id="homeStatus" role="status"></span>
+        </div>
+        <div class="pick">
+          <strong>Top 10 films</strong>
+          <input type="search" id="pickSearch" class="nav-search-input" placeholder="Type a title to add it" aria-label="Find a film for the Top 10">
+          <div id="pickResults"></div>
+          <ol id="pickList"></ol>
+          <button type="button" id="pickSave" class="btn btn-violet">Save Top 10</button>
+          <span id="pickStatus" role="status"></span>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
           <label class="btn btn-violet" style="cursor:pointer;">
             Upload CSV
@@ -856,11 +957,11 @@
 
   <script>
     // Hardcoded Google Apps Script Web App URL & Secret Key
-    const API_URL = "https://script.google.com/macros/s/AKfycbxYcClGkiSBqjLxwsqspjC7Av4hUpHHS52LdBXJW2kIW6TTEBDuQsFJOXr5solsZehk/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzQGKNtbCNoMO9jozFTOEtprtbxF6kGQmdjngxhxR2V2SCR_ttwbilQ8VWh4VaAmKzCEw/exec";
         // Paste your OAuth Web client ID here to show the Google button.
     const GOOGLE_CLIENT_ID = "813779089426-o9534k11ol8e512g0sj1nrm1vvbv85dd.apps.googleusercontent.com";
-    const STORAGE_SESSION_KEY = "reelvault_gs_session_v1";
-    const STORAGE_LOCAL_DB_KEY = "reelvault_local_db_v1";
+    const STORAGE_SESSION_KEY = "reelvault_gs_session_v2";
+    const STORAGE_LOCAL_DB_KEY = "reelvault_local_db_v2";
 
     // DOM refs
     const brandLogoImg = document.getElementById("brandLogoImg");
@@ -1023,6 +1124,8 @@
     }
 
     let topLinks = [];
+    let topPicked = false;
+    let homeFilms = [];
 
     // Top 10 uses the server ranking, then fills any gaps with the newest films.
     function renderSpotlight() {
@@ -1030,7 +1133,7 @@
       const top = allFilms.slice().sort((a, b) =>
         rankOf(a) - rankOf(b) || popularity(b) - popularity(a) || getAddedTimestamp(b.added) - getAddedTimestamp(a.added)
       ).slice(0, 10);
-      document.getElementById("topBadge").textContent = topLinks.length || top.some((f) => popularity(f) > 0) ? "Most popular" : "Newest";
+      document.getElementById("topBadge").textContent = topPicked ? "Our picks" : topLinks.length || top.some((f) => popularity(f) > 0) ? "Most popular" : "Newest";
       document.getElementById("topHeading").textContent = "Top " + (top.length || 10);
       spotlightSection.hidden = activeView === "mylist" || top.length === 0 || searchInput.value.trim() !== "";
       spotlightTrack.textContent = "";
@@ -1158,6 +1261,8 @@
     // Link & search helpers
     function parseFilmLink(rawLink) {
       const link = typeof rawLink === "string" ? rawLink.trim() : "";
+      const h = link.match(/^rv:(youtube|drive|other):/);
+      if (h) return { type: h[1], hidden: true, embedUrl: null, posterUrl: null, label: "" };
       const yt = link.match(/(?:youtube\.com\/(?:watch\?.*?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
       if (yt && yt[1]) {
         return {
@@ -1172,7 +1277,7 @@
         return {
           type: "drive",
           embedUrl: "https://drive.google.com/file/d/" + encodeURIComponent(dr[1]) + "/preview",
-          posterUrl: null,
+          posterUrl: "https://drive.google.com/thumbnail?id=" + encodeURIComponent(dr[1]) + "&sz=w640",
           label: "Google Drive"
         };
       }
@@ -1181,6 +1286,7 @@
 
     function normalizeSearchText(str) {
       return String(str || "")
+        .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
         .replace(/\bdr\.?\b/g, "doctor")
         .replace(/\bmr\.?\b/g, "mister")
@@ -1195,7 +1301,7 @@
         .replace(/\bvi\b/g, "6")
         .replace(/\bvii\b/g, "7")
         .replace(/\bviii\b/g, "8")
-        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")
         .replace(/\s+/g, " ")
         .trim();
     }
@@ -1287,7 +1393,10 @@
       const chip = document.createElement("span");
       chip.className = "placeholder-chip"; chip.textContent = sourceInfo.label;
       const text = document.createElement("div");
-      text.className = "placeholder-title"; text.textContent = title || "Untitled Film";
+      text.className = "placeholder-title"; text.textContent = (String(title || "").match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase();
+      text.setAttribute("aria-hidden", "true");
+      const hue = 255 + [...String(title)].reduce((n, c) => (n * 31 + c.codePointAt(0)) % 105, 0);
+      wrap.style.background = `linear-gradient(145deg, hsl(${hue} 65% 46%), hsl(${hue + 25} 60% 22%))`;
       wrap.appendChild(chip); wrap.appendChild(text);
       return wrap;
     }
@@ -1368,9 +1477,10 @@
 
       const posterWrap = document.createElement("div");
       posterWrap.className = "poster-wrap";
-      if (sourceInfo.type === "youtube" && sourceInfo.posterUrl) {
+      const poster = film.thumb || sourceInfo.posterUrl;
+      if (poster) {
         const img = document.createElement("img");
-        img.className = "poster-img"; img.src = sourceInfo.posterUrl; img.alt = title; img.loading = "lazy";
+        img.className = "poster-img"; img.src = poster; img.alt = title; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
         img.addEventListener("error", () => img.replaceWith(createPlaceholderPoster(title, sourceInfo)));
         posterWrap.appendChild(img);
       } else {
@@ -1403,8 +1513,8 @@
       const tEl = document.createElement("h3"); tEl.className = "card-title"; tEl.textContent = title;
       const meta = document.createElement("div"); meta.className = "card-meta";
       if (year) { const yEl = document.createElement("span"); yEl.textContent = year; meta.appendChild(yEl); }
-      if (year && genre) { const dot = document.createElement("span"); dot.className = "meta-dot"; meta.appendChild(dot); }
-      if (genre) { const gEl = document.createElement("span"); gEl.className = "genre-pill"; gEl.textContent = genre; meta.appendChild(gEl); }
+      if (year && genre && !/^https?:/i.test(genre)) { const dot = document.createElement("span"); dot.className = "meta-dot"; meta.appendChild(dot); }
+      if (genre && !/^https?:/i.test(genre)) { const gEl = document.createElement("span"); gEl.className = "genre-pill"; gEl.textContent = genre; meta.appendChild(gEl); }
       body.appendChild(tEl); body.appendChild(meta);
       actionEl.appendChild(posterWrap); actionEl.appendChild(body);
       card.appendChild(actionEl);
@@ -1439,7 +1549,7 @@
       const pages = isHomepageDefault ? 1 : Math.max(1, Math.ceil(total / PAGE_SIZE));
       currentPage = Math.min(currentPage, pages);
       const start = (currentPage - 1) * PAGE_SIZE;
-      const slice = isHomepageDefault ? films.slice(0, 10) : films.slice(start, start + PAGE_SIZE);
+      const slice = isHomepageDefault ? (homeFilms.length ? homeFilms : films.slice(0, 10)) : films.slice(start, start + PAGE_SIZE);
       slice.forEach((f, i) => frag.appendChild(createFilmCard(f, i)));
       if (!isHomepageDefault && (pages > 1 || moreOnServer)) frag.appendChild(createPager(pages, moreOnServer && filtering));
       filmGrid.appendChild(frag);
@@ -1569,7 +1679,7 @@
         else refreshWishlistFromServer();
       } else {
         heroTitle.textContent = view === "top2026" ? "2026 Releases" : view === "classics" ? "Free Public-Domain Classics" : "Stream Curated Cinema";
-        heroSubtitle.textContent = "Search your connected Google Sheet catalog.";
+        heroSubtitle.textContent = "Find a film and press play.";
       }
       applyFilters();
     }
@@ -1623,6 +1733,8 @@
       try { localStorage.setItem(STORAGE_LOCAL_DB_KEY, JSON.stringify(allFilms)); } catch {}
     }
 
+    const searchCache = new Map();
+
     async function searchBackend(query) {
       const q = String(query || "").trim();
       const seq = ++searchSeq;
@@ -1631,7 +1743,10 @@
       try {
         const payload = { action: "search", query: q };
         if (currentUser && currentUser.token && currentUser.token !== "local-admin") payload.token = currentUser.token;
-        const data = await apiCall(payload);
+        const key = JSON.stringify(payload);
+        const hit = searchCache.get(key);
+        const data = hit && Date.now() - hit.at < 300000 ? hit.data : await apiCall(payload);
+        if (data !== (hit && hit.data)) searchCache.set(key, { data, at: Date.now() });
         if (seq !== searchSeq) return; // a newer search has started
         const films = Array.isArray(data.films) ? data.films : [];
         serverHits = { query: q, links: new Set(), order: [], offset: films.length, total: data.total || films.length };
@@ -1708,7 +1823,9 @@
       try {
         const data = await apiCall({ action: "top" });
         topLinks = data.films.map((f) => String(f.link || "").trim());
-        mergeFilms(data.films);
+        topPicked = !!data.picked;
+        homeFilms = data.home || [];
+        mergeFilms(data.films.concat(homeFilms));
       } catch {} // the newest films stay in the Top 10
 
       // 3. If a user is signed in to Apps Script, refresh their synced watchlist
@@ -2132,6 +2249,421 @@
       box.textContent = err.message;
     }
   });
+})();
+</script>
+<script>
+// Search suggestions, Enter to search, "/" to focus
+(() => {
+  const list = document.createElement("div");
+  list.className = "suggest"; list.setAttribute("role", "listbox"); list.hidden = true;
+  searchInput.parentElement.appendChild(list);
+  searchInput.placeholder = "Search title, genre or year ( / )";
+  let active = -1;
+  const close = () => { list.hidden = true; active = -1; };
+  const run = (text) => {
+    searchInput.value = text; close(); clearTimeout(searchTimer);
+    applyFilters(); searchBackend(text);
+    document.getElementById("filterSection").scrollIntoView({ behavior: "smooth" });
+  };
+  const show = () => {
+    const q = searchInput.value.trim();
+    active = -1; list.textContent = "";
+    if (q) allFilms.map((f) => [getSearchScore(f, q), f]).filter((x) => x[0] > 0)
+      .sort((a, b) => b[0] - a[0]).slice(0, 6).forEach(([, f]) => {
+        const item = document.createElement("button");
+        item.type = "button"; item.setAttribute("role", "option");
+        item.textContent = f.title || "Untitled Film";
+        const info = document.createElement("small");
+        info.textContent = [f.year, f.category || f.genre, f.quality].filter(Boolean).join(", ");
+        item.appendChild(info);
+        item.addEventListener("click", () => run(f.title || q));
+        list.appendChild(item);
+      });
+    list.hidden = !list.childElementCount;
+  };
+  searchInput.addEventListener("input", show);
+  searchInput.addEventListener("focus", show);
+  searchInput.addEventListener("keydown", (e) => {
+    const items = list.children;
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !list.hidden) {
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : active < 0 ? 0 : -1) + items.length) % items.length;
+      [...items].forEach((el, i) => el.setAttribute("aria-selected", i === active));
+    } else if (e.key === "Enter" && !e.isComposing) {
+      e.preventDefault();
+      if (!list.hidden && active >= 0) items[active].click(); else run(searchInput.value);
+    } else if (e.key === "Escape") close();
+  });
+  document.addEventListener("click", (e) => { if (!searchInput.parentElement.contains(e.target)) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); searchInput.focus(); }
+  });
+})();
+</script>
+<script>
+(() => {
+  const btn = document.getElementById("themeBtn"), root = document.documentElement;
+  const paint = () => {
+    const dark = root.dataset.theme === "dark";
+    btn.textContent = dark ? "\u2600\uFE0F" : "\uD83C\uDF19";
+    btn.title = dark ? "Switch to light mode" : "Switch to dark mode";
+    btn.setAttribute("aria-label", btn.title);
+  };
+  btn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("rv-theme", root.dataset.theme); } catch {}
+    paint();
+  });
+  paint();
+})();
+</script>
+<script>
+// Auto-scrolling Top 10
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let paused = false;
+  ["pointerenter", "focusin", "touchstart"].forEach((t) => spotlightTrack.addEventListener(t, () => paused = true, { passive: true }));
+  ["pointerleave", "focusout", "touchend"].forEach((t) => spotlightTrack.addEventListener(t, () => paused = false));
+  setInterval(() => {
+    const card = spotlightTrack.firstElementChild;
+    if (paused || document.hidden || spotlightSection.hidden || !card) return;
+    const end = spotlightTrack.scrollLeft + spotlightTrack.clientWidth >= spotlightTrack.scrollWidth - 5;
+    spotlightTrack.scrollTo({ left: end ? 0 : spotlightTrack.scrollLeft + card.offsetWidth + 14, behavior: "smooth" });
+  }, 2500);
+})();
+
+// While searching, suggest other films below the results
+(() => {
+  const section = document.getElementById("otherSection"), grid = document.getElementById("otherGrid");
+  const update = () => {
+    const q = searchInput.value.trim();
+    grid.textContent = "";
+    if (q) {
+      const shown = new Set(currentFilteredFilms.map(linkOf));
+      const genres = new Set(currentFilteredFilms.slice(0, 20).map((f) => f.category || f.genre).filter(Boolean));
+      const rest = allFilms.filter((f) => !shown.has(linkOf(f)));
+      const same = rest.filter((f) => genres.has(f.category || f.genre));
+      (same.length >= 8 ? same : rest).slice().sort(() => Math.random() - 0.5).slice(0, 8)
+        .forEach((f, i) => grid.appendChild(createFilmCard(f, i)));
+    }
+    section.hidden = !grid.childElementCount;
+  };
+  let timer;
+  new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(update, 300); })
+    .observe(filmGrid, { childList: true, attributes: true });
+})();
+
+// Admin: choose the Top 10
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let picks = [];
+  const button = (text, run) => {
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: text });
+    b.addEventListener("click", run);
+    return b;
+  };
+  const draw = () => {
+    $("pickList").replaceChildren(...picks.map((f, i) => {
+      const li = document.createElement("li");
+      li.append((f.title || "Untitled Film") + " ",
+        button("Up", () => { if (i) { picks.splice(i - 1, 0, picks.splice(i, 1)[0]); draw(); } }),
+        button("Remove", () => { picks.splice(i, 1); draw(); }));
+      return li;
+    }));
+  };
+  dropdownAdminDbBtn.addEventListener("click", () => {
+    picks = topPicked ? topLinks.map((l) => allFilms.find((f) => linkOf(f) === l)).filter(Boolean) : [];
+    $("pickStatus").textContent = "";
+    draw();
+  });
+  $("pickSearch").addEventListener("input", (e) => {
+    const q = e.target.value.trim();
+    const found = q.length < 2 ? [] : allFilms.filter((f) => matchesSmartSearch(f, q) && !picks.includes(f)).slice(0, 6);
+    $("pickResults").replaceChildren(...found.map((f) => button("Add " + (f.title || "Untitled Film"), () => {
+      if (picks.length >= 10) { $("pickStatus").textContent = "Remove a film first. The list holds 10."; return; }
+      picks.push(f); e.target.value = ""; $("pickResults").replaceChildren(); draw();
+    })));
+  });
+  $("pickSave").addEventListener("click", async () => {
+    $("pickStatus").textContent = "Saving...";
+    try {
+      const films = picks.map((f) => ({ title: f.title, link: linkOf(f), year: f.year, category: f.category || f.genre, quality: f.quality }));
+      const res = await apiCall({ action: "setTop", token: currentUser.token, films });
+      if (!res.saved) throw new Error("Update Code.gs first, then save again.");
+      topLinks = picks.map(linkOf); topPicked = picks.length > 0;
+      renderSpotlight();
+      $("pickStatus").textContent = "Top 10 saved for all visitors.";
+    } catch (err) {
+      $("pickStatus").textContent = "Not saved. " + err.message;
+    }
+  });
+})();
+</script>
+<script>
+// Category pages: #movies, #tv-shows and so on. The films come from Code.gs.
+(() => {
+  const cats = { movies: ["film", "Movies"], "tv-shows": ["drive_tv", "TV shows"], "youtube-shows": ["yt_tv", "YouTube shows"],
+    cartoons: ["drive_cartoon", "Cartoons"], "youtube-cartoons": ["yt_cartoon", "YouTube cartoons"],
+    "short-films": ["short_film_or_clip", "Short films"], news: ["news", "News"] };
+  const $ = (id) => document.getElementById(id);
+  const bar = $("catBar"), section = $("catSection"), grid = $("catGrid"), status = $("catStatus"), more = $("catMore");
+  const links = Object.entries(cats).map(([slug, [, name]]) => {
+    const a = Object.assign(document.createElement("a"), { href: "#" + slug, textContent: name });
+    bar.appendChild(a);
+    return a;
+  });
+  let current = null, offset = 0, run = 0;
+  async function load() {
+    const mine = run, cat = current;
+    more.hidden = true; status.textContent = "Loading...";
+    try {
+      const payload = { action: "search", query: "", category: cats[cat][0], offset };
+      if (currentUser && currentUser.token !== "local-admin") payload.token = currentUser.token;
+      const data = await apiCall(payload);
+      if (mine !== run) return;
+      data.films.forEach((f, i) => grid.appendChild(createFilmCard(f, i)));
+      offset += data.films.length;
+      status.textContent = offset ? "Showing " + offset + " of " + data.total : "No films in this category yet.";
+      more.textContent = "Load more";
+      more.hidden = !data.films.length || offset >= data.total;
+    } catch (err) {
+      if (mine !== run) return;
+      status.textContent = err.message;
+      more.textContent = "Try again"; more.hidden = false;
+    }
+  }
+  function route() {
+    const slug = location.hash.slice(1);
+    const next = Object.prototype.hasOwnProperty.call(cats, slug) ? slug : null;
+    links.forEach((a) => a.hash === "#" + next ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    bar.parentElement.classList.toggle("in-cat", !!next);
+    section.hidden = !next;
+    if (next === current) return;
+    current = next; offset = 0; run++; grid.textContent = "";
+    if (next) { $("catTitle").textContent = cats[next][1]; load(); }
+  }
+  const leave = () => { if (current) { history.replaceState(null, "", location.pathname + location.search); route(); } };
+  more.addEventListener("click", load);
+  searchInput.addEventListener("input", leave);
+  navLinks.forEach((l) => l.addEventListener("click", leave));
+  addEventListener("hashchange", route);
+  route();
+})();
+</script>
+<script>
+// Viewers: block the easy ways to copy links. Admins are not restricted.
+(() => {
+  const viewer = () => !(currentUser && currentUser.admin);
+  const typing = (e) => e.target.closest && e.target.closest("input, textarea");
+  ["contextmenu", "dragstart", "copy"].forEach((type) => document.addEventListener(type, (e) => {
+    if (viewer() && !typing(e)) e.preventDefault();
+  }));
+  document.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
+    if (viewer() && (k === "f12" || (mod && (k === "u" || k === "s")) || (mod && (e.shiftKey || e.altKey) && ["i", "j", "c"].includes(k)))) e.preventDefault();
+  });
+  // Stop the YouTube and Drive players from opening the video in a new tab.
+  const lock = (frame) => {
+    if (viewer() && !frame.hasAttribute("sandbox")) {
+      frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
+      frame.setAttribute("allowfullscreen", "");
+      if (frame.getAttribute("src")) frame.src = frame.getAttribute("src");
+    } else if (!viewer()) frame.removeAttribute("sandbox");
+  };
+  new MutationObserver(() => document.querySelectorAll("iframe[src*='youtube.com/embed'], iframe[src*='drive.google.com']").forEach(lock))
+    .observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["src"] });
+})();
+</script>
+<script>
+// Hidden links: ask the server for the real one only when Play is pressed.
+(() => {
+  const openPlayer = openPlayerModal;
+  openPlayerModal = async (film, info) => {
+    if (!info.hidden) return openPlayer(film, info);
+    const tab = info.type === "other" ? window.open("about:blank") : null;
+    try {
+      const { link } = await apiCall({ action: "play", link: film.link });
+      if (tab) { tab.opener = null; tab.location = link; }
+      else openPlayer(Object.assign({}, film, { link }), parseFilmLink(link));
+    } catch (err) {
+      if (tab) tab.close();
+      showToast(err.message);
+    }
+  };
+  // Clear film lists saved in the browser when switching between viewer and admin.
+  const check = () => {
+    const mode = currentUser && currentUser.admin ? "admin" : "viewer";
+    try {
+      if (localStorage.getItem("rv-mode") === mode) return;
+      localStorage.setItem("rv-mode", mode);
+      localStorage.removeItem(STORAGE_LOCAL_DB_KEY);
+      location.reload();
+    } catch {}
+  };
+  const render = renderAuthUI;
+  renderAuthUI = () => { render(); check(); };
+  check();
+})();
+</script>
+<script>
+// Viewers: grey out and lock the page while developer tools are open.
+(() => {
+  let locked = false, note;
+  const set = (on) => {
+    if (on === locked) return;
+    locked = on;
+    if (on) closePlayerModal();
+    [...document.body.children].forEach((el) => el.inert = on);
+    document.body.style.filter = on ? "grayscale(1) brightness(.55)" : "";
+    if (!on) return note.remove();
+    note = document.createElement("div");
+    note.setAttribute("role", "alert");
+    note.textContent = "Close developer tools to keep watching.";
+    note.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:1.4rem;font-weight:700;color:#fff;background:rgba(0,0,0,.6)";
+    document.body.appendChild(note);
+  };
+  setInterval(() => {
+    if (currentUser && currentUser.admin) return set(false);
+    if (document.hidden) return;
+    // This line only pauses the browser when developer tools are open.
+    const start = performance.now();
+    debugger;
+    set(performance.now() - start > 100);
+  }, 1500);
+})();
+</script>
+<script>
+// Speed: reuse loaded results, and don't redo the same text work for every film.
+(() => {
+  const memo = (fn) => {
+    const seen = new Map();
+    return (value) => {
+      let out = seen.get(value);
+      if (out === undefined) { out = fn(value); if (seen.size > 100000) seen.clear(); seen.set(value, out); }
+      return out;
+    };
+  };
+  parseFilmLink = memo(parseFilmLink);
+  normalizeSearchText = memo(normalizeSearchText);
+
+  const call = apiCall, saved = new Map(), LIFE = 600000;
+  apiCall = async (payload) => {
+    if (!["search", "top"].includes(payload.action)) {
+      if (["remove", "setTop", "organize", "editFilm"].includes(payload.action) || !payload.action) {
+        saved.clear();
+        try { Object.keys(sessionStorage).filter((k) => k.startsWith("rv2:")).forEach((k) => sessionStorage.removeItem(k)); } catch {}
+      }
+      return call(payload);
+    }
+    const key = "rv2:" + JSON.stringify(payload);
+    let hit = saved.get(key);
+    if (!hit) try { hit = JSON.parse(sessionStorage.getItem(key)); } catch {}
+    if (hit && Date.now() - hit.at < LIFE) return structuredClone(hit.data);
+    const data = await call(payload);
+    const entry = { at: Date.now(), data: structuredClone(data) };
+    saved.set(key, entry);
+    try { sessionStorage.setItem(key, JSON.stringify(entry)); } catch {}
+    return data;
+  };
+})();
+</script>
+<script>
+// Admin: edit or remove films, and choose the home page films.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const button = (text, run) => {
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: text });
+    b.addEventListener("click", run);
+    return b;
+  };
+  // Search the whole database when Enter is pressed.
+  const finder = (input, out, status, choose) => $(input).addEventListener("keydown", async (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    $(status).textContent = "Searching...";
+    try {
+      const { films } = await apiCall({ action: "search", query: e.target.value.trim(), token: currentUser.token });
+      $(out).replaceChildren(...films.slice(0, 8).map((f) => button(f.title, () => { choose(f); $(out).replaceChildren(); })));
+      $(status).textContent = films.length ? "" : "No films found.";
+    } catch (err) { $(status).textContent = err.message; }
+  });
+
+  let film = null;
+  finder("edSearch", "edResults", "edStatus", (f) => {
+    film = f; $("edTitle").value = f.title; $("edThumb").value = f.thumb || ""; $("edViews").value = f.views || 0;
+  });
+  const change = async (payload, done, apply) => {
+    if (!film) { $("edStatus").textContent = "Search and pick a film first."; return; }
+    $("edStatus").textContent = "Saving...";
+    try {
+      await apiCall(Object.assign({ token: currentUser.token, link: linkOf(film) }, payload));
+      apply();
+      $("edStatus").textContent = done;
+    } catch (err) { $("edStatus").textContent = err.message; }
+  };
+  $("edSave").addEventListener("click", () => {
+    const values = { title: $("edTitle").value.trim(), thumb: $("edThumb").value.trim(), views: $("edViews").value };
+    change(Object.assign({ action: "editFilm" }, values), "Saved.", () => mergeFilms([Object.assign(film, values)]));
+  });
+  $("edRemove").addEventListener("click", () => {
+    if (!film || !confirm("Remove “" + film.title + "” from the site?")) return;
+    change({ action: "remove" }, "Removed.", () => {
+      const gone = linkOf(film); film = null;
+      loadFilmArray(allFilms.filter((f) => linkOf(f) !== gone));
+      try { localStorage.setItem(STORAGE_LOCAL_DB_KEY, JSON.stringify(allFilms)); } catch {}
+    });
+  });
+
+  let picks = [];
+  const draw = () => $("homeList").replaceChildren(...picks.map((f, i) => {
+    const li = document.createElement("li");
+    li.append(f.title + " ", button("Remove", () => { picks.splice(i, 1); draw(); }));
+    return li;
+  }));
+  dropdownAdminDbBtn.addEventListener("click", () => { picks = homeFilms.slice(); draw(); });
+  finder("homeSearch", "homeResults", "homeStatus", (f) => {
+    if (picks.length < 24 && !picks.some((p) => linkOf(p) === linkOf(f))) { picks.push(f); draw(); }
+  });
+  $("homeSave").addEventListener("click", async () => {
+    $("homeStatus").textContent = "Saving...";
+    try {
+      await apiCall({ action: "setTop", list: "home", token: currentUser.token, films: picks.map((f) => ({ link: linkOf(f) })) });
+      homeFilms = picks.slice(); mergeFilms(homeFilms); applyFilters();
+      $("homeStatus").textContent = "Home page saved.";
+    } catch (err) { $("homeStatus").textContent = err.message; }
+  });
+})();
+</script>
+<script>
+// Recently watched (saved in this browser) and a back-to-top button
+(() => {
+  const section = document.getElementById("recentSection"), grid = document.getElementById("recentGrid");
+  const key = () => "rv-recent2-" + (currentUser && currentUser.admin ? "admin" : "viewer");
+  const read = () => { try { return JSON.parse(localStorage.getItem(key())) || []; } catch { return []; } };
+  const draw = () => {
+    const films = read();
+    grid.textContent = "";
+    films.forEach((f, i) => grid.appendChild(createFilmCard(f, i)));
+    section.hidden = !films.length || !!searchInput.value.trim();
+  };
+  const open = openPlayerModal;
+  openPlayerModal = (film, info) => {
+    try { localStorage.setItem(key(), JSON.stringify([film, ...read().filter((f) => linkOf(f) !== linkOf(film))].slice(0, 4))); } catch {}
+    draw();
+    return open(film, info);
+  };
+  document.getElementById("recentClear").addEventListener("click", () => {
+    try { localStorage.removeItem(key()); } catch {}
+    draw();
+  });
+  searchInput.addEventListener("input", () => section.hidden = !grid.childElementCount || !!searchInput.value.trim());
+  draw();
+
+  const top = Object.assign(document.createElement("button"), { type: "button", id: "toTop", className: "btn btn-violet", textContent: "↑", hidden: true });
+  top.setAttribute("aria-label", "Back to top");
+  top.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+  document.body.appendChild(top);
+  addEventListener("scroll", () => top.hidden = scrollY < 600, { passive: true });
 })();
 </script>
 </body>
