@@ -1853,158 +1853,6 @@
           ext === "mpd" ? "dash" :
           /^(mp3|m4a|aac|ogg|wav|flac)$/.test(ext) ? "audio" : "video";
         return { ...plain, type, url: link, label: ext ? ext.toUpperCase() : "Video" };
-      populateSelect(genreFilter, "All Genres", genres, false);
-      populateSelect(yearFilter, "All Years", years, true);
-      populateSelect(qualityFilter, "All Qualities", qualities, false);
-    }
-
-    function createPlaceholderPoster(title, sourceInfo) {
-      const wrap = document.createElement("div");
-      wrap.className = "poster-placeholder";
-      const chip = document.createElement("span");
-      chip.className = "placeholder-chip"; chip.textContent = sourceInfo.label;
-      const text = document.createElement("div");
-      text.className = "placeholder-title"; text.textContent = (String(title || "").match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase();
-      text.setAttribute("aria-hidden", "true");
-      const hue = 255 + [...String(title)].reduce((n, c) => (n * 31 + c.codePointAt(0)) % 105, 0);
-      wrap.style.background = `linear-gradient(145deg, hsl(${hue} 65% 46%), hsl(${hue + 25} 60% 22%))`;
-      wrap.appendChild(chip); wrap.appendChild(text);
-      return wrap;
-    }
-
-    function updateBookmarkSvg(btnEl, isSaved) {
-      while (btnEl.firstChild) btnEl.removeChild(btnEl.firstChild);
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(svgNS, "svg");
-      svg.setAttribute("viewBox", "0 0 24 24");
-      svg.setAttribute("fill", isSaved ? "currentColor" : "none");
-      svg.setAttribute("stroke", "currentColor");
-      svg.setAttribute("stroke-width", "2");
-      const path = document.createElementNS(svgNS, "path");
-      path.setAttribute("d", "m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z");
-      svg.appendChild(path); btnEl.appendChild(svg);
-    }
-
-    async function toggleWatchlist(film, btnEl) {
-      if (!currentUser || !currentUser.token) {
-        showToast("Sign in free to save films to My Watchlist.");
-        openAuthModal("signin");
-        return;
-      }
-      const link = String(film.link || "").trim();
-      const title = film.title ? String(film.title) : "Film";
-      if (currentUser.token === "local-admin") {
-        const had = watchlistLinks.has(link);
-        if (had) watchlistLinks.delete(link); else watchlistLinks.add(link);
-        btnEl.classList.toggle("is-saved", !had);
-        updateBookmarkSvg(btnEl, !had);
-        updateNavSavedCount();
-        showToast((had ? "Removed from" : "Saved to") + " Watchlist: " + title);
-        return;
-      }
-      try {
-        const res = await apiCall({ action: "heart", token: currentUser.token, link });
-        if (res.hearted) watchlistLinks.add(link); else watchlistLinks.delete(link);
-        btnEl.classList.toggle("is-saved", res.hearted);
-        updateBookmarkSvg(btnEl, res.hearted);
-        updateNavSavedCount();
-        showToast((res.hearted ? "Saved to" : "Removed from") + " Watchlist: " + title);
-        if (activeView === "mylist") refreshWishlistFromServer();
-      } catch (err) {
-        showToast(err.message || "Could not update watchlist.");
-      }
-    }
-
-    function createFilmCard(film, index) {
-      const title = film.title ? String(film.title) : "Untitled Film";
-      const year = film.year !== undefined && film.year !== null ? String(film.year).trim() : "";
-      const genre = (film.category || film.genre) ? String(film.category || film.genre).trim() : "";
-      const quality = film.quality ? String(film.quality).trim() : "";
-      const link = film.link ? String(film.link).trim() : "";
-      const sourceInfo = parseFilmLink(link);
-      const isExternal = sourceInfo.type === "external";
-      const isSaved = watchlistLinks.has(link);
-
-      const card = document.createElement("article");
-      card.className = "film-card";
-      card.style.setProperty("--delay", Math.min(index * 40, 400) + "ms");
-
-      const bm = document.createElement("button");
-      bm.type = "button";
-      bm.className = "bookmark-btn" + (isSaved ? " is-saved" : "");
-      updateBookmarkSvg(bm, isSaved);
-      bm.addEventListener("click", (e) => { e.stopPropagation(); e.preventDefault(); toggleWatchlist(film, bm); });
-      card.appendChild(bm);
-
-      const actionEl = isExternal ? document.createElement("a") : document.createElement("button");
-      actionEl.className = "card-action-link";
-      if (isExternal) {
-        if (/^https?:\/\//i.test(link)) actionEl.href = link;
-        actionEl.target = "_blank"; actionEl.rel = "noopener noreferrer";
-      } else {
-        actionEl.type = "button";
-        actionEl.addEventListener("click", () => openPlayerModal(film, sourceInfo));
-      }
-
-      const posterWrap = document.createElement("div");
-      posterWrap.className = "poster-wrap";
-      const poster = film.thumb || sourceInfo.posterUrl;
-      if (poster) {
-        const img = document.createElement("img");
-        img.className = "poster-img"; img.src = poster; img.alt = title; img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
-        img.addEventListener("error", () => img.replaceWith(createPlaceholderPoster(title, sourceInfo)));
-        posterWrap.appendChild(img);
-      } else {
-        posterWrap.appendChild(createPlaceholderPoster(title, sourceInfo));
-      }
-
-      const overlay = document.createElement("div"); overlay.className = "poster-overlay";
-      const orb = document.createElement("div"); orb.className = "play-orb" + (isExternal ? " is-external" : "");
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(svgNS, "svg"); svg.setAttribute("viewBox", "0 0 24 24");
-      if (isExternal) {
-        const p = document.createElementNS(svgNS, "path"); p.setAttribute("d", "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6");
-        const l = document.createElementNS(svgNS, "line"); l.setAttribute("x1", "10"); l.setAttribute("y1", "14"); l.setAttribute("x2", "21"); l.setAttribute("y2", "3");
-        svg.appendChild(p); svg.appendChild(l);
-      } else {
-        const p = document.createElementNS(svgNS, "path"); p.setAttribute("d", "M8 5v14l11-7z");
-        svg.appendChild(p);
-      }
-      orb.appendChild(svg); overlay.appendChild(orb); posterWrap.appendChild(overlay);
-
-      if (quality) {
-        const qb = document.createElement("span"); qb.className = "quality-badge"; qb.textContent = quality;
-        posterWrap.appendChild(qb);
-      }
-      const sb = document.createElement("span"); sb.className = "source-badge";
-      sb.textContent = isExternal ? "Opens in new tab ↗" : sourceInfo.label;
-      posterWrap.appendChild(sb);
-
-      const body = document.createElement("div"); body.className = "card-body";
-      const tEl = document.createElement("h3"); tEl.className = "card-title"; tEl.textContent = title;
-      const meta = document.createElement("div"); meta.className = "card-meta";
-      if (year) { const yEl = document.createElement("span"); yEl.textContent = year; meta.appendChild(yEl); }
-      if (year && genre && !/^https?:/i.test(genre)) { const dot = document.createElement("span"); dot.className = "meta-dot"; meta.appendChild(dot); }
-      if (genre && !/^https?:/i.test(genre)) { const gEl = document.createElement("span"); gEl.className = "genre-pill"; gEl.textContent = genre; meta.appendChild(gEl); }
-      body.appendChild(tEl); body.appendChild(meta);
-      actionEl.appendChild(posterWrap); actionEl.appendChild(body);
-      card.appendChild(actionEl);
-      return card;
-    }
-
-    // Same title, year, category and source count as one movie. Keeps the copy with a thumbnail or most qualities.
-    function uniqueFilms(list) {
-      const best = new Map();
-      const worth = (f) => (watchlistLinks.has(linkOf(f)) ? 100 : 0) + (f.thumb ? 10 : 0) + (f.qualities || []).length;
-      list.forEach((f) => {
-        const name = String(f.title || "").toLowerCase()
-          .replace(/\.(mp4|mkv|avi|mov|webm|m4v)\b|\b(360|480|540|720|1080|2160)\s*[pi]\b|\b(full\s*hd|fhd|uhd|hd|sd|4k)\b/g, " ")
-          .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
-        // Titles such as "Episode 5" are too general to merge.
-        const real = /\p{L}{2}/u.test(name.replace(/\b(episode|ep|part|video|untitled)\b/g, ""));
-        const key = real ? [name, f.year || "", f.mediaCategory || "", /^(youtube|drive)$/.test(parseFilmLink(f.link).type) ? parseFilmLink(f.link).type : "other"].join("|") : linkOf(f);
-        const old = best.get(key);
-        if (!old || worth(f) > worth(old)) best.set(key, f);
       });
 
       const normalizeSearchText = memoize((str) =>
@@ -2141,13 +1989,6 @@
         }
         return [...byKey.values()];
       }
-    function loadFilms() {
-      let localDb = [];
-      try { localDb = JSON.parse(localStorage.getItem(STORAGE_LOCAL_DB_KEY) || "[]"); } catch { localDb = []; }
-      if (!Array.isArray(localDb)) localDb = [];
-      if (currentUser && currentUser.admin) localDb = localDb.filter((f) => !linkOf(f).startsWith("rv:"));
-      loadFilmArray(localDb);
-    }
 
       function syncBookmarkButtons() {
         document.querySelectorAll(".bookmark-btn[data-link]").forEach((btn) => {
@@ -2169,8 +2010,6 @@
         userDropdown.classList.remove("is-open");
         userMenuTrigger.setAttribute("aria-expanded", "false");
       }
-      const topRequest = apiCall({ action: "top", token: currentUser && currentUser.token !== "local-admin" ? currentUser.token : undefined });
-      topRequest.catch(() => {});
 
       function syncViewerMode(reloadingSession = false) {
         const mode = isAdmin() ? "admin" : "viewer";
