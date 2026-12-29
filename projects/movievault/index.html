@@ -1562,7 +1562,7 @@ button,a{touch-action:manipulation}
           .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
         // Titles such as "Episode 5" are too general to merge.
         const real = /\p{L}{2}/u.test(name.replace(/\b(episode|ep|part|video|untitled)\b/g, ""));
-        const key = real ? [name, f.year || "", f.mediaCategory || "", parseFilmLink(f.link).type].join("|") : linkOf(f);
+        const key = real ? [name, f.year || "", f.mediaCategory || "", /^(youtube|drive)$/.test(parseFilmLink(f.link).type) ? parseFilmLink(f.link).type : "other"].join("|") : linkOf(f);
         const old = best.get(key);
         if (!old || worth(f) > worth(old)) best.set(key, f);
       });
@@ -1984,7 +1984,9 @@ button,a{touch-action:manipulation}
     function loadFilms() {
       let localDb = [];
       try { localDb = JSON.parse(localStorage.getItem(STORAGE_LOCAL_DB_KEY) || "[]"); } catch { localDb = []; }
-      loadFilmArray(Array.isArray(localDb) ? localDb : []);
+      if (!Array.isArray(localDb)) localDb = [];
+      if (currentUser && currentUser.admin) localDb = localDb.filter((f) => !linkOf(f).startsWith("rv:"));
+      loadFilmArray(localDb);
     }
 
     async function syncDatabaseOnLoad() {
@@ -1995,7 +1997,7 @@ button,a{touch-action:manipulation}
         return;
       }
 
-      const topRequest = apiCall({ action: "top" });
+      const topRequest = apiCall({ action: "top", token: currentUser && currentUser.token !== "local-admin" ? currentUser.token : undefined });
       topRequest.catch(() => {});
 
       // 2. Pull recent films from the Google Sheet and merge them in
