@@ -1091,6 +1091,12 @@
         };
         load(sharp, small !== sharp ? small : "");
       }
+      // if films never arrive, do not leave the empty poster box there
+      setTimeout(() => {
+        const skel = featuredBanner.querySelector(".pf-hero-skel");
+        if (skel) { skel.remove(); renderSpotlight(); updateHomeBlocksVisibility(); }
+      }, 15000);
+
       function renderFeaturedBanner(films) {
         heroFilms = films;
         if (!films.length) {
@@ -1109,6 +1115,7 @@
       }, 5000);
 
       function renderSpotlight() {
+        if (!allFilms.length && featuredBanner.querySelector(".pf-hero-skel")) return; // still loading
         const rankOf = (f) => {
           let i = topLinks.indexOf(linkOf(f));
           if (i < 0) i = topKeys.indexOf(filmDedupKey(f));
@@ -2045,17 +2052,26 @@
       catMore.addEventListener("click", loadCategoryBatch);
       addEventListener("hashchange", routeCategory);
 
+      const placeholders = () => Array.from({ length: 6 }, () => {
+        const el = document.createElement("div");
+        el.className = "film-card pf-skel";
+        el.setAttribute("aria-hidden", "true");
+        el.innerHTML = '<div class="poster-wrap shimmer"></div><div class="card-body"><div class="card-title">&nbsp;</div><div class="card-meta"><span>&nbsp;</span></div></div>';
+        return el;
+      });
+      if (!spotlightTrack.childElementCount) spotlightTrack.append(...placeholders());
+
       // Homepage Category Shelves (with Retry on temporary network failure)
       (() => {
         const loadShelf = async (section, category) => {
           const track = section.querySelector(".shelf-track");
-          track.textContent = "";
+          track.replaceChildren(...placeholders());
           try {
             const payload = { action: "search", query: "", category };
             if (currentUser && currentUser.token) payload.token = currentUser.token;
             const { films } = await apiCall(payload);
             if (!films || !films.length) return section.remove();
-            uniqueFilms(films).slice(0, 14).forEach((f) => track.appendChild(createFilmCard(f)));
+            track.replaceChildren(...uniqueFilms(films).slice(0, 14).map((f) => createFilmCard(f)));
           } catch {
             const wrap = document.createElement("div");
             wrap.className = "shelf-retry";
@@ -2089,6 +2105,7 @@
           section.dataset.category = category;
           section.innerHTML =
             '<header><h2 class="spotlight-title">' + name + '</h2><a href="#' + slug + '">See all</a></header><div class="shelf-track"></div>';
+          section.querySelector(".shelf-track").append(...placeholders());
           shelvesContainer.appendChild(section);
           watcher.observe(section);
         });
@@ -3043,8 +3060,8 @@
             if (!e.isIntersecting) return;
             seen.unobserve(e.target);
             e.target.animate(
-              [{ opacity: 0, translate: "0 56px", scale: "0.92" }, { opacity: 1, translate: "0 0", scale: "1" }],
-              { duration: 800, delay: Math.min(n++, 6) * 80, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+              [{ opacity: 0 }, { opacity: 1 }],
+              { duration: 450, delay: Math.min(n++, 6) * 40, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
           });
         });
         const watch = (root) => root.querySelectorAll(".film-card, .shelf header, .spotlight-header").forEach((el) => seen.observe(el));
