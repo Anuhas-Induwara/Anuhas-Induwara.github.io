@@ -1520,3 +1520,8 @@ html, * { scrollbar-width: none; }
 ::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 .player-error small { flex-basis: 100%; max-width: 640px; margin: 0 auto; color: #a1a1a6; overflow-wrap: anywhere; user-select: text; }
+
+/* Big poster: show the whole film name, centred, never "..." */
+#featured > div { left: 0; right: 0; width: 100%; margin: 0 auto; padding-inline: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+#featured h2 { display: block; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; width: 100%; max-width: 900px; margin-inline: auto; text-align: center; line-height: 1.12; font-size: clamp(1.25rem, 0.8rem + 2.6vw, 3.4rem); }
+#featured h2.long-name { font-size: clamp(0.95rem, 0.7rem + 1.5vw, 2.3rem); }
