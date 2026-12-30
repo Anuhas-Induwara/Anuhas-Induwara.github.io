@@ -1442,3 +1442,27 @@ body, :root[data-theme="dark"] body { font-family: Manrope, "Segoe UI", system-u
   .film-card:hover .poster-wrap { border-color: var(--accent); box-shadow: 0 22px 44px -12px #000d; }
 }
 @media (max-width: 1024px) { .nav-links, :root[data-theme="dark"] .nav-links { background: color-mix(in srgb, var(--bg-surface) 96%, transparent); border-color: var(--border-subtle); box-shadow: 0 12px 30px #0008; } .nav-link { min-height: 48px; } }
+
+/* ===== Smooth scrolling: drop the heavy effects ===== */
+/* the glow is painted once on its own layer instead of on every scroll */
+:root[data-theme="dark"] body { background: var(--bg-base); }
+:root[data-theme="dark"] body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(70rem 36rem at 12% -8%, #ffb4541c, transparent 65%), radial-gradient(60rem 40rem at 100% 30%, #2f7d8c1f, transparent 65%); }
+:root[data-theme="dark"] body { background: transparent; }
+:root[data-theme="dark"] { background: var(--bg-base); }
+.navbar::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--bg-surface) 96%, transparent); }
+.play-orb { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.shelf-track, .spotlight-track { -webkit-mask-image: none; mask-image: none; }
+.spotlight-section, .film-grid > .film-card { animation: none; }
+.reveal, .reveal.is-in { opacity: 1; transform: none; transition: none; }
+.reveal.is-in .film-card { animation: none; }
+#featured { will-change: auto; }
+#featured .hero-img { will-change: auto; animation: heroFade 1.2s ease both; }
+.shelf { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+
+/* ===== New scroll bar ===== */
+html { scrollbar-width: auto; scrollbar-color: auto; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: #ffb454; border-radius: 99px; border: 3px solid var(--bg-base); min-height: 48px; }
+::-webkit-scrollbar-thumb:hover { background: #ffcb85; }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: #ffb454 var(--bg-base); } }
