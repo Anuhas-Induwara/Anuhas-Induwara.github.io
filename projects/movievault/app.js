@@ -1064,15 +1064,15 @@
           const old = [...featuredBanner.children];
           if (img) featuredBanner.append(img);
           featuredBanner.append(box);
-          old.filter((n) => n.tagName === "DIV").forEach((n) => n.remove());
-          setTimeout(() => old.forEach((n) => n.remove()), 800);
+          old.filter((n) => n.tagName === "DIV").forEach((n) => { n.classList.add("is-out"); n.inert = true; });
+          setTimeout(() => old.forEach((n) => n.remove()), 1700);
           updateHomeBlocksVisibility();
         };
         const load = (src, next) => {
           if (!src) return draw(null);
           const img = Object.assign(new Image(), { className: "hero-img", alt: "", referrerPolicy: "no-referrer" });
           // YouTube answers a missing large poster with a tiny grey picture
-          img.onload = () => (img.naturalWidth <= 120 && next ? load(next) : draw(img));
+          img.onload = () => (img.naturalWidth <= 120 && next ? load(next) : img.decode().catch(() => {}).then(() => draw(img)));
           img.onerror = () => (next ? load(next) : draw(null));
           img.src = src;
         };
