@@ -3057,13 +3057,15 @@
         const seen = new IntersectionObserver((entries) => {
           let n = 0;
           entries.forEach((e) => {
-            if (!e.isIntersecting) return;
-            seen.unobserve(e.target);
+            // play each time a poster scrolls into view; ready again once it has left
+            if (!e.isIntersecting) { delete e.target.dataset.shown; return; }
+            if (e.target.dataset.shown || e.intersectionRatio < 0.15) return;
+            e.target.dataset.shown = "1";
             e.target.animate(
-              [{ opacity: 0 }, { opacity: 1 }],
-              { duration: 450, delay: Math.min(n++, 6) * 40, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+              [{ opacity: 0, translate: "0 40px", scale: "0.9" }, { opacity: 1, translate: "0 0", scale: "1" }],
+              { duration: 600, delay: Math.min(n++, 5) * 60, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
           });
-        });
+        }, { threshold: [0, 0.15] });
         const watch = (root) => root.querySelectorAll(".film-card, .shelf header, .spotlight-header").forEach((el) => seen.observe(el));
         new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((node) => {
           if (node.nodeType !== 1) return;
