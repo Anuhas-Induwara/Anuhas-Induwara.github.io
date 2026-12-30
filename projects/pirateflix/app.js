@@ -1502,7 +1502,8 @@
           ? original
           : base + (base.includes("?") ? "&" : "?") + "play=true" + (hash ? "#" + hash : "");
 
-        const queue = source.type === "video" ? [...new Set([original, clean, withPlay])] : [original];
+        // same order as the old working player: ?play=true first, then the link without it
+        const queue = source.type === "video" ? [withPlay, clean] : [original];
         const box = document.createElement("div");
         box.className = "rv-player";
         playerStage.appendChild(box);
