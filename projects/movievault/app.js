@@ -473,6 +473,27 @@
           return { type: "embed", embedUrl: "https://drive.google.com/embeddedfolderview?id=" + folder[1] + "#grid", posterUrl: null, label: "Drive folder" };
         }
         const plain = { embedUrl: null, posterUrl: null };
+        const sites = [
+          [/youtube\.com\/playlist\?(?:.*&)?list=([\w-]+)/i, (m) => "https://www.youtube.com/embed/videoseries?list=" + m[1], "YouTube"],
+          [/^https?:\/\/(?:www\.)?streamable\.com\/(?:e\/)?(\w+)/i, (m) => "https://streamable.com/e/" + m[1], "Streamable"],
+          [/^https?:\/\/(?:www\.)?archive\.org\/details\/([^/?#]+)/i, (m) => "https://archive.org/embed/" + m[1], "Internet Archive"],
+          [/^https?:\/\/(?:[\w-]+\.)?(?:facebook\.com\/.*(?:videos|watch|reel)|fb\.watch\/)/i, () => "https://www.facebook.com/plugins/video.php?autoplay=true&href=" + encodeURIComponent(link), "Facebook"],
+          [/^https?:\/\/(?:www\.)?tiktok\.com\/.*\/video\/(\d+)/i, (m) => "https://www.tiktok.com/embed/v2/" + m[1], "TikTok"],
+          [/^https?:\/\/(?:www\.)?ok\.ru\/video\/(\d+)/i, (m) => "https://ok.ru/videoembed/" + m[1], "OK.ru"],
+          [/^https?:\/\/mega\.nz\/file\/(.+)/i, (m) => "https://mega.nz/embed/" + m[1], "MEGA"]
+        ];
+        for (const [pattern, embed, label] of sites) {
+          const found = link.match(pattern);
+          if (found) return { ...plain, type: "site", embedUrl: embed(found), label };
+        }
+        if (/^https?:\/\/(?:www\.)?dropbox\.com\//i.test(link)) {
+          const file = new URL(link);
+          file.searchParams.delete("dl");
+          file.searchParams.set("raw", "1");
+          return { ...plain, type: /\.(mp3|m4a|wav)$/i.test(file.pathname) ? "audio" : "video", url: file.href, label: "Dropbox" };
+        }
+        const pd = link.match(/^https?:\/\/pixeldrain\.com\/u\/(\w+)/i);
+        if (pd) return { ...plain, type: "video", url: "https://pixeldrain.com/api/file/" + pd[1], label: "Pixeldrain" };
         const vm = link.match(/^https?:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d+)/i);
         if (vm) {
           return { ...plain, type: "vimeo", embedUrl: "https://player.vimeo.com/video/" + vm[1] + "?autoplay=1", label: "Vimeo" };
@@ -485,14 +506,14 @@
           return { ...plain, type: "invalid", label: "Unavailable" };
         }
         if (/\.(html?|php|aspx?)(?=$|[?#])/i.test(link.split("#")[0])) {
-          return { ...plain, type: "external", url: link, label: "External" };
+          return { ...plain, type: "external", url: link, embedUrl: link, label: "Web page" };
         }
         const ext = (link.split("#")[0].match(/\.(mp4|m4v|webm|mkv|mov|avi|ogv|mp3|m4a|aac|ogg|wav|flac|m3u8|mpd|ts)(?=$|[?&])/i) || [, ""])[1].toLowerCase();
         const type =
           ext === "m3u8" ? "hls" :
           ext === "mpd" ? "dash" :
           /^(mp3|m4a|aac|ogg|wav|flac)$/.test(ext) ? "audio" : "video";
-        return { ...plain, type, url: link, label: ext ? ext.toUpperCase() : "Video" };
+        return { ...plain, type, url: link, guess: !ext, label: ext ? ext.toUpperCase() : "Video" };
       });
 
       const normalizeSearchText = memoize((str) =>
@@ -731,7 +752,7 @@
           refreshWishlistFromServer();
           showToast("Welcome, " + currentUser.name + "!");
         } catch (err) {
-          authError.textContent = err.message || "Google sign-in failed.";
+          authError.textContent = /not enabled/i.test(err.message) ? "Google sign-in is not set up yet. Please use email for now." : err.message || "Google sign-in failed.";
           authError.hidden = false;
         }
       }
@@ -1454,14 +1475,17 @@
 
       function playInStage(source, title) {
         clearPlayer();
+        $("playerOpen").href = source.url || source.embedUrl || "#";
         if (source.embedUrl) {
           const iframe = document.createElement("iframe");
           iframe.src = source.embedUrl;
           iframe.title = title || "Film player";
           iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share");
           iframe.setAttribute("allowfullscreen", "true");
-          if ((source.type === "youtube" || source.type === "drive") && !isAdmin()) {
-            iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          // unknown web pages may not redirect this site or open pop-ups
+          if (source.type === "external") {
+            iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
           }
           playerStage.appendChild(iframe);
           return;
@@ -1508,6 +1532,8 @@
           if (!box.isConnected) return;
           stop();
           stopMedia = null;
+          // no file ending: it may be a web page with its own player
+          if (source.guess) return playInStage({ type: "external", url: original, embedUrl: original }, title);
           showPlayerError(
             "This link could not play here. The host may block other websites, the link may have expired, or the format is not supported.",
             () => playInStage(source, title),
@@ -1747,19 +1773,7 @@
       });
 
       // Film Data Storage & Sync
-      function saveLocalDb(films) {
-        try {
-          localStorage.setItem(STORAGE_LOCAL_DB_KEY, JSON.stringify(films));
-          return true;
-        } catch (err) {
-          if (err && (err.name === "QuotaExceededError" || err.code === 22)) {
-            showToast("Catalog is too large for browser storage. Loaded in memory for this session only.");
-          } else {
-            showToast("Could not save database locally.");
-          }
-          return false;
-        }
-      }
+      function saveLocalDb() {}
 
       function loadFilmArray(films) {
         allFilms = uniqueFilms(films).sort((a, b) => getAddedTimestamp(b.added) - getAddedTimestamp(a.added));
@@ -1776,13 +1790,23 @@
       function mergeFilms(films) {
         const merged = uniqueFilms([...allFilms, ...(Array.isArray(films) ? films : [])]);
         loadFilmArray(merged);
-        try { localStorage.setItem(STORAGE_LOCAL_DB_KEY, JSON.stringify(allFilms)); } catch {}
       }
 
       function loadFilmsFromLocal() {
-        let localDb = [];
-        try { localDb = JSON.parse(localStorage.getItem(STORAGE_LOCAL_DB_KEY) || "[]"); } catch { localDb = []; }
-        loadFilmArray(Array.isArray(localDb) ? localDb : []);
+        try { localStorage.removeItem(STORAGE_LOCAL_DB_KEY); } catch {}
+        loadFilmArray([]);
+        pruneRecent();
+      }
+
+      // Drop removed films from "Recently watched"
+      async function pruneRecent() {
+        const list = readRecent();
+        if (!list.length) return;
+        try {
+          const alive = new Set((await byLinks(list.map(linkOf))).map(linkOf));
+          localStorage.setItem(recentKey(), JSON.stringify(list.filter((f) => alive.has(linkOf(f)))));
+          drawRecent();
+        } catch {}
       }
 
       async function searchBackend(query) {
@@ -2237,7 +2261,10 @@
             if (isAdmin() && currentUser.token) {
               try {
                 await apiCall({ action: "remove", token: currentUser.token, link: targetLink });
-              } catch {}
+              } catch (err) {
+                showToast("Not deleted: " + err.message);
+                return;
+              }
             }
             homeFilms = homeFilms.filter((f) => linkOf(f) !== targetLink && filmDedupKey(f) !== targetKey);
             topLinks = topLinks.filter((l) => l !== targetLink);
@@ -2743,9 +2770,9 @@
             showToast("No valid web links found in CSV (" + skipped + " skipped).");
             return;
           }
-          mergeFilms(imported);
-          renderDbTable();
-          showToast("Imported " + imported.length + " films (" + skipped + " skipped, duplicates merged).");
+          apiCall({ items: imported.map((f) => ({ title: f.title, link: f.link, year: f.year || "", genre: f.category || f.genre || "", quality: f.quality || "", thumb: f.thumb || "" })) })
+            .then((r) => { showToast("Saved to database: " + r.saved + " new."); mergeFilms(imported); renderDbTable(); })
+            .catch((err) => showToast("Not saved: " + err.message));
         };
         reader.readAsText(file);
         csvFileInput.value = "";
@@ -2794,6 +2821,15 @@
             await renameInSupabase(origLink, entry.title);
           } catch (err) {
             showToast("Title not changed in Supabase: " + err.message);
+          }
+        }
+
+        if (!existing || entry.link !== origLink) {
+          try {
+            await apiCall({ items: [{ title: entry.title, link: entry.link, year: entry.year, genre: entry.genre, quality: entry.quality }] });
+          } catch (err) {
+            showToast("Not saved: " + err.message);
+            return;
           }
         }
 
