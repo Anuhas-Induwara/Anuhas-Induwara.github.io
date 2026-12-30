@@ -1532,8 +1532,8 @@
           if (!box.isConnected) return;
           stop();
           stopMedia = null;
-          // no file ending: it may be a web page with its own player
-          if (source.guess) return playInStage({ type: "external", url: original, embedUrl: original }, title);
+          // no file ending, or ?play=true: it may be a web page with its own player
+          if (source.guess || (source.type === "video" && PLAY.test(original))) return playInStage({ type: "external", url: original, embedUrl: original }, title);
           showPlayerError(
             "This link could not play here. The host may block other websites, the link may have expired, or the format is not supported.",
             () => playInStage(source, title),
