@@ -1385,3 +1385,14 @@ html { scroll-behavior: smooth; }
   .brand-logo-wrap { width: 34px; height: 34px; }
   .film-grid, .skeleton-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ===== Smoother top poster change ===== */
+#featured > div { position: absolute; left: 0; bottom: 0; animation: heroText 0.9s 0.45s var(--ease-out) both; }
+#featured > div.is-out { animation: heroOut 0.4s ease forwards; pointer-events: none; }
+#featured .hero-img { animation: heroFade 1.6s cubic-bezier(0.4, 0, 0.2, 1) both, heroZoom 8s cubic-bezier(0.25, 0.6, 0.4, 1) both; will-change: opacity, scale; }
+@keyframes heroText { from { opacity: 0; translate: 0 18px; } }
+@keyframes heroOut { to { opacity: 0; translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) {
+  #featured > div, #featured .hero-img { animation: none; }
+  #featured > div.is-out { display: none; }
+}
