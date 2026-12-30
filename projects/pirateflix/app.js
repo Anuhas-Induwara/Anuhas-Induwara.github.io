@@ -1499,6 +1499,16 @@
         playerStage.replaceChildren(msg);
       }
 
+      function addLoader() {
+        const el = document.createElement("div");
+        el.className = "pf-loader";
+        el.setAttribute("role", "status");
+        el.innerHTML = '<i></i><span>Loading film\u2026</span>';
+        playerStage.appendChild(el);
+        setTimeout(() => { el.lastChild.textContent = "Still loading, please wait\u2026"; }, 8000);
+        return el;
+      }
+
       function playInStage(source, title) {
         clearPlayer();
         $("playerOpen").href = source.url || source.embedUrl || "#";
@@ -1514,6 +1524,8 @@
             iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
           }
           playerStage.appendChild(iframe);
+          const wait = addLoader();
+          iframe.addEventListener("load", () => wait.remove());
           return;
         }
 
@@ -1559,6 +1571,12 @@
           box.replaceChildren();
         };
         stopMedia = stop;
+
+        // loading animation: hidden once the video is ready, shown again while it buffers
+        const loader = addLoader();
+        const show = (on) => () => loader.classList.toggle("is-done", !on);
+        ["loadedmetadata", "canplay", "playing", "pause", "seeked"].forEach((n) => box.addEventListener(n, show(false), true));
+        box.addEventListener("waiting", show(true), true);
 
         const fail = () => {
           if (!box.isConnected) return;
