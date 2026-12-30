@@ -1072,7 +1072,7 @@
           play.addEventListener("click", () => openPlayerModal(film, info));
           box.append(
             Object.assign(document.createElement("small"), { textContent: "Featured" }),
-            Object.assign(document.createElement("h2"), { textContent: film.title || "Untitled Film" }),
+            Object.assign(document.createElement("h2"), { textContent: film.title || "Untitled Film", className: String(film.title || "").length > 34 ? "long-name" : "" }),
             play);
           const old = [...featuredBanner.children];
           if (img) featuredBanner.append(img);
@@ -1412,7 +1412,20 @@
         loadScript("https://cdn.jsdelivr.net/npm/artplayer@5.4.0/dist/artplayer.js").catch(() => {}), 500
       ));
 
+      // Many video hosts refuse a file when another website asks for it, but allow it
+      // when no website name is sent (the same as opening the link in a new tab).
+      function sendReferrer(send) {
+        let meta = document.querySelector('meta[name="referrer"]');
+        if (!meta) {
+          if (send) return;
+          meta = Object.assign(document.createElement("meta"), { name: "referrer" });
+          document.head.appendChild(meta);
+        }
+        meta.content = send ? "strict-origin-when-cross-origin" : "no-referrer";
+      }
+
       function clearPlayer() {
+        sendReferrer(true);
         if (stopMedia) { stopMedia(); stopMedia = null; }
         activeArtPlayer = null;
         const iframe = playerStage.querySelector("iframe");
@@ -1504,6 +1517,7 @@
           return;
         }
 
+        sendReferrer(false);
         const original = source.url || "";
         const PLAY = /([?&])play=(?:true|1|yes)(&|(?=#)|$)/i;
         const [base, hash] = original.split("#");
