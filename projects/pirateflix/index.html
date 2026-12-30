@@ -1,1 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    let theme;
+    try { theme = localStorage.getItem("rv-theme"); } catch {}
+    document.documentElement.dataset.theme =
+      theme || "dark";
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReelVault — Free Film Catalog</title>
+  <link rel="icon" type="image/png" href="logo1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://rbbndjhosjerunyhoqef.supabase.co" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script id="gsiScript" src="https://accounts.google.com/gsi/client" async></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
+  <!-- Top Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" id="brandHomeLink" aria-label="ReelVault Home">
+        <div class="brand-logo-wrap">
+          <img src="logo1.png" width="40" height="40" alt="ReelVault Logo" class="brand-logo-img" id="brandLogoImg" />
+        </div>
+        <div class="brand-info">
+          <span class="brand-name">ReelVault</span>
+          <span class="free-badge">100% Free</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button type="button" class="nav-link is-active" data-nav="all">All Films</button>
+        <button type="button" class="nav-link" data-nav="top2026">2026 Films</button>
+        <button type="button" class="nav-link" data-nav="classics">Free Classics</button>
+        <button type="button" class="nav-link" data-nav="mylist">
+          My Watchlist
+          <span id="navSavedCount" class="nav-badge-count" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="nav-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="searchInput" class="nav-search-input" placeholder="Search title, genre or year ( / )" aria-label="Search films" autocomplete="off" />
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" id="themeBtn" class="btn btn-ghost theme-btn"></button>
+        <div id="authGuestActions" style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="openSignInBtn" class="btn btn-ghost">Sign In</button>
+          <button type="button" id="openJoinBtn" class="btn btn-violet btn-join-desktop">Join Free</button>
+        </div>
+
+        <div id="userMenuWrap" class="user-menu-wrap" hidden>
+          <button type="button" id="userMenuTrigger" class="user-trigger" aria-expanded="false" aria-haspopup="menu">
+            <span id="userAvatar" class="user-avatar">U</span>
+            <span id="userDisplayName">User</span>
+          </button>
+          <div id="userDropdown" class="user-dropdown" role="menu">
+            <div class="dropdown-header">
+              <div id="dropdownName" class="dropdown-name"></div>
+              <div id="dropdownEmail" class="dropdown-email"></div>
+            </div>
+            <button type="button" id="dropdownWatchlistBtn" class="dropdown-item" role="menuitem">My Watchlist</button>
+            <button type="button" id="dropdownAdminDbBtn" class="dropdown-item" role="menuitem" hidden>Manage Database</button>
+            <button type="button" id="dropdownSignOutBtn" class="dropdown-item is-danger" role="menuitem">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <nav id="catBar" aria-label="Categories"></nav>
+
+    <section id="catSection" hidden>
+      <h2 class="spotlight-title" id="catTitle"></h2>
+      <div id="catGrid" class="film-grid"></div>
+      <p id="catStatus" role="status"></p>
+      <button type="button" id="catMore" class="btn btn-violet" hidden>Load more</button>
+    </section>
+
+    <section id="featured" hidden></section>
+
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow"><span class="hero-dot"></span><span>No Subscriptions &bull; Always Free</span></div>
+        <h1 class="hero-title" id="heroTitle">Stream Curated <span>Cinema</span></h1>
+        <p class="hero-subtitle" id="heroSubtitle">Find a film and press play.</p>
+      </div>
+      <div class="result-pill"><strong id="filmCount">0</strong><span id="filmCountLabel">films</span></div>
+    </section>
+
+    <section id="spotlightSection" class="spotlight-section">
+      <div class="spotlight-header">
+        <h2 class="spotlight-title"><span id="topHeading">Top 10</span> <span class="spotlight-badge" id="topBadge">Newest</span></h2>
+      </div>
+      <div id="spotlightTrack" class="spotlight-track"></div>
+    </section>
+
+    <section id="recentSection" hidden>
+      <div class="section-head-row">
+        <h2 class="spotlight-title">Recently watched</h2>
+        <button type="button" id="recentClear" class="btn btn-ghost">Clear</button>
+      </div>
+      <div id="recentGrid" class="film-grid"></div>
+    </section>
+
+    <section id="filterSection" class="controls-wrap" aria-label="Filter films" hidden>
+      <select id="genreFilter" class="field-select" aria-label="Filter by genre"><option value="">All Genres</option></select>
+      <select id="yearFilter" class="field-select" aria-label="Filter by year"><option value="">All Years</option></select>
+      <select id="qualityFilter" class="field-select" aria-label="Filter by quality"><option value="">All Qualities</option></select>
+      <button type="button" id="resetBtn" class="btn btn-ghost">Reset Filters</button>
+    </section>
+
+    <section id="loadingState" class="skeleton-grid" hidden>
+      <div class="skeleton-card"><div class="skel-poster shimmer"></div><div class="skel-body"><div class="skel-line w-80 shimmer"></div><div class="skel-line w-50 shimmer"></div></div></div>
+      <div class="skeleton-card"><div class="skel-poster shimmer"></div><div class="skel-body"><div class="skel-line w-80 shimmer"></div><div class="skel-line w-50 shimmer"></div></div></div>
+      <div class="skeleton-card"><div class="skel-poster shimmer"></div><div class="skel-body"><div class="skel-line w-80 shimmer"></div><div class="skel-line w-50 shimmer"></div></div></div>
+    </section>
+
+    <section id="errorState" class="state-panel" hidden role="alert">
+      <div class="state-icon is-error">!</div>
+      <h2 id="errorTitle" class="state-title">Unable to load films</h2>
+      <p id="errorMessage" class="state-desc"></p>
+      <button type="button" id="retryBtn" class="btn btn-ghost">Retry</button>
+    </section>
+
+    <section id="emptyState" class="state-panel" hidden>
+      <div class="state-icon">&#127916;</div>
+      <h2 id="emptyTitle" class="state-title">Search to explore films</h2>
+      <p id="emptyDesc" class="state-desc">Type at least 2 characters in the top search bar to load films from your catalog.</p>
+      <button type="button" id="emptyResetBtn" class="btn btn-violet">Reset Filters</button>
+    </section>
+
+    <section id="filmGrid" class="film-grid" hidden></section>
+
+    <section id="otherSection" hidden>
+      <h2 class="spotlight-title">Other films you may like</h2>
+      <div id="otherGrid" class="film-grid"></div>
+    </section>
+
+    <div id="shelves"></div>
+  </main>
+
+  <!-- Player Modal -->
+  <div id="playerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog player-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="playerModalTitle" class="modal-title"></h2>
+          <div id="playerModalMeta" class="modal-meta"></div>
+        </div>
+        <a id="playerOpen" class="btn btn-ghost" href="#" target="_blank" rel="noopener noreferrer" style="margin-left:auto">Open &#8599;</a>
+        <button type="button" id="playerFullBtn" class="modal-close" aria-label="Full screen" title="Full screen (F)">&#x26F6;</button>
+        <button type="button" id="playerCloseBtn" class="modal-close" aria-label="Close player">&times;</button>
+      </div>
+      <div id="playerStage" class="player-stage"></div>
+      <div id="playerQualityBar" class="quality-bar" hidden></div>
+    </div>
+  </div>
+
+  <!-- Sign In / Join Free Modal -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog auth-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Welcome to ReelVault</h2>
+          <div class="modal-meta">Your personal watchlist &amp; streaming hub</div>
+        </div>
+        <button type="button" id="authCloseBtn" class="modal-close" aria-label="Close sign in">&times;</button>
+      </div>
+      <div class="auth-body">
+        <div class="auth-free-banner"><span>All films &amp; watchlist features are 100% free forever.</span></div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab is-active" data-auth-tab="signin" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">Create Free Account</button>
+        </div>
+
+        <div id="googleSection" hidden>
+          <div id="googleBtn" style="display:flex;justify-content:center;min-height:40px;"></div>
+          <p class="auth-note" style="margin:12px 0;">or use email</p>
+        </div>
+
+        <form id="authForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="authEmail" class="form-label">Email</label>
+            <input type="email" id="authEmail" class="auth-input" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="authPassword" class="form-label">Password</label>
+            <input type="password" id="authPassword" class="auth-input" placeholder="8 or more characters" autocomplete="current-password" required />
+          </div>
+
+          <div id="authError" class="auth-error" hidden></div>
+
+          <button type="submit" id="authSubmitBtn" class="btn btn-violet auth-submit">Sign In Free</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Database Manager Modal -->
+  <div id="dbModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog player-dialog" style="max-height:88vh;display:flex;flex-direction:column;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Database Manager (Admin)</h2>
+          <div class="modal-meta">Upload CSV, add, edit, delete, or export films</div>
+        </div>
+        <button type="button" id="dbCloseBtn" class="modal-close" aria-label="Close database manager">&times;</button>
+      </div>
+      <div class="auth-body" style="overflow-y:auto;display:flex;flex-direction:column;gap:16px;">
+        <div id="adminUsersBox" style="overflow-x:auto;flex-shrink:0;font-size:0.84rem;"></div>
+
+        <div class="pick">
+          <strong>Edit or remove a film</strong>
+          <input type="search" id="edSearch" class="nav-search-input" placeholder="Search, then press Enter" aria-label="Find a film to edit" />
+          <div id="edResults"></div>
+          <input type="text" id="edTitle" class="auth-input" placeholder="Title" aria-label="Title" />
+          <input type="url" id="edThumb" class="auth-input" placeholder="Card picture link (bottom cards)" aria-label="Card picture link" />
+          <img id="edThumbPreview" class="thumb-preview" alt="Thumbnail preview" hidden />
+          <label class="form-label">Or upload a card picture <input type="file" id="edFile" accept="image/*" /></label>
+          <input type="url" id="edBanner" class="auth-input" placeholder="Big poster link (top of page)" aria-label="Big poster link" />
+          <img id="edBannerPreview" class="thumb-preview" alt="Big poster preview" hidden />
+          <label class="form-label">Or upload a big poster (wide, 1920px is best) <input type="file" id="edBannerFile" accept="image/*" /></label>
+          <input type="number" id="edViews" class="auth-input" placeholder="Views" min="0" aria-label="Views" />
+          <div>
+            <button type="button" id="edSave">Save changes</button>
+            <button type="button" id="edRemove">Remove film</button>
+          </div>
+          <span id="edStatus" role="status"></span>
+        </div>
+
+        <div class="pick">
+          <strong>Home page films</strong>
+          <input type="search" id="homeSearch" class="nav-search-input" placeholder="Search, then press Enter" aria-label="Find a film for the home page" />
+          <div id="homeResults"></div>
+          <ol id="homeList"></ol>
+          <button type="button" id="homeSave" class="btn btn-violet">Save home page</button>
+          <span id="homeStatus" role="status"></span>
+        </div>
+
+        <div class="pick">
+          <strong>Top 10 films</strong>
+          <input type="search" id="pickSearch" class="nav-search-input" placeholder="Type to filter, or press Enter to search full catalog" aria-label="Find a film for the Top 10" />
+          <div id="pickResults"></div>
+          <ol id="pickList"></ol>
+          <button type="button" id="pickSave" class="btn btn-violet">Save Top 10</button>
+          <span id="pickStatus" role="status"></span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <label class="btn btn-violet" style="cursor:pointer;">
+            Upload CSV
+            <input type="file" id="csvFileInput" accept=".csv,text/csv" hidden />
+          </label>
+          <button type="button" id="dbAddFilmBtn" class="btn btn-ghost">+ Add Film</button>
+          <button type="button" id="dbSyncSheetBtn" class="btn btn-violet">Save All to Database</button>
+          <button type="button" id="dbExportCsvBtn" class="btn btn-ghost">Export CSV</button>
+          <button type="button" id="dbClearAllBtn" class="btn btn-ghost" style="color:var(--rose);">Clear Local Cache</button>
+          <span id="dbCountLabel" style="margin-left:auto;font-size:0.82rem;color:var(--text-secondary);">0 entries</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:10px 14px;">
+          <span id="dbSyncStatus" style="font-size:0.8rem;color:var(--violet-300);font-weight:500;">Ready.</span>
+        </div>
+
+        <form id="dbEditForm" style="background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;" hidden>
+          <input type="hidden" id="dbEditOrigLink" value="" />
+          <input type="text" id="dbEditTitle" class="auth-input" placeholder="Title *" required />
+          <input type="url" id="dbEditLink" class="auth-input" placeholder="Link (https://...) *" required />
+          <input type="text" id="dbEditYear" class="auth-input" placeholder="Year" />
+          <input type="text" id="dbEditGenre" class="auth-input" placeholder="Genre / Category" />
+          <input type="text" id="dbEditQuality" class="auth-input" placeholder="Quality (HD, 4K)" />
+          <div style="display:flex;gap:8px;">
+            <button type="submit" class="btn btn-violet" style="flex:1;">Save</button>
+            <button type="button" id="dbCancelEditBtn" class="btn btn-ghost">Cancel</button>
+          </div>
+        </form>
+
+        <input type="search" id="dbTableFilter" class="nav-search-input" placeholder="Filter table rows by title, year, or genre..." aria-label="Filter database table" />
+
+        <div style="overflow-x:auto;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);">
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+            <thead>
+              <tr style="background:var(--bg-surface);color:var(--text-secondary);text-align:left;">
+                <th style="padding:10px 12px;">Title</th>
+                <th style="padding:10px 12px;">Year</th>
+                <th style="padding:10px 12px;">Genre</th>
+                <th style="padding:10px 12px;">Quality</th>
+                <th style="padding:10px 12px;text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dbTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <button type="button" id="toTop" class="btn btn-violet" aria-label="Back to top" hidden>&uarr;</button>
+
+  <footer class="site-footer">
+    <div class="container"><span>ReelVault &mdash; Free Cinema &amp; Personal Watchlist</span><br><small id="dbState" role="status"></small></div>
+  </footer>
+
+  <script defer src="app.js"></script>
+</body>
+</html>
