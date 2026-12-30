@@ -1550,3 +1550,11 @@ html, * { scrollbar-width: none; }
   .spotlight-section, .film-grid > .film-card { animation: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .pf-loader i, .pf-loader span { animation: none; } }
+
+/* While loading, the player buttons are hidden so they do not sit under the spinner */
+#playerStage:has(.pf-loader:not(.is-done)) :is(.art-layer-rvCenter, .art-state, .art-mask) { display: none !important; }
+
+/* No jumping: placeholders hold the space until films arrive */
+.shelf { content-visibility: visible; }
+.pf-skel { pointer-events: none; }
+#featured > .pf-hero-skel { position: absolute; inset: 0; width: 100%; padding: 0; animation: none; }
