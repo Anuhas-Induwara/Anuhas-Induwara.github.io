@@ -1330,3 +1330,58 @@ html { font-size: 17.5px; }
   .brand-logo-wrap { width: 44px; height: 44px; }
   .film-grid, .skeleton-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ===== Compact size, liquid glass, TV-style motion ===== */
+html { font-size: 16px; }
+.container { max-width: 1480px; }
+.navbar { max-width: 1180px; isolation: isolate; }
+.navbar, :root[data-theme="dark"] .navbar { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* the glass sits on its own layer so it cannot trap the fixed bottom menu */
+.navbar::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: color-mix(in srgb, var(--bg-base) 55%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(190%); backdrop-filter: blur(24px) saturate(190%);
+  box-shadow: inset 0 1px 0 #ffffff40, inset 0 -1px 0 #ffffff12, 0 10px 34px #0004;
+}
+.navbar-inner { height: 60px; }
+.brand-logo-wrap { width: 38px; height: 38px; border-radius: 11px; }
+.brand-name { font-size: 1.2rem; }
+.nav-link { font-size: 0.9rem; padding: 7px 13px; }
+.nav-search { max-width: 360px; }
+.nav-search-input { height: 38px; font-size: 0.9rem; }
+.navbar .btn { min-height: 36px; font-size: 0.88rem; }
+#catBar a, #catBar .cat-filter-toggle { font-size: 0.92rem; padding: 8px 18px; }
+#featured { height: clamp(220px, 46vw, 68vh); border-radius: 28px; }
+.shelf-track .film-card, .top-card { flex-basis: min(320px, 76vw); }
+.film-grid, .skeleton-grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+
+html { scroll-behavior: smooth; }
+.film-card { transition: scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s; }
+@media (hover: hover) {
+  .film-card:hover, .film-card:focus-within { scale: 1.05; z-index: 2; box-shadow: 0 22px 44px #0008; }
+}
+.shelf-track, .spotlight-track { padding-block: 18px; scroll-snap-type: x proximity; }
+.shelf-track > *, .spotlight-track > * { scroll-snap-align: start; }
+#featured .hero-img { animation: heroFade 0.7s ease both, heroZoom 6s ease-out both; }
+@keyframes heroZoom { from { scale: 1.07; } }
+
+/* cards and rows rise into view while scrolling */
+@supports (animation-timeline: view()) {
+  .spotlight-section, .film-grid > .film-card {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 220px;
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 36px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .spotlight-section, .film-grid > .film-card, #featured .hero-img { animation: none; }
+}
+
+@media (max-width: 1024px) { .nav-link { font-size: 0.75rem; padding: 4px; } }
+@media (max-width: 600px) {
+  .navbar-inner { height: 56px; }
+  .brand-logo-wrap { width: 34px; height: 34px; }
+  .film-grid, .skeleton-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
