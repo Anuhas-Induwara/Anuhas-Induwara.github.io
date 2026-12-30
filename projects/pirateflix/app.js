@@ -2973,15 +2973,6 @@
         });
       }
 
-      // Banner shrinks and fades softly while scrolling
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        addEventListener("scroll", () => {
-          const p = Math.min(1, scrollY / 600);
-          featuredBanner.style.transform = "scale(" + (1 - p * 0.08) + ")";
-          featuredBanner.style.opacity = String(1 - p * 0.6);
-        }, { passive: true });
-      }
-
       // Startup
       restoreSession();
       loadFilmsFromLocal();
