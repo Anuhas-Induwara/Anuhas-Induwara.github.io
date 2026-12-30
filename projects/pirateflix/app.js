@@ -442,6 +442,10 @@
       });
 
       // Link Parsing & Search Normalization
+      // signed or expiring links must never be changed
+      const SIGNED = /[?&](x-amz-[\w-]+|x-goog-[\w-]+|signature|sig|token|expires|hmac|hash|key|policy|st|e)=/i;
+      const MEDIA_EXT = "(mp4|m4v|webm|mkv|mov|avi|ogv|mp3|m4a|aac|ogg|wav|flac|m3u8|mpd|ts)";
+
       const parseFilmLink = memoize((rawLink) => {
         const link = typeof rawLink === "string" ? rawLink.trim() : "";
         const hiddenMatch = link.match(/^rv:(youtube|drive|other):/i);
@@ -505,17 +509,24 @@
         if (!/^https?:\/\//i.test(link)) {
           return { ...plain, type: "invalid", label: "Unavailable" };
         }
-        if (/\.(html?|php|aspx?)(?=$|[?#])/i.test(link.split("#")[0])) {
-          const [page, anchor] = link.split("#");
-          const playing = /[?&]play=/i.test(page) ? link : page + (page.includes("?") ? "&" : "?") + "play=true" + (anchor ? "#" + anchor : "");
+        const [noHash] = link.split("#");
+        const [path, ...rest] = noHash.split("?");
+        const query = rest.join("?");
+        const inPath = (path.match(new RegExp("\\." + MEDIA_EXT + "/?$", "i")) || [])[1];
+        const inQuery = (query.match(new RegExp("\\." + MEDIA_EXT + "(?=$|&)", "i")) || [])[1];
+        const isPage = /\.(html?|php|aspx?)$/i.test(path);
+        if (!inPath && isPage && !inQuery) {
+          const playing = SIGNED.test(noHash) || /[?&]play=/i.test(noHash) ? link
+            : noHash + (query ? "&" : "?") + "play=true" + link.slice(noHash.length);
           return { ...plain, type: "external", url: link, embedUrl: playing, label: "Web page" };
         }
-        const ext = (link.split("#")[0].match(/\.(mp4|m4v|webm|mkv|mov|avi|ogv|mp3|m4a|aac|ogg|wav|flac|m3u8|mpd|ts)(?=$|[?&])/i) || [, ""])[1].toLowerCase();
+        const ext = (inPath || inQuery || "").toLowerCase();
         const type =
           ext === "m3u8" ? "hls" :
           ext === "mpd" ? "dash" :
           /^(mp3|m4a|aac|ogg|wav|flac)$/.test(ext) ? "audio" : "video";
-        return { ...plain, type, url: link, guess: !ext, label: ext ? ext.toUpperCase() : "Video" };
+        // guess: it might be a page (no file ending, or a script that names a media file)
+        return { ...plain, type, url: link, guess: !inPath && (!inQuery || isPage), label: ext ? ext.toUpperCase() : "Video" };
       });
 
       const normalizeSearchText = memoize((str) =>
@@ -1142,7 +1153,7 @@
           if (paused || document.hidden || playerModal.classList.contains("is-open") || spotlightSection.hidden || !card) return;
           const end = spotlightTrack.scrollLeft + spotlightTrack.clientWidth >= spotlightTrack.scrollWidth - 5;
           spotlightTrack.scrollTo({
-            left: end ? 0 : spotlightTrack.scrollLeft + card.offsetWidth + 14,
+            left: end ? 0 : spotlightTrack.scrollLeft + card.offsetWidth + 16,
             behavior: "smooth"
           });
         }, 2500);
@@ -1493,25 +1504,26 @@
           return;
         }
 
-        let original = source.url || "";
-        if (location.protocol === "https:") original = original.replace(/^http:/i, "https:");
+        const original = source.url || "";
         const PLAY = /([?&])play=(?:true|1|yes)(&|(?=#)|$)/i;
-        const clean = original.replace(PLAY, (m, a, b) => (b === "&" ? a : ""));
-        const [base, hash] = clean.split("#");
-        const withPlay = PLAY.test(original)
-          ? original
+        const [base, hash] = original.split("#");
+        const fixed = SIGNED.test(base) || /^(Dropbox|Pixeldrain)$/.test(source.label);
+        const other = source.type !== "video" || fixed ? "" : PLAY.test(original)
+          ? original.replace(PLAY, (m, a, b) => (b === "&" ? a : ""))
           : base + (base.includes("?") ? "&" : "?") + "play=true" + (hash ? "#" + hash : "");
 
-        // the saved link first, unchanged; the other form only if it fails.
-        // Dropbox and Pixeldrain links never need ?play=true
-        const queue = source.type !== "video" || /^(Dropbox|Pixeldrain)$/.test(source.label) ? [original]
-          : [original, PLAY.test(original) ? clean : withPlay];
+        // exact link first; then the other form; then the browser's own <video>
+        const queue = [{ url: original, art: source.type !== "audio" }];
+        if (other) queue.push({ url: other, art: true });
+        if (source.type === "video") queue.push({ url: original, art: false });
+
         const box = document.createElement("div");
         box.className = "rv-player";
         playerStage.appendChild(box);
-        let art = null, video = null, engine = null, timer = null;
+        let art = null, video = null, engine = null, timer = null, run = 0, problem = null;
 
         const stop = () => {
+          run++;
           clearTimeout(timer);
           if (engine) {
             if (engine.destroy) engine.destroy();
@@ -1525,11 +1537,12 @@
             video.load();
           }
           if (art) {
-            art.destroy(true);
+            art.destroy(false);
             art = null;
             activeArtPlayer = null;
           }
           video = null;
+          box.replaceChildren();
         };
         stopMedia = stop;
 
@@ -1537,39 +1550,45 @@
           if (!box.isConnected) return;
           stop();
           stopMedia = null;
-          // open ?play=true the way a browser tab does: no site address sent to the host
-          if (source.type === "video") return playInStage({ type: "external", url: original, embedUrl: withPlay }, title);
-          showPlayerError(
-            "This link could not play here. The host may block other websites, the link may have expired, or the format is not supported.",
-            () => playInStage(source, title),
-            original
-          );
+          const path = original.split(/[?#]/)[0];
+          const looksLikePage = /\.(html?|php|aspx?)$/i.test(path) || !/\.[a-z0-9]{2,5}$/i.test(path);
+          if (source.guess && looksLikePage) {
+            return playInStage({ type: "external", url: original, embedUrl: other && !PLAY.test(original) ? other : original }, title);
+          }
+          const names = { 1: "Loading was stopped", 2: "Network error", 3: "The file could not be decoded", 4: "The server refused the link or the format is not supported" };
+          const details = [
+            problem ? "MediaError " + problem.code + ": " + (names[problem.code] || "Unknown") + (problem.message ? " (" + problem.message + ")" : "") : "No response from the player",
+            location.protocol === "https:" && /^http:/i.test(original) ? "This is an http:// link on an https:// site, so the browser may block it" : "",
+            path + (original.length > path.length ? "?\u2026" : "")
+          ].filter(Boolean);
+          showPlayerError("This link could not play here.", () => playInStage(source, title), other && !PLAY.test(original) ? other : original);
+          const info = document.createElement("small");
+          info.textContent = details.join(" \u2022 ");
+          playerStage.querySelector(".player-error p").after(info);
         };
 
-        const watch = () => {
+        // move on once, ignoring late events from an attempt already dropped
+        const next = (from) => {
+          if (from !== run || !box.isConnected) return;
+          if (video && video.error) problem = { code: video.error.code, message: video.error.message };
+          stop();
+          const item = queue.shift();
+          if (!item) return fail();
+          if (item.art) withArt(item, run);
+          else plain(item.url, run);
+        };
+
+        const watch = (mine) => {
           clearTimeout(timer);
-          timer = setTimeout(() => {
-            if (video && video.readyState === 0) {
-              if (queue.length) next();
-              else fail();
-            }
-          }, 15000);
+          timer = setTimeout(() => { if (video && video.readyState === 0) next(mine); }, 15000);
         };
 
-        const next = () => {
-          const url = queue.shift();
-          if (!url) return fail();
-          if (art) art.url = url;
-          else { video.src = url; video.play().catch(() => {}); }
-          watch();
-        };
-
-        const attachStream = (el, url) => {
+        const attachStream = (el, url, mine) => {
           const isHls = source.type === "hls";
           if (isHls && el.canPlayType("application/vnd.apple.mpegurl")) {
-            el.onerror = fail;
+            el.onerror = () => next(mine);
             el.src = url;
-            watch();
+            watch(mine);
             return;
           }
           loadScript(
@@ -1577,88 +1596,97 @@
               ? "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"
               : "https://cdn.jsdelivr.net/npm/dashjs@4.7.4/dist/dash.all.min.js"
           ).then(() => {
-            if (!box.isConnected || video !== el) return;
+            if (mine !== run || !box.isConnected) return;
             if (isHls) {
-              if (!window.Hls || !Hls.isSupported()) return fail();
+              if (!window.Hls || !Hls.isSupported()) return next(mine);
               engine = new Hls();
               let retries = 0;
               engine.on(Hls.Events.ERROR, (e, data) => {
                 if (!data.fatal) return;
-                if (retries++ >= 3) return fail();
+                if (retries++ >= 3) return next(mine);
                 if (data.type === Hls.ErrorTypes.MEDIA_ERROR) engine.recoverMediaError();
                 else if (data.type === Hls.ErrorTypes.NETWORK_ERROR && data.details !== "manifestLoadError") engine.startLoad();
-                else fail();
+                else next(mine);
               });
               engine.loadSource(url);
               engine.attachMedia(el);
             } else {
-              if (!window.dashjs) return fail();
+              if (!window.dashjs) return next(mine);
               engine = dashjs.MediaPlayer().create();
-              engine.on("error", fail);
+              engine.on("error", () => next(mine));
               engine.initialize(el, url, true);
             }
-          }).catch(fail);
+          }).catch(() => next(mine));
         };
 
-        const plain = () => {
+        const plain = (url, mine) => {
           video = document.createElement(source.type === "audio" ? "audio" : "video");
           video.controls = true;
           video.autoplay = true;
           video.setAttribute("playsinline", "");
           box.appendChild(video);
-          video.onerror = next;
-          if (source.type === "hls" || source.type === "dash") attachStream(video, queue.shift());
-          else next();
+          video.onerror = () => next(mine);
+          if (source.type === "hls" || source.type === "dash") return attachStream(video, url, mine);
+          video.src = url;
+          video.play().catch(() => {});
+          watch(mine);
         };
 
-        if (source.type === "audio") return plain();
+        const withArt = (item, mine) => {
+          loadScript("https://cdn.jsdelivr.net/npm/artplayer@5.4.0/dist/artplayer.js").then(() => {
+            if (mine !== run || !box.isConnected) return;
+            const stream = source.type === "hls" || source.type === "dash";
+            Artplayer.RECONNECT_TIME_MAX = 0;
+            const options = {
+              container: box,
+              url: item.url,
+              id: original,
+              theme: "#0a84ff",
+              volume: 0.7,
+              autoplay: true,
+              autoPlayback: true,
+              autoOrientation: true,
+              playsInline: true,
+              setting: true,
+              playbackRate: true,
+              aspectRatio: true,
+              hotkey: true,
+              pip: true,
+              fullscreen: true,
+              fullscreenWeb: true,
+              miniProgressBar: true,
+              layers: [{
+                name: "rvCenter",
+                html: '<button type="button" data-do="back" aria-label="Back 10 seconds">&#8630; 10</button><button type="button" data-do="toggle" aria-label="Play or pause">&#9199;</button><button type="button" data-do="fwd" aria-label="Forward 10 seconds">10 &#8631;</button>',
+                click: (component, event) => {
+                  const what = event.target.dataset && event.target.dataset.do;
+                  if (what === "back") art.backward = 10;
+                  else if (what === "fwd") art.forward = 10;
+                  else if (what === "toggle") art.toggle();
+                }
+              }]
+            };
+            if (stream) {
+              options.type = source.type;
+              options.customType = { [source.type]: (el, url) => { video = el; attachStream(el, url, mine); } };
+            } else if (/^(MP4|M4V)$/.test(source.label)) {
+              options.type = "mp4";
+            }
+            art = new Artplayer(options);
+            activeArtPlayer = art;
+            video = art.video;
+            if (!stream) {
+              art.on("video:error", () => next(mine));
+              watch(mine);
+            }
+          }).catch(() => {
+            if (mine !== run || !box.isConnected) return;
+            stop();
+            plain(item.url, run);
+          });
+        };
 
-        loadScript("https://cdn.jsdelivr.net/npm/artplayer@5.4.0/dist/artplayer.js").then(() => {
-          if (!box.isConnected) return;
-          const stream = source.type === "hls" || source.type === "dash";
-          const first = queue.shift();
-          Artplayer.RECONNECT_TIME_MAX = 0;
-          const options = {
-            container: box,
-            url: first,
-            id: clean,
-            theme: "#ffb454",
-            volume: 0.7,
-            autoplay: true,
-            autoPlayback: true,
-            autoOrientation: true,
-            playsInline: true,
-            setting: true,
-            playbackRate: true,
-            aspectRatio: true,
-            hotkey: true,
-            pip: true,
-            fullscreen: true,
-            fullscreenWeb: true,
-            miniProgressBar: true,
-            layers: [{
-              name: "rvCenter",
-              html: '<button type="button" data-do="back" aria-label="Back 10 seconds">&#8630; 10</button><button type="button" data-do="toggle" aria-label="Play or pause">&#9199;</button><button type="button" data-do="fwd" aria-label="Forward 10 seconds">10 &#8631;</button>',
-              click: (component, event) => {
-                const what = event.target.dataset && event.target.dataset.do;
-                if (what === "back") art.backward = 10;
-                else if (what === "fwd") art.forward = 10;
-                else if (what === "toggle") art.toggle();
-              }
-            }]
-          };
-          if (stream) {
-            options.type = source.type;
-            options.customType = { [source.type]: (el, url) => { video = el; attachStream(el, url); } };
-          }
-          art = new Artplayer(options);
-          activeArtPlayer = art;
-          video = art.video;
-          if (!stream) {
-            art.on("video:error", next);
-            watch();
-          }
-        }).catch(() => { if (box.isConnected) plain(); });
+        next(run);
       }
 
       function setupQualityBar(film) {
@@ -2983,8 +3011,8 @@
             if (!e.isIntersecting) return;
             seen.unobserve(e.target);
             e.target.animate(
-              [{ opacity: 0, translate: "0 24px" }, { opacity: 1, translate: "0 0" }],
-              { duration: 450, delay: Math.min(n++, 6) * 60, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+              [{ opacity: 0, translate: "0 56px", scale: "0.92" }, { opacity: 1, translate: "0 0", scale: "1" }],
+              { duration: 800, delay: Math.min(n++, 6) * 80, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
           });
         });
         const watch = (root) => root.querySelectorAll(".film-card, .shelf header, .spotlight-header").forEach((el) => seen.observe(el));
@@ -2995,6 +3023,19 @@
         }))).observe($("top"), { childList: true, subtree: true });
         watch(document);
       }
+
+      // Arrow buttons for the rows, since their scroll bars are hidden
+      document.querySelectorAll(".spotlight-track, .shelf-track").forEach((track) => {
+        const wrap = Object.assign(document.createElement("div"), { className: "row-wrap" });
+        track.before(wrap);
+        wrap.append(track);
+        [[-1, "\u2039", "Scroll left"], [1, "\u203A", "Scroll right"]].forEach(([dir, sign, label]) => {
+          const b = Object.assign(document.createElement("button"), { type: "button", className: "row-arrow " + (dir < 0 ? "is-prev" : "is-next"), textContent: sign });
+          b.setAttribute("aria-label", label);
+          b.addEventListener("click", () => track.scrollBy({ left: dir * (track.clientWidth - 12), behavior: "smooth" }));
+          wrap.append(b);
+        });
+      });
 
       // Startup
       restoreSession();
