@@ -1484,7 +1484,7 @@
           iframe.title = title || "Film player";
           iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share");
           iframe.setAttribute("allowfullscreen", "true");
-          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          iframe.referrerPolicy = source.type === "external" ? "no-referrer" : "strict-origin-when-cross-origin";
           // unknown web pages may not redirect this site or open pop-ups
           if (source.type === "external") {
             iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
@@ -1502,8 +1502,10 @@
           ? original
           : base + (base.includes("?") ? "&" : "?") + "play=true" + (hash ? "#" + hash : "");
 
-        // same order as the old working player: ?play=true first, then the link without it
-        const queue = source.type === "video" ? [withPlay, clean] : [original];
+        // the saved link first, unchanged; the other form only if it fails.
+        // Dropbox and Pixeldrain links never need ?play=true
+        const queue = source.type !== "video" || /^(Dropbox|Pixeldrain)$/.test(source.label) ? [original]
+          : [original, PLAY.test(original) ? clean : withPlay];
         const box = document.createElement("div");
         box.className = "rv-player";
         playerStage.appendChild(box);
@@ -1535,8 +1537,8 @@
           if (!box.isConnected) return;
           stop();
           stopMedia = null;
-          // no file ending, or ?play=true: it may be a web page with its own player
-          if (source.guess || (source.type === "video" && PLAY.test(original))) return playInStage({ type: "external", url: original, embedUrl: withPlay }, title);
+          // open ?play=true the way a browser tab does: no site address sent to the host
+          if (source.type === "video") return playInStage({ type: "external", url: original, embedUrl: withPlay }, title);
           showPlayerError(
             "This link could not play here. The host may block other websites, the link may have expired, or the format is not supported.",
             () => playInStage(source, title),
@@ -2971,6 +2973,27 @@
           el.classList.add("reveal");
           revealer.observe(el);
         });
+      }
+
+      // Light entrance animation: move and fade only, once per card
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const seen = new IntersectionObserver((entries) => {
+          let n = 0;
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            seen.unobserve(e.target);
+            e.target.animate(
+              [{ opacity: 0, translate: "0 24px" }, { opacity: 1, translate: "0 0" }],
+              { duration: 450, delay: Math.min(n++, 6) * 60, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+          });
+        });
+        const watch = (root) => root.querySelectorAll(".film-card, .shelf header, .spotlight-header").forEach((el) => seen.observe(el));
+        new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((node) => {
+          if (node.nodeType !== 1) return;
+          if (node.matches(".film-card")) seen.observe(node);
+          else watch(node);
+        }))).observe($("top"), { childList: true, subtree: true });
+        watch(document);
       }
 
       // Startup
