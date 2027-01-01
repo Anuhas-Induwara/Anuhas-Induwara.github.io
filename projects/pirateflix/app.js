@@ -1432,6 +1432,7 @@
       }
 
       function clearPlayer() {
+        playerModal.classList.remove("fill");
         sendReferrer(true);
         if (stopMedia) { stopMedia(); stopMedia = null; }
         activeArtPlayer = null;
@@ -1691,7 +1692,8 @@
               aspectRatio: true,
               hotkey: true,
               pip: true,
-              fullscreen: true,
+              fullscreen: false,
+              controls: [{ position: "right", index: 70, html: "\u26F6", tooltip: "Full screen", click: () => toggleFullscreen() }],
               fullscreenWeb: false,
               miniProgressBar: true,
               layers: [{
@@ -1711,6 +1713,7 @@
             } else if (/^(MP4|M4V)$/.test(source.label)) {
               options.type = "mp4";
             }
+            Artplayer.DBCLICK_FULLSCREEN = false; // double click uses our full screen below
             art = new Artplayer(options);
             activeArtPlayer = art;
             video = art.video;
@@ -1801,11 +1804,7 @@
 
       function closePlayerModal() {
         openSeq++;
-        if (activeArtPlayer && activeArtPlayer.fullscreen) {
-          activeArtPlayer.fullscreen = false;
-        } else if (fsElement()) {
-          (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-        }
+        if (fsElement()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
         playerModal.classList.remove("fill");
         clearPlayer();
         closeModalEl(playerModal);
@@ -1813,18 +1812,31 @@
 
       // Fullscreen (no conflict with ArtPlayer's built-in F hotkey)
       const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
-      function toggleFullscreen() {
-        if (activeArtPlayer) {
-          activeArtPlayer.fullscreen = !activeArtPlayer.fullscreen;
-          return;
-        }
-        if (fsElement()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-        const enter = playerStage.requestFullscreen || playerStage.webkitRequestFullscreen;
-        if (enter) return enter.call(playerStage);
-        const video = playerStage.querySelector("video");
-        if (video && video.webkitEnterFullscreen) return video.webkitEnterFullscreen();
-        playerModal.classList.toggle("fill");
+      // Fills the browser window, for places where true full screen is blocked
+      function fillWindow() {
+        playerModal.classList.add("fill");
+        const exit = Object.assign(document.createElement("button"), { type: "button", className: "pf-exit", textContent: "\u2715 Exit full screen" });
+        exit.addEventListener("click", leaveFill);
+        playerStage.appendChild(exit);
       }
+      function leaveFill() {
+        playerModal.classList.remove("fill");
+        playerStage.querySelector(".pf-exit")?.remove();
+      }
+      function toggleFullscreen() {
+        if (fsElement()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        if (playerModal.classList.contains("fill")) return leaveFill();
+        const enter = playerStage.requestFullscreen || playerStage.webkitRequestFullscreen;
+        if (enter && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+          return Promise.resolve(enter.call(playerStage)).catch(fillWindow);
+        }
+        const video = playerStage.querySelector("video");
+        if (video && video.webkitSupportsFullscreen) return video.webkitEnterFullscreen(); // iPhone
+        fillWindow();
+      }
+      playerStage.addEventListener("dblclick", (e) => {
+        if (e.target.closest("video, .art-mask")) toggleFullscreen();
+      });
 
       playerFullBtn.addEventListener("click", toggleFullscreen);
       document.addEventListener("fullscreenchange", () => {
@@ -1837,7 +1849,6 @@
           e.key.toLowerCase() === "f" &&
           !e.ctrlKey && !e.metaKey && !e.altKey &&
           playerModal.classList.contains("is-open") &&
-          !activeArtPlayer &&
           !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)
         ) {
           toggleFullscreen();
