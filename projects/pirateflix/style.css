@@ -1558,3 +1558,15 @@ html, * { scrollbar-width: none; }
 .shelf { content-visibility: visible; }
 .pf-skel { pointer-events: none; }
 #featured > .pf-hero-skel { position: absolute; inset: 0; width: 100%; padding: 0; animation: none; }
+
+/* Full screen: the player must fill the whole screen (a 70% height limit was stopping it) */
+#playerModal #playerStage:fullscreen { width: 100vw; height: 100vh; max-width: none; max-height: none; aspect-ratio: auto; }
+#playerStage:-webkit-full-screen { width: 100vw !important; height: 100vh !important; max-height: none !important; aspect-ratio: auto; }
+#playerModal .art-video-player:fullscreen { width: 100vw !important; height: 100vh !important; max-height: none !important; }
+
+/* Big poster while loading: one clean dark panel that fills the banner, with a small spinner */
+#featured:has(> .pf-hero-skel) { background: #111113; border-color: transparent; }
+#featured:has(> .pf-hero-skel)::before, #featured:has(> .pf-hero-skel)::after { display: none; }
+#featured > .pf-hero-skel { max-width: none; margin: 0; background: #111113; display: flex; align-items: center; justify-content: center; }
+#featured > .pf-hero-skel::before { content: none; }
+#featured > .pf-hero-skel::after { content: ""; position: static; inset: auto; transform: none; width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.14); border-top-color: #fff; background: none; animation: pfSpin 0.8s linear infinite; }
