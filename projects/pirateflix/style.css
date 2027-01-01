@@ -1570,3 +1570,8 @@ html, * { scrollbar-width: none; }
 #featured > .pf-hero-skel { max-width: none; margin: 0; background: #111113; display: flex; align-items: center; justify-content: center; }
 #featured > .pf-hero-skel::before { content: none; }
 #featured > .pf-hero-skel::after { content: ""; position: static; inset: auto; transform: none; width: 44px; height: 44px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.14); border-top-color: #fff; background: none; animation: pfSpin 0.8s linear infinite; }
+
+/* Backup full screen: the player covers the whole window */
+#playerModal.fill .modal-dialog { transform: none !important; }
+#playerModal.fill #playerStage { position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; aspect-ratio: auto; }
+.pf-exit { position: absolute; top: 12px; right: 12px; z-index: 100; padding: 8px 14px; border: 0; border-radius: 99px; background: rgba(0,0,0,0.65); color: #fff; font: inherit; cursor: pointer; }
