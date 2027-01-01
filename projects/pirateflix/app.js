@@ -1692,7 +1692,7 @@
               hotkey: true,
               pip: true,
               fullscreen: true,
-              fullscreenWeb: true,
+              fullscreenWeb: false,
               miniProgressBar: true,
               layers: [{
                 name: "rvCenter",
