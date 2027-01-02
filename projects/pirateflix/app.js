@@ -2268,7 +2268,7 @@
           if (!e.isIntersecting) return;
           watcher.unobserve(e.target);
           loadShelf(e.target, e.target.dataset.category);
-        }), { rootMargin: "300px" });
+        }), { rootMargin: "2500px" }); // load rows early, before the visitor reaches them
 
         [
           ["film", "Movies", "movies"],
@@ -3233,19 +3233,19 @@
         const seen = new IntersectionObserver((entries) => {
           let n = 0;
           entries.forEach((e) => {
-            // play each time a poster scrolls into view; ready again once it has left
-            if (!e.isIntersecting) { delete e.target.dataset.shown; return; }
-            if (e.target.dataset.shown || e.intersectionRatio < 0.15) return;
-            e.target.dataset.shown = "1";
+            if (!e.isIntersecting) return;
+            seen.unobserve(e.target); // once per card, so nothing blinks when scrolling back
+            // only cards coming up from the bottom edge: never hide one that is already on screen
+            if (e.boundingClientRect.top < innerHeight * 0.75) return;
             e.target.animate(
-              [{ opacity: 0, translate: "0 32px", scale: "0.94" }, { opacity: 1, translate: "0 0", scale: "1" }],
-              { duration: 900, delay: Math.min(n++, 5) * 70, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
+              [{ opacity: 0.25, translate: "0 24px" }, { opacity: 1, translate: "0 0" }],
+              { duration: 500, delay: Math.min(n++, 4) * 40, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
           });
-        }, { threshold: [0, 0.15] });
-        const watch = (root) => root.querySelectorAll(".film-card, .shelf header, .spotlight-header").forEach((el) => seen.observe(el));
+        }, { threshold: 0 });
+        const watch = (root) => root.querySelectorAll(".film-card:not(.pf-skel)").forEach((el) => seen.observe(el));
         new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((node) => {
           if (node.nodeType !== 1) return;
-          if (node.matches(".film-card")) seen.observe(node);
+          if (node.matches(".film-card:not(.pf-skel)")) seen.observe(node);
           else watch(node);
         }))).observe($("top"), { childList: true, subtree: true });
         watch(document);
