@@ -218,7 +218,7 @@
         return links.map((l) => got.find((f) => f.link === l)).filter(Boolean);
       }
       const listLinks = async (name) =>
-        ok(await sb.from("site_lists").select("films").eq("name", name).maybeSingle())?.films?.map((x) => x.link || x) || [];
+        ok(await sb.from("site_lists").select("films").eq("name", name).maybeSingle())?.films?.map((x) => (typeof x === "string" ? x : x.link)) || []; // strings have a built-in .link, so check the type
 
       async function account() {
         const { session } = ok(await sb.auth.getSession());
@@ -278,7 +278,7 @@
           const all = await byLinks([...new Set([...ten, ...home])]);
           const pick = (links) => links.map((l) => all.find((f) => f.link === l)).filter(Boolean);
           let films = pick(ten);
-          const picked = films.length === 10;
+          const picked = films.length > 0; // a saved list counts even with fewer than 10
           if (!picked) {
             films = (await everywhere((q) => q.gt("views", 0).order("views", { ascending: false }).limit(10)))
               .sort((a, b) => b.views - a.views).slice(0, 10);
@@ -1982,6 +1982,18 @@
         if (video && video.webkitSupportsFullscreen) return video.webkitEnterFullscreen(); // iPhone
         fillWindow();
       }
+      // Full screen: hide the control bar after 3 still seconds; any movement or tap brings it back
+      let idleTimer = 0;
+      function wakeControls() {
+        clearTimeout(idleTimer);
+        playerStage.classList.remove("pf-idle");
+        if (!fsElement() && !playerModal.classList.contains("fill")) return;
+        idleTimer = setTimeout(() => playerStage.classList.add("pf-idle"), 3000);
+      }
+      ["pointermove", "pointerdown", "keydown", "fullscreenchange", "webkitfullscreenchange"].forEach((name) =>
+        document.addEventListener(name, wakeControls, true));
+      playerFullBtn.addEventListener("click", () => setTimeout(wakeControls, 100));
+
       playerStage.addEventListener("dblclick", (e) => {
         if (e.target.closest("video, .art-mask")) toggleFullscreen();
       });
