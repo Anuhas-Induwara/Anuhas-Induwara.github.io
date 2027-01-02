@@ -202,6 +202,7 @@
         if (names.length && !Object.values(q).includes(r.link)) { names.unshift("Original"); q.Original = r.link; }
         known.set(r.link, { table, q });
         return {
+          series: table === "tv_shows" || table === "cartoons", season: r.season || "", episode: r.episode || "",
           title: r.title, link: r.link, year: r.year || "", category: r.genre || "",
           quality: r.quality || "", thumb: r.thumb || "", banner: r.banner || "", added: r.added || r.created_at,
           views: r.views, hearts: r.hearts, qualities: names.length > 1 ? names : undefined
@@ -245,6 +246,12 @@
       }
 
       const actions = {
+        async episodes(p) {
+          const start = String(p.show).replace(/[%_\\]/g, "\\$&") + "%";
+          const films = (await Promise.all(["tv_shows", "cartoons"].map((t) =>
+            from(t, (q) => q.ilike("title", start).limit(1000))))).flat();
+          return { films };
+        },
         async latest() {
           return { films: await everywhere((q) => q.order("id", { ascending: false }).limit(24)) };
         },
@@ -514,6 +521,9 @@
         const query = rest.join("?");
         const inPath = (path.match(new RegExp("\\." + MEDIA_EXT + "/?$", "i")) || [])[1];
         const inQuery = (query.match(new RegExp("\\." + MEDIA_EXT + "(?=$|&)", "i")) || [])[1];
+        if (/\/(dl|download)\.php$/i.test(path) && /(^|&)token=/i.test(query)) {
+          return { ...plain, type: "video", url: link, guess: true, label: "Video" };
+        }
         const isPage = /\.(html?|php|aspx?)$/i.test(path);
         if (!inPath && isPage && !inQuery) {
           const playing = SIGNED.test(noHash) || /[?&]play=/i.test(noHash) ? link
@@ -611,6 +621,118 @@
         return "media";
       }
 
+      // ---- TV series: which show, season and episode a title belongs to ----
+      function episodeInfo(f) {
+        if (!f || !f.series) return null;
+        const title = String(f.title || "");
+        const m = title.match(/(?<![a-z])(?:s(\d{1,2})[\s._-]*e(\d{1,4})|season[\s._-]*(\d{1,2})[\s._-]*(?:episode|ep|e)[\s._-]*(\d{1,4})|(?:episode|ep|e)[\s._-]*(\d{1,4}))(?![a-z0-9])/i);
+        const episode = parseInt(f.episode, 10) || (m ? Number(m[2] || m[4] || m[5]) : 0);
+        if (!episode) return null;
+        const season = parseInt(f.season, 10) || (m ? Number(m[1] || m[3] || 1) : 1);
+        const show = (m ? title.slice(0, m.index) : title).replace(/[\s\-|:._(\[]+$/, "").trim();
+        return show ? { show, season, episode } : null;
+      }
+
+      // One entry for each show (a folder); other films stay as they are
+      function groupShows(films) {
+        const shows = new Map();
+        const out = [];
+        films.forEach((film) => {
+          const info = episodeInfo(film);
+          if (!info) return out.push({ film });
+          const key = info.show.toLowerCase();
+          if (!shows.has(key)) {
+            const folder = { show: info.show, episodes: [] };
+            shows.set(key, folder);
+            out.push(folder);
+          }
+          shows.get(key).episodes.push(film);
+        });
+        return out;
+      }
+
+      const entryCard = (entry) => (entry.film ? createFilmCard(entry.film) : createShowCard(entry));
+
+      function createShowCard(folder) {
+        const first = folder.episodes[0];
+        const card = document.createElement("article");
+        card.className = "film-card show-card";
+        card.dataset.show = folder.show.toLowerCase();
+        const button = Object.assign(document.createElement("button"), { type: "button", className: "card-action-link" });
+        button.addEventListener("click", () => openShow(folder));
+        const posterWrap = document.createElement("div");
+        posterWrap.className = "poster-wrap";
+        const poster = first.thumb || parseFilmLink(first.link).posterUrl;
+        if (poster) {
+          const img = Object.assign(document.createElement("img"), { className: "poster-img", src: poster, alt: folder.show, loading: "lazy", referrerPolicy: "no-referrer" });
+          img.addEventListener("error", () => img.replaceWith(createPlaceholderPoster(folder.show)));
+          posterWrap.append(img);
+        } else {
+          posterWrap.append(createPlaceholderPoster(folder.show));
+        }
+        posterWrap.append(Object.assign(document.createElement("span"), { className: "show-badge", textContent: "\uD83D\uDCC1 Episodes" }));
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const meta = Object.assign(document.createElement("div"), { className: "card-meta" });
+        meta.append(Object.assign(document.createElement("span"), { textContent: "TV series" }));
+        body.append(Object.assign(document.createElement("div"), { className: "card-title", textContent: folder.show }), meta);
+        button.append(posterWrap, body);
+        card.append(button);
+        return card;
+      }
+
+      // The folder window: every episode of one show
+      async function openShow(folder) {
+        const back = document.createElement("div");
+        back.className = "show-back";
+        back.innerHTML = '<div class="show-box" role="dialog" aria-modal="true"><header><h2></h2><button type="button" class="show-close" aria-label="Close">\u2715</button></header><div class="show-list"></div></div>';
+        back.querySelector("h2").textContent = folder.show;
+        const list = back.querySelector(".show-list");
+        const onKey = (e) => { if (e.key === "Escape") close(); };
+        const close = () => {
+          back.remove();
+          document.removeEventListener("keydown", onKey);
+          document.body.style.overflow = "";
+        };
+        back.addEventListener("click", (e) => { if (e.target === back) close(); });
+        back.querySelector(".show-close").addEventListener("click", close);
+        document.addEventListener("keydown", onKey);
+        document.body.style.overflow = "hidden";
+        document.body.append(back);
+
+        const draw = (films) => {
+          const seasons = new Map();
+          uniqueFilms(films).forEach((film) => {
+            const info = episodeInfo(film);
+            if (!info || info.show.toLowerCase() !== folder.show.toLowerCase()) return;
+            if (!seasons.has(info.season)) seasons.set(info.season, []);
+            seasons.get(info.season).push({ film, n: info.episode });
+          });
+          list.textContent = "";
+          [...seasons.keys()].sort((a, b) => a - b).forEach((season) => {
+            const grid = Object.assign(document.createElement("div"), { className: "show-grid" });
+            seasons.get(season).sort((a, b) => a.n - b.n).forEach(({ film, n }) => {
+              const b = Object.assign(document.createElement("button"), { type: "button", textContent: "E" + n, title: film.title });
+              b.addEventListener("click", () => {
+                const info = parseFilmLink(linkOf(film));
+                if (info.type === "external") return window.open(info.embedUrl, "_blank", "noopener");
+                close();
+                openPlayerModal(film, info);
+              });
+              grid.append(b);
+            });
+            list.append(Object.assign(document.createElement("h3"), { textContent: "Season " + season }), grid);
+          });
+        };
+        draw(folder.episodes);
+        try {
+          const { films } = await apiCall({ action: "episodes", show: folder.show });
+          if (back.isConnected) draw(folder.episodes.concat(films));
+        } catch {
+          showToast("Could not load all episodes.");
+        }
+      }
+
       function filmDedupKey(f) {
         const name = String(f.title || "")
           .toLowerCase()
@@ -619,7 +741,8 @@
           .trim();
         const real = /\p{L}{2}/u.test(name.replace(/\b(episode|ep|part|video|untitled)\b/g, ""));
         if (!real) return "link:" + linkOf(f);
-        return [name, String(f.year || "").trim(), sourceBucket(f.link)].join("|");
+        const ep = episodeInfo(f);
+        return [name, String(f.year || "").trim(), sourceBucket(f.link), ep ? ep.season + "x" + ep.episode : ""].join("|");
       }
 
       function mergeFilmPair(a, b) {
@@ -923,6 +1046,22 @@
         }
       }
 
+      // posters fade in when they have downloaded (load events do not bubble, so listen on the way down)
+      document.addEventListener("load", (e) => {
+        if (e.target.classList?.contains("poster-img")) e.target.classList.add("is-loaded");
+      }, true);
+
+      // Apple TV style: the poster leans a little towards the mouse
+      if (matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+        document.addEventListener("pointermove", (e) => {
+          const wrap = e.target.closest?.(".film-card")?.querySelector(".poster-wrap");
+          if (!wrap) return;
+          const r = wrap.getBoundingClientRect();
+          wrap.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2) + "deg");
+          wrap.style.setProperty("--rx", ((0.5 - (e.clientY - r.top) / r.height) * 8).toFixed(2) + "deg");
+        }, { passive: true });
+      }
+
       function createFilmCard(film, rankNumber = null) {
         const title = film.title ? String(film.title) : "Untitled Film";
         const year = film.year !== undefined && film.year !== null ? String(film.year).trim() : "";
@@ -1044,6 +1183,8 @@
           gEl.textContent = genre;
           meta.appendChild(gEl);
         }
+        const ep = episodeInfo(film);
+        if (ep) meta.prepend(Object.assign(document.createElement("span"), { className: "genre-pill", textContent: "S" + ep.season + " E" + ep.episode }));
         body.appendChild(tEl);
         body.appendChild(meta);
         actionEl.appendChild(posterWrap);
@@ -1356,6 +1497,13 @@
           filtered.sort((a, b) =>
             (parseFilmLink(b.link).type === "drive" ? 1 : 0) - (parseFilmLink(a.link).type === "drive" ? 1 : 0)
           );
+        }
+
+        if (q) {
+          filtered = groupShows(filtered).flatMap((entry) => entry.film ? [entry.film] : entry.episodes.sort((a, b) => {
+            const x = episodeInfo(a), y = episodeInfo(b);
+            return x.season - y.season || x.episode - y.episode;
+          }));
         }
 
         renderFilms(filtered);
@@ -2013,11 +2161,16 @@
           const data = await apiCall(payload);
           if (mine !== catRun) return;
           const batch = uniqueFilms(data.films || []);
-          batch.forEach((f) => {
+          const fresh = batch.filter((f) => {
             const k = filmDedupKey(f);
-            if (catSeenKeys.has(k)) return;
+            if (catSeenKeys.has(k)) return false;
             catSeenKeys.add(k);
-            catGrid.appendChild(createFilmCard(f));
+            return true;
+          });
+          groupShows(fresh).forEach((entry) => {
+            // a show already on the page needs no second folder
+            if (entry.show && [...catGrid.children].some((c) => c.dataset.show === entry.show.toLowerCase())) return;
+            catGrid.appendChild(entryCard(entry));
           });
           catOffset += (data.films || []).length;
           const shownCount = catGrid.childElementCount;
@@ -2082,7 +2235,7 @@
             if (currentUser && currentUser.token) payload.token = currentUser.token;
             const { films } = await apiCall(payload);
             if (!films || !films.length) return section.remove();
-            track.replaceChildren(...uniqueFilms(films).slice(0, 14).map((f) => createFilmCard(f)));
+            track.replaceChildren(...groupShows(uniqueFilms(films)).slice(0, 14).map(entryCard));
           } catch {
             const wrap = document.createElement("div");
             wrap.className = "shelf-retry";
@@ -3073,8 +3226,8 @@
             if (e.target.dataset.shown || e.intersectionRatio < 0.15) return;
             e.target.dataset.shown = "1";
             e.target.animate(
-              [{ opacity: 0, translate: "0 40px", scale: "0.9" }, { opacity: 1, translate: "0 0", scale: "1" }],
-              { duration: 600, delay: Math.min(n++, 5) * 60, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+              [{ opacity: 0, translate: "0 32px", scale: "0.94" }, { opacity: 1, translate: "0 0", scale: "1" }],
+              { duration: 900, delay: Math.min(n++, 5) * 70, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
           });
         }, { threshold: [0, 0.15] });
         const watch = (root) => root.querySelectorAll(".film-card, .shelf header, .spotlight-header").forEach((el) => seen.observe(el));
